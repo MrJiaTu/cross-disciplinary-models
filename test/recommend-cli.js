@@ -38,7 +38,7 @@ for (const [i, [, file, line]] of refs.entries()) {
   assert.ok(text.includes(prompt[1]), name);
 }
 
-const { modules, total } = require('../bin/catalog')();
+const { modules, total, groups, totalModules } = require('../bin/catalog')();
 const entries = new Set();
 for (const group of modules.values()) {
   for (const model of group.values()) {
@@ -47,4 +47,23 @@ for (const group of modules.values()) {
   }
 }
 assert.strictEqual(entries.size, total);
+// The map lists each source entry exactly once, even if its lookup has aliases.
+assert.strictEqual(groups.length, totalModules);
+const listed = new Set();
+for (const group of groups) {
+  for (const model of group.models) {
+    const match = modules.get(group.name).get(model.name);
+    assert.ok(entries.has(match) && !listed.has(match), model.name);
+    listed.add(match);
+    assert.strictEqual(group.file, match.file);
+    assert.strictEqual(model.line, match.line);
+    assert.strictEqual(model.question, match.question);
+    assert.ok(model.principle, model.name);
+    assert.doesNotMatch(model.principle, /^\s*[:：]|（补充）|\*\*|→\s*$|分析时的提问/);
+  }
+}
+assert.strictEqual(listed.size, total);
+const marketing = groups.find(g => g.name === '营销学').models;
+assert.ok(marketing.some(m => m.name === '定位'));
+assert.match(marketing.find(m => m.name === 'STP').principle, /\(Segmentation\)→.*定位\(Positioning\).*再定打法/);
 console.log('PASS — recommendation input, source locations and ' + total + ' reference questions');

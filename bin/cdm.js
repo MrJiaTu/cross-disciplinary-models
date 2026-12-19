@@ -120,7 +120,12 @@ function parseArgs(argv) {
     else if (a === '--print' || a === '-p') out.print = true;
     else if (a === '--stats') out.stats = true;
     else if (a === '--check') out.check = true;
-    else if (a === '--recommend') {
+    else if (a === '--map') {
+      out.map = argv[++i];
+      if (!out.map || out.map.startsWith('-') || !/\.html$/i.test(out.map) || argv.length !== 2) {
+        fail('请单独使用 --map <新文件.html>');
+      }
+    } else if (a === '--recommend') {
       const question = argv[++i];
       if (!question || question.startsWith('--') || argv.length !== 2) {
         fail('请单独使用 --recommend "问题" 或 --recommend -');
@@ -145,6 +150,7 @@ function usage(log) {
   log('     cdm --all          为当前目录已检测到的所有宿主安装');
   log('     cdm --print        输出自包含精简提示词（粘贴进 ChatGPT / 豆包 / DeepSeek 等）');
   log('     cdm --recommend "问题"  按关键词推荐模型、提问与出处（- 表示标准输入）');
+  log('     cdm --map <新文件.html>  导出交互式离线模型图谱');
   log('     cdm --stats        统计各参考文件的模块数与模型条目数');
   log('     cdm --check        一致性校验：cdm-lite 封闭名单 / 两份 README 计数 / 全部相对链接');
   log('     cdm --check-output <文件路径或 ->  校验中文分析报告格式（- 表示标准输入）');
@@ -339,6 +345,20 @@ function readReport(file) {
   return report;
 }
 
+function exportMap(file) {
+  const template = fs.readFileSync(path.join(__dirname, 'map.html'), 'utf8');
+  const recommend = fs.readFileSync(path.join(__dirname, 'recommend.js'), 'utf8');
+  const data = JSON.stringify(readCatalog().groups).replace(/</g, '\\u003c');
+  const html = template.replace('/* recommend.js */', () => recommend).replace('<!-- catalog -->', () => data);
+  try {
+    fs.writeFileSync(file, html, { flag: 'wx' });
+  } catch (err) {
+    if (err.code === 'EEXIST') throw new Error('目标文件已存在，请换一个文件名：' + file);
+    throw err;
+  }
+  console.log('图谱已生成。用浏览器打开 ' + file + ' 即可离线浏览。');
+}
+
 function showRecommendations(input) {
   const question = (input === '-' ? fs.readFileSync(0, 'utf8') : input).trim();
   if (!question) fail('请输入要分析的问题');
@@ -358,6 +378,7 @@ function main() {
   if (args[0] === 'review') return require('./review')(args.slice(1), readReport);
   const opts = parseArgs(args);
   if (opts.help) return usage(console.log);
+  if (opts.map) return exportMap(opts.map);
   if (opts.question) return showRecommendations(opts.question);
   if (opts.output) {
     readReport(opts.output);

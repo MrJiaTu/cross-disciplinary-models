@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>思维模型图谱 · 跨学科方法通论</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#1b302e;--muted:#596865;--line:#d9ded7;--paper:#f8f7f1;--serif:"Songti SC","Noto Serif CJK SC",serif;--green:#116453}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.65 system-ui,sans-serif}
+h1,h2,p{margin:0}
+button,input,select{font:inherit;color:inherit}
+button,summary,select{cursor:pointer}
+button{border:0;background:none}
+:focus-visible{outline:3px solid #43857a;outline-offset:3px}
+header,.brand,form,.modes,.legend,.title,summary,.search{display:flex;align-items:center}
+header{padding:18px 4vw;justify-content:space-between;border-bottom:1px solid var(--line);gap:20px}
+.brand{gap:12px;font:bold 19px var(--serif);letter-spacing:2px}
+.brand svg{color:var(--green)}
+form{gap:14px}
+.modes{background:#eaece5;padding:3px;border-radius:8px}
+.modes button{padding:6px 14px;font-size:14px;border-radius:6px}
+button[aria-pressed=true]{background:var(--green);color:white}
+.search{width:clamp(260px,28vw,460px);background:white;border:1px solid #cbd2c9;border-radius:8px;padding:0 13px;gap:10px}
+.search input{width:100%;height:40px;border:0;background:transparent;outline:none;min-width:0}
+.search:focus-within{border-color:var(--green);box-shadow:0 0 0 2px #11645320}
+main{display:grid;grid-template-columns:1.65fr minmax(385px,1fr);max-width:1620px;margin:auto}
+.atlas{padding:30px 3.8vw 20px}
+h1{font:700 clamp(29px,2.7vw,42px)/1.4 var(--serif);letter-spacing:2px}
+.legend{gap:8px 20px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin-top:13px}
+.legend span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:6px}
+#graph{display:block;width:100%;height:clamp(475px,calc(100vh - 247px),790px);overflow:visible}
+#graph text{fill:var(--ink)}
+.branch{color:var(--c);cursor:pointer;outline:none}
+.branch text{font:500 16px system-ui,sans-serif}
+.branch rect{fill:transparent}
+.branch:is(:hover,:focus-visible,.active) rect{fill:currentColor}
+#graph .branch:is(:hover,:focus-visible,.active) text{fill:white}
+.branch.dim{opacity:.27}
+.branch.dim:is(:hover,:focus-visible){opacity:1}
+.branch:is(:hover,:focus-visible,.active) path{stroke-width:3;opacity:1}
+aside{background:#fffefa;border:1px solid var(--line);border-top:0;min-height:calc(100vh - 81px);padding:34px clamp(22px,3.1vw,58px)}
+#context{font-weight:600;font-size:13px;letter-spacing:.09em;color:var(--accent);margin-bottom:5px}
+.title{justify-content:space-between;gap:10px;border-bottom:1px solid var(--ink);padding-bottom:18px}
+h2{font:700 29px/1.5 var(--serif)}
+#count{white-space:nowrap;color:var(--muted);font-size:14px}
+details{border-bottom:1px solid var(--line)}
+summary{padding:16px 0;list-style:none;gap:12px;font-size:16px;font-weight:600;line-height:1.55}
+summary::-webkit-details-marker{display:none}
+summary small{color:var(--accent);font:14px ui-monospace,monospace;min-width:21px}
+summary:after{content:"+";margin-left:auto;font:22px/1 system-ui;color:var(--muted)}
+details[open] summary:after{content:"−"}
+summary:hover,details[open] summary{color:var(--accent)}
+details p{line-height:1.85;color:#394945;overflow-wrap:anywhere}
+.question{margin:17px 0 12px;padding:14px 17px;background:var(--tint);border-left:3px solid var(--accent)}
+.question b{display:block;font-size:12px;letter-spacing:.12em;color:var(--accent);margin-bottom:3px}
+.source{margin-bottom:19px;font:12px/1.5 ui-monospace,monospace;color:var(--muted);overflow-wrap:anywhere}
+#empty{padding:22px 0;color:var(--muted)}
+.mobile{display:none}
+@media(min-width:921px){.atlas{position:sticky;top:0;align-self:start}}
+@media(max-width:920px){
+ header{flex-wrap:wrap;gap:15px}.brand{font-size:17px}
+ main{display:block}.atlas{padding:22px 5vw 12px}
+ form{width:100%}.search{flex:1;min-width:0}.modes button{padding:6px 10px}
+ #graph{height:auto;max-height:575px}
+ aside{border-width:1px 0;min-height:0;padding:23px 6vw 44px}
+ .mobile{display:block;margin-bottom:12px}
+ select{width:100%;background:white;border:1px solid #bbc8bf;border-radius:7px;padding:9px}
+}
+@media(max-width:620px){
+ header{padding:14px 5vw;position:sticky;top:0;background:var(--paper);z-index:2}
+ form{flex-direction:column;align-items:stretch;gap:9px}.modes button{flex:1}
+ .search{width:100%}.legend{gap:5px 14px;font-size:12px}
+ h1{font-size:24px}.brand svg{height:27px;width:27px}h2{font-size:24px}
+ #graph{width:108%;margin-left:-4%}.branch text{font-size:19px}
+ aside{scroll-margin-top:175px}
+}
+</style>
+<header>
+  <div class="brand">
+    <svg width="34" height="34" viewBox="-18 -18 36 36" stroke="currentColor" fill="none" stroke-width="1.8" aria-hidden="true">
+      <ellipse rx="8" ry="16"/><ellipse rx="8" ry="16" transform="rotate(60)"/><ellipse rx="8" ry="16" transform="rotate(-60)"/><circle r="2.6" fill="currentColor"/>
+    </svg>跨学科方法通论
+  </div>
+  <form role="search">
+    <div class="modes"><button type="button" aria-pressed="true">查模型</button><button type="button" aria-pressed="false">按问题推荐</button></div>
+    <label class="search">
+      <svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg>
+      <input type="search" placeholder="搜索学科、模型或关键词" aria-label="搜索模型或输入问题" autocomplete="off">
+    </label>
+  </form>
+</header>
+<main>
+  <section class="atlas">
+    <h1>思维模型图谱</h1>
+    <div class="legend"></div>
+    <svg id="graph" viewBox="-390 -300 780 600" role="group" aria-label="选择学科查看模型与提问">
+      <g fill="none" stroke="#ccd3ca"><circle r="235" stroke-dasharray="2 5"/><circle r="160"/><circle r="102" stroke-dasharray="2 4"/></g>
+      <g id="branches"></g>
+      <circle r="85" fill="#fffefa" stroke="#cbd3c9"/>
+      <g text-anchor="middle"><text id="total" y="5" style="font:54px Georgia,serif"></text><text y="36" style="font:15px system-ui;letter-spacing:4px">模型条目</text></g>
+    </svg>
+    <label class="mobile"><select aria-label="切换学科"></select></label>
+  </section>
+  <aside>
+    <div aria-live="polite"><p id="context"></p><div class="title"><h2></h2><span id="count"></span></div></div>
+    <div id="results"></div>
+  </aside>
+</main>
+<script type="application/json" id="catalog"><!-- catalog --></script>
+<script>
+'use strict';
+const recommend = (() => {
+  const module = {};
+  /* recommend.js */
+  return module.exports;
+})();
+const groups = JSON.parse(document.querySelector('#catalog').textContent);
+const byName = new Map(groups.map(group => [group.name, group]));
+const modules = new Map(groups.map(group => [group.name, new Set(group.models.map(m => m.name))]));
+const themes = [
+  ['三大方法论','#ad492a','#fbefe8'], ['自然科学','#126954','#eaf3eb'],
+  ['社会与商业','#385f98','#edf1fa'], ['哲学与实践','#82579a','#f5eef8']
+];
+const $ = s => document.querySelector(s);
+const input = $('input');
+const modes = [...document.querySelectorAll('.modes button')];
+const select = $('select');
+const all = groups.flatMap(group => group.models.map(model => ({group, model})));
+let current = byName.get('经济学') || groups[0];
+let ask = false;
+function theme(group) {
+  return themes[Number(group.file.split('/').pop().slice(0,2))] || themes[0];
+}
+function element(tag, text) {
+  const el = document.createElement(tag);
+  el.textContent = text;
+  return el;
+}
+function svg(parent, tag, attrs) {
+  const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [key, value] of Object.entries(attrs)) el.setAttribute(key, value);
+  parent.append(el);
+  return el;
+}
+function choose(group) {
+  current = group;
+  input.value = '';
+  render();
+  if (matchMedia('(max-width:920px)').matches) $('aside').scrollIntoView();
+}
+function draw() {
+  $('#total').textContent = all.length;
+  for (const [name, color] of themes) {
+    const label = element('span',name);
+    label.style.setProperty('--c',color);
+    $('.legend').append(label);
+  }
+  const step = Math.PI * 2 / groups.length;
+  groups.forEach((group, i) => {
+    select.add(new Option(group.name, group.name));
+    const a = (i + .5) * step - Math.PI / 2;
+    const x = Math.cos(a), y = Math.sin(a);
+    const side = x < 0 ? -1 : 1;
+    const width = Math.max(72, group.name.length * 19 + 16);
+    // Space labels along each semicircle with a minimum vertical gap at the poles.
+    const fraction = (i + .5) * 2 / groups.length;
+    const position = Math.min(fraction, 2 - fraction);
+    const ty = 211 * (position * 2 - 1) + 53 * y;
+    const tx = side * Math.min(378 - width, Math.max(240 * Math.abs(x), Math.sqrt(Math.max(0, 242**2 - ty**2))) + 8);
+    const node = svg($('#branches'), 'g', {class:'branch', tabindex:0, role:'button', 'aria-label':group.name});
+    node.style.setProperty('--c', theme(group)[1]);
+    const arc = svg(node, 'g', {transform:'rotate(' + a*180/Math.PI + ')'});
+    svg(arc, 'path', {d:'M86 0 H179', stroke:'currentColor',opacity:.36});
+    svg(arc, 'path', {d:'M88 -8 A88 88 0 0 1 88 8',stroke:'currentColor','stroke-width':5,fill:'none'});
+    svg(arc, 'circle', {cx:177,cy:0,r:5,fill:'currentColor'});
+    group.models.forEach((m, j) => {
+      const angle = (j - (group.models.length - 1)/2) * .021;
+      const dx = 212 * Math.cos(angle), dy = 212 * Math.sin(angle);
+      svg(arc,'path',{d:'M177 0 Q192 0 '+dx+' '+dy,fill:'none',stroke:'currentColor',opacity:.45});
+      svg(arc,'circle',{cx:dx,cy:dy,r:2,fill:'currentColor'});
+    });
+    svg(node,'path',{d:'M'+(218*x)+' '+(218*y)+' L'+(tx-side*4)+' '+ty,stroke:'currentColor',opacity:.38});
+    svg(node,'rect',{x:tx - (side < 0 ? width : 0),y:ty-15,width,height:30,rx:5});
+    svg(node,'text',{x:tx + side*9,y:ty+5.5,'text-anchor':side < 0 ? 'end' : 'start'}).textContent = group.name;
+    node.onclick = () => choose(group);
+    node.onkeydown = e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(group); }
+    };
+  });
+}
+function card({group,model}, i, multiple) {
+  const details = element('details','');
+  const summary = element('summary','');
+  const index = element('small',String(i + 1).padStart(2,'0'));
+  summary.append(index,(multiple ? group.name + ' · ' : '') + model.name);
+  details.append(summary,element('p',model.principle));
+  const q = element('div', '');
+  q.className = 'question';
+  q.append(element('b','试着问自己'),model.question);
+  const source = element('div',group.file + ':' + model.line);
+  source.className = 'source';
+  details.append(q,source);
+  details.open = i === 0;
+  return details;
+}
+function render() {
+  const term = input.value.trim().toLowerCase();
+  let rows, subtitle, title;
+  if (term && ask) {
+    const {topics,models} = recommend(term,modules);
+    rows = models.map(m => {
+      const group = byName.get(m.module);
+      return {group,model:group.models.find(item => item.name === m.name)};
+    });
+    title = '推荐模型';
+    subtitle = topics.join(' · ') || '通用视角';
+  } else if (term) {
+    rows = all.filter(({group,model}) => [group.name,model.name,model.principle,model.question].some(s=>s.toLowerCase().includes(term)));
+    rows.sort((a,b) => Number(b.model.name.toLowerCase().includes(term))-Number(a.model.name.toLowerCase().includes(term)));
+    title = '搜索结果';
+    subtitle = '全库检索';
+  } else {
+    rows = all.filter(item => item.group === current);
+    title = current.name;
+    subtitle = theme(current)[0];
+  }
+  const hits = new Set(rows.map(row => row.group));
+  [...$('#branches').children].forEach((node, i) => {
+    const active = hits.has(groups[i]);
+    node.classList.toggle('active', active);
+    node.classList.toggle('dim', !!term && !active);
+    node.setAttribute('aria-pressed', String(active));
+  });
+  const [,accent,tint] = theme(rows[0]?.group || current);
+  $('aside').style.setProperty('--accent', accent);
+  $('aside').style.setProperty('--tint', tint);
+  select.value = current.name;
+  $('#context').textContent = subtitle;
+  $('h2').textContent = title;
+  $('#count').textContent = rows.length + ' 个模型';
+  const empty = element('p','没有匹配的模型。试试“机会成本”，或切换到“按问题推荐”。');
+  empty.id = 'empty';
+  $('#results').replaceChildren(...(rows.length ? rows.map((row,i)=>card(row,i,!!term)) : [empty]));
+}
+modes.forEach((btn,i) => btn.onclick = () => {
+  ask = i === 1;
+  modes.forEach(b => b.setAttribute('aria-pressed',String(b === btn)));
+  input.placeholder = ask ? '例如：要不要辞职做副业？' : '搜索学科、模型或关键词';
+  input.focus();
+  render();
+});
+input.oninput = render;
+$('form').onsubmit = e => { e.preventDefault(); $('aside').scrollIntoView(); };
+select.onchange = () => choose(byName.get(select.value));
+draw();
+render();
+</script>
+</html>

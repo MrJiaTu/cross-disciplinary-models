@@ -48,6 +48,16 @@ node bin/cdm.js --recommend "Should I quit my job to launch a startup?"
 
 The offline matcher uses Chinese and English keywords across 12 topics to suggest 3–6 models from distinct modules. It combines relevant topics and falls back to general questions when no topic matches. Each suggestion includes the original Chinese question and its source file and line. Use those questions to examine your evidence before making a decision. Pass `-` to read from standard input and keep sensitive questions out of shell history.
 
+## Explore the interactive map
+
+```bash
+node bin/cdm.js --map models.html
+```
+
+Open the generated file in a browser. Select a discipline to explore its models, questions and source locations. Search for “心流” to compare entries across disciplines, or switch to “按问题推荐” and enter a question to highlight relevant disciplines. A dropdown is available on small screens.
+
+The standalone Chinese HTML file runs offline, includes the model entries and recommendation rules, and leaves your review history private. To refresh it after a library update, choose a new filename. The command preserves existing files.
+
 ## Check a report
 
 Save a Chinese Markdown response and run these commands from the repository root. The checker runs locally without a network connection or API key.
