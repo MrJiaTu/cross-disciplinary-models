@@ -127,12 +127,6 @@ function parseArgs(argv) {
       if (!out.map || out.map.startsWith('-') || !/\.html$/i.test(out.map) || argv.length !== 2) {
         fail('请单独使用 --map <新文件.html>');
       }
-    } else if (a === '--recommend') {
-      const question = argv[++i];
-      if (!question || question.startsWith('--') || argv.length !== 2) {
-        fail('请单独使用 --recommend "问题" 或 --recommend -');
-      }
-      out.question = question;
     } else if (a === '--check-output') {
       out.output = argv[++i];
       if (!out.output || out.output.startsWith('--') || argv.length !== 2) {
@@ -151,7 +145,10 @@ function usage(log) {
   log('用法：cdm --tool <' + Object.keys(TOOLS).join('|') + '> [--global] [--dir <path>] [--dry-run]');
   log('     cdm --all          为当前目录已检测到的所有宿主安装');
   log('     cdm --print        输出自包含精简提示词（粘贴进 ChatGPT / 豆包 / DeepSeek 等）');
-  log('     cdm --recommend "问题"  按关键词推荐模型、提问与出处（- 表示标准输入）');
+  log('     cdm --recommend "问题"  显示推荐理由、提问与出处（- 表示标准输入）');
+  log('     cdm --route "问题"  输出推荐模型与理由（JSON）');
+  log('     cdm --search "查询" [数量]  搜索模型，默认 10 条，最多 50 条（JSON）');
+  log('     cdm --related <ID> [深度]   查询有向关联路径，默认 1 层，最多 3 层（JSON）');
   log('     cdm --map <新文件.html>  导出交互式离线模型图谱');
   log('     cdm --stats        统计各参考文件的模块数与模型条目数');
   log('     cdm --models       输出整个结构化模型库（JSON）');
@@ -354,8 +351,24 @@ function readReport(file) {
 function exportMap(file) {
   const template = fs.readFileSync(path.join(__dirname, 'map.html'), 'utf8');
   const recommend = fs.readFileSync(path.join(__dirname, 'recommend.js'), 'utf8');
-  const data = JSON.stringify(readCatalog().groups).replace(/</g, '\\u003c');
-  const html = template.replace('/* recommend.js */', () => recommend).replace('<!-- catalog -->', () => data);
+  const engine = fs.readFileSync(path.join(__dirname, 'engine.js'), 'utf8');
+  const { groups } = readCatalog();
+  // Keep Markdown-only catalogs browsable before the structured export is built.
+  if (fs.existsSync(path.join(PKG_ROOT, 'data/models.json'))) {
+    const records = require('../data/models.json').models;
+    const byLabel = new Map(records.map(m => [m.discipline + '·' + m.name, m]));
+    for (const group of groups) {
+      for (const entry of group.models) {
+        const record = byLabel.get(group.name + '·' + entry.name);
+        if (!record) continue;
+        const { id, applicable_scenarios, related_models, limitations } = record;
+        Object.assign(entry, { id, applicable_scenarios, related_models, limitations });
+      }
+    }
+  }
+  const data = JSON.stringify(groups).replace(/</g, '\\u003c');
+  const html = template.replace('/* recommend.js */', () => recommend)
+    .replace('/* engine.js */', () => engine).replace('<!-- catalog -->', () => data);
   try {
     fs.writeFileSync(file, html, { flag: 'wx' });
   } catch (err) {
@@ -365,40 +378,56 @@ function exportMap(file) {
   console.log('图谱已生成。用浏览器打开 ' + file + ' 即可离线浏览。');
 }
 
-function showRecommendations(input) {
-  const question = (input === '-' ? fs.readFileSync(0, 'utf8') : input).trim();
-  if (!question) fail('请输入要分析的问题');
-  const { modules } = readCatalog();
-  const { topics, models } = require('./recommend')(question, modules);
-  const library = require('../data/models.json').models;
-  console.log(topics.length ? '匹配场景：' + topics.join('、') : '未匹配到具体场景，先用以下通用模型。');
-  for (const model of models) {
-    const source = modules.get(model.module).get(model.name);
-    if (!source.question) throw new Error(source.file + ':' + source.line + ' 缺少分析提问');
-    const entry = library.find(m => m.discipline === model.module && m.name === model.name);
-    if (!entry) throw new Error('结构化模型库缺少 ' + model.name + '，请运行 npm run build:models');
-    console.log('\n【' + model.module + '·' + model.name + '】 ' + source.file + ':' + source.line + '  ' + entry.id);
-    console.log(source.question);
+function query(args, engine) {
+  const [action, input, option] = args;
+  const numbered = action === '--search' || action === '--related';
+  if (!input || input.startsWith('--') || args.length > (numbered ? 3 : 2) ||
+      (option !== undefined && !/^\d+$/.test(option))) {
+    throw new Error('参数错误，请用 cdm --help 查看 ' + action + ' 的用法');
   }
+  const fromText = !['--model', '--related'].includes(action);
+  const text = fromText && input === '-' ? fs.readFileSync(0, 'utf8') : input;
+  const amount = option === undefined ? undefined : Number(option);
+  if (action === '--search') return engine.search(text, amount);
+  if (action === '--related') return engine.related(text, amount);
+  if (action === '--model') {
+    const model = engine.get(text);
+    if (!model) throw new Error('未知模型 ID：' + text);
+    return model;
+  }
+  return engine.route(text);
+}
+
+function showRecommendations({ topics, models }) {
+  console.log(topics.length ? '匹配场景：' + topics.join('、') : '结合模型库匹配和通用视角。');
+  for (const { model, reasons } of models) {
+    const { file, line } = model.source;
+    console.log('\n【' + model.discipline + '·' + model.name + '】 ' + file + ':' + line + '  ' + model.id);
+    console.log(reasons.join(' '));
+    console.log(model.questions[0]);
+  }
+}
+
+function createEngine() {
+  return require('./engine')(require('../data/models.json').models);
 }
 
 function main() {
   const args = process.argv.slice(2);
   if (args[0] === 'benchmark') return require('./benchmark')(args.slice(1));
   if (args[0] === 'review') return require('./review')(args.slice(1), readReport);
-  if (args[0] === '--models' || args[0] === '--model') {
-    const single = args[0] === '--model';
-    if (args.length !== (single ? 2 : 1)) fail('请单独使用 --models 或 --model <ID>');
-    const library = require('../data/models.json');
-    const result = single ? library.models.find(m => m.id === args[1]) : library;
-    if (!result) throw new Error('未知模型 ID：' + args[1]);
-    process.stdout.write(JSON.stringify(result, null, 2) + '\n');
-    return;
+  if (args[0] === '--models') {
+    if (args.length !== 1) fail('请单独使用 --models');
+    return console.log(JSON.stringify(require('../data/models.json'), null, 2));
+  }
+  if (['--model', '--search', '--related', '--route', '--recommend'].includes(args[0])) {
+    const result = query(args, createEngine());
+    if (args[0] === '--recommend') return showRecommendations(result);
+    return console.log(JSON.stringify(result, null, 2));
   }
   const opts = parseArgs(args);
   if (opts.help) return usage(console.log);
   if (opts.map) return exportMap(opts.map);
-  if (opts.question) return showRecommendations(opts.question);
   if (opts.output) {
     readReport(opts.output);
     return console.log('PASS — 章节、置信度、模型归属与对账日期通过格式检查。请人工核对事实和判断。');

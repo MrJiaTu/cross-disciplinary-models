@@ -48,6 +48,16 @@ node bin/cdm.js --recommend "Should I quit my job to launch a startup?"
 
 The offline matcher uses Chinese and English keywords across 12 topics to suggest 3–6 models from distinct modules. It combines relevant topics and falls back to general questions when no topic matches. Each suggestion includes the original Chinese question and its source file and line. Use those questions to examine your evidence before making a decision. Pass `-` to read from standard input and keep sensitive questions out of shell history.
 
+## Search, recommendations and related models
+
+```bash
+node bin/cdm.js --search "心流" 3
+node bin/cdm.js --route "如何给订单服务安排备用数据库？"
+node bin/cdm.js --related engineering.redundancy 2
+```
+
+These commands return JSON. Search uses names, IDs, scenarios, principles, questions and limitations. It defaults to 10 results and accepts up to 50. Routing explains each choice using topic rules and text overlap. Rephrasing can change the matches. Both commands accept `-` for standard input. Related models follow directed editorial links for one to three hops (default one), returning one shortest ID path per target.
+
 ## Structured model library in v1.6
 
 [189 entries in JSON](data/models.json) · [JSON Schema](data/models.schema.json) · [Field guide and Python example (Chinese)](data/README.md)
@@ -71,7 +81,7 @@ The [decision benchmark](benchmarks/README.md) includes 12 Chinese questions on 
 node bin/cdm.js --map models.html
 ```
 
-Open the generated file in a browser. Select a discipline to explore its models, questions and source locations. Search for “心流” to compare entries across disciplines, or switch to “按问题推荐” and enter a question to highlight relevant disciplines. A dropdown is available on small screens.
+Open the generated file in a browser. Select a discipline to explore questions, limitations and sources. Follow the arrows in a card to visit related models. Search for “心流” to compare entries across disciplines, or switch to “按问题推荐” and enter a question to highlight relevant disciplines. A dropdown is available on small screens.
 
 The standalone Chinese HTML file runs offline, includes the model entries and recommendation rules, and leaves your review history private. To refresh it after a library update, choose a new filename. The command preserves existing files.
 

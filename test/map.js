@@ -45,6 +45,13 @@ try {
     }
   }
   assert.strictEqual(sources.size, 189);
+  const entries = catalog.flatMap(group => group.models);
+  const ids = new Set(entries.map(m => m.id));
+  assert.strictEqual(ids.size, 189);
+  for (const model of entries) {
+    assert.ok(model.limitations.length && model.applicable_scenarios.length);
+    assert.ok(model.related_models.length && model.related_models.every(id => ids.has(id)));
+  }
   const accounting = catalog.find(group => group.name === '会计学');
   assert.strictEqual(accounting.file, 'references/02-society-economy-business.md');
   const cash = accounting.models.find(model => model.name === '现金流为王');

@@ -55,6 +55,10 @@ details p{line-height:1.85;color:#394945;overflow-wrap:anywhere}
 .question{margin:17px 0 12px;padding:14px 17px;background:var(--tint);border-left:3px solid var(--accent)}
 .question b{display:block;font-size:12px;letter-spacing:.12em;color:var(--accent);margin-bottom:3px}
 .source{margin-bottom:19px;font:12px/1.5 ui-monospace,monospace;color:var(--muted);overflow-wrap:anywhere}
+.related{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.related button{font-size:13px;color:var(--accent);background:var(--tint);border-radius:5px;padding:5px 10px;text-align:left}
+.related button:hover{text-decoration:underline}
+details .note{color:var(--muted);font-size:14px}
 #empty{padding:22px 0;color:var(--muted)}
 .mobile{display:none}
 @media(min-width:921px){.atlas{position:sticky;top:0;align-self:start}}
@@ -117,7 +121,11 @@ const recommend = (() => {
 })();
 const groups = JSON.parse(document.querySelector('#catalog').textContent);
 const byName = new Map(groups.map(group => [group.name, group]));
-const modules = new Map(groups.map(group => [group.name, new Set(group.models.map(m => m.name))]));
+const createEngine = (require => {
+  const module = {};
+  /* engine.js */
+  return module.exports;
+})(() => recommend);
 const themes = [
   ['三大方法论','#ad492a','#fbefe8'], ['自然科学','#126954','#eaf3eb'],
   ['社会与商业','#385f98','#edf1fa'], ['哲学与实践','#82579a','#f5eef8']
@@ -127,6 +135,11 @@ const input = $('input');
 const modes = [...document.querySelectorAll('.modes button')];
 const select = $('select');
 const all = groups.flatMap(group => group.models.map(model => ({group, model})));
+const byId = new Map(all.map((row,i) => [row.model.id || 'local.' + i, row]));
+const engine = createEngine([...byId].map(([id, {group, model}]) => ({
+  ...model, id, discipline:group.name, description:model.principle, questions:[model.question],
+  source:{label:model.sourceLabel}, related_models:model.related_models || [],
+})));
 let current = byName.get('经济学') || groups[0];
 let ask = false;
 function theme(group) {
@@ -189,7 +202,12 @@ function draw() {
     };
   });
 }
-function card({group,model}, i, multiple) {
+function note(text) {
+  const p = element('p',text);
+  p.className = 'note';
+  return p;
+}
+function card({group,model,reasons}, i, multiple) {
   const details = element('details','');
   const summary = element('summary','');
   const index = element('small',String(i + 1).padStart(2,'0'));
@@ -200,7 +218,28 @@ function card({group,model}, i, multiple) {
   q.append(element('b','试着问自己'),model.question);
   const source = element('div',group.file + ':' + model.line);
   source.className = 'source';
-  details.append(q,source);
+  if (reasons) details.append(note(reasons.join(' ')));
+  details.append(q);
+  if (model.limitations) details.append(note('使用边界 · ' + model.limitations.join(' ')));
+  if (model.id) {
+    const links = element('div','');
+    links.className = 'related';
+    for (const {model:next} of engine.related(model.id)) {
+      const button = element('button', '→ ' + next.discipline + ' · ' + next.name);
+      button.onclick = () => {
+        setMode(false);
+        input.value = next.id;
+        current = byName.get(next.discipline);
+        render();
+        $('#results summary').focus({preventScroll:true});
+        $('aside').scrollIntoView();
+      };
+      links.append(button);
+    }
+    details.append(links);
+    source.prepend(model.id, element('br',''));
+  }
+  details.append(source);
   details.open = i === 0;
   return details;
 }
@@ -208,15 +247,14 @@ function render() {
   const term = input.value.trim().toLowerCase();
   let rows, subtitle, title;
   if (term && ask) {
-    const {topics,models} = recommend(term,modules);
-    rows = models.map(m => {
-      const group = byName.get(m.module);
-      return {group,model:group.models.find(item => item.name === m.name)};
-    });
+    const {topics,models} = engine.route(term);
+    rows = models.map(({model,reasons}) => ({...byId.get(model.id),reasons}));
     title = '推荐模型';
     subtitle = topics.join(' · ') || '通用视角';
   } else if (term) {
-    rows = all.filter(({group,model}) => [group.name,model.name,model.principle,model.question].some(s=>s.toLowerCase().includes(term)));
+    rows = byId.has(term) ? [byId.get(term)] : all.filter(({group,model}) =>
+      [group.name, model.name, model.principle, model.question, model.id, model.sourceLabel,
+       ...(model.limitations || []), ...(model.applicable_scenarios || [])].some(s=>s?.toLowerCase().includes(term)));
     rows.sort((a,b) => Number(b.model.name.toLowerCase().includes(term))-Number(a.model.name.toLowerCase().includes(term)));
     title = '搜索结果';
     subtitle = '全库检索';
@@ -243,10 +281,13 @@ function render() {
   empty.id = 'empty';
   $('#results').replaceChildren(...(rows.length ? rows.map((row,i)=>card(row,i,!!term)) : [empty]));
 }
-modes.forEach((btn,i) => btn.onclick = () => {
-  ask = i === 1;
-  modes.forEach(b => b.setAttribute('aria-pressed',String(b === btn)));
+function setMode(questionMode) {
+  ask = questionMode;
+  modes.forEach((btn,i) => btn.setAttribute('aria-pressed',String(i === Number(ask))));
   input.placeholder = ask ? '例如：要不要辞职做副业？' : '搜索学科、模型或关键词';
+}
+modes.forEach((btn,i) => btn.onclick = () => {
+  setMode(i === 1);
   input.focus();
   render();
 });
