@@ -62,6 +62,32 @@ node bin/cdm.js --related engineering.redundancy 2
 
 关联查询沿编辑标注的方向查找，默认一层，最多三层。每个目标只返回一次，并保留一条最短 ID 路径。两条模型之间的链接表示适合一起参考，不代表因果关系。
 
+## 在 AI 客户端中接入 MCP
+
+支持本地 stdio 的客户端可以按需调用模型库。克隆仓库后，把下面的路径换成本机绝对路径，按客户端约定合并到现有配置。若客户端找不到 Node.js，也把 `node` 改成可执行文件的绝对路径。
+
+```json
+{
+  "mcpServers": {
+    "cdm": {
+      "command": "node",
+      "args": ["/absolute/path/cross-disciplinary-models/bin/cdm.js", "mcp"]
+    }
+  }
+}
+```
+
+重新加载后，试着让 AI「用 cdm 查机会成本，列出两层内相关的模型，并指出一个容易误用的地方」。可用工具如下。
+
+| 工具 | 参数 | 返回 |
+| --- | --- | --- |
+| `cdm_get_model` | `id` | 含原理、提问、边界和来源的完整记录 |
+| `cdm_search` | `query`、可选 `limit` | 匹配记录列表 |
+| `cdm_related` | `id`、可选 `depth` | 有向路径及对应模型 |
+| `cdm_recommend` | `question` | 主题、模型和推荐理由 |
+
+`node bin/cdm.js mcp` 启动后会等待客户端输入。服务仅通过标准输入输出收发协议消息，支持 2025-06-18、2025-03-26 和 2024-11-05，结果为 JSON 文本。工具在本地只读运行，不访问复盘记录。客户端如何处理对话和工具结果取决于其隐私设置。
+
 ## v1.6 结构化模型库
 
 [189 条模型数据](data/models.json) · [JSON Schema](data/models.schema.json) · [字段说明和 Python 示例](data/README.md)

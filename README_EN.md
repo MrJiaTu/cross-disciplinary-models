@@ -58,6 +58,23 @@ node bin/cdm.js --related engineering.redundancy 2
 
 These commands return JSON. Search uses names, IDs, scenarios, principles, questions and limitations. It defaults to 10 results and accepts up to 50. Routing explains each choice using topic rules and text overlap. Rephrasing can change the matches. Both commands accept `-` for standard input. Related models follow directed editorial links for one to three hops (default one), returning one shortest ID path per target.
 
+## Connect an MCP client
+
+Clone the repository and merge this example into a client that supports local stdio servers. Replace the script path with its absolute path and use the absolute Node.js executable path if required.
+
+```json
+{
+  "mcpServers": {
+    "cdm": {
+      "command": "node",
+      "args": ["/absolute/path/cross-disciplinary-models/bin/cdm.js", "mcp"]
+    }
+  }
+}
+```
+
+Reload the client and ask it to look up `economics.opportunity-cost` and follow its links. The four read-only tools are `cdm_get_model(id)`, `cdm_search(query, limit?)`, `cdm_related(id, depth?)` and `cdm_recommend(question)`. Results are JSON text. The server supports protocol versions 2025-06-18, 2025-03-26 and 2024-11-05. It runs locally and leaves review history private. Your client controls where it sends questions and results.
+
 ## Structured model library in v1.6
 
 [189 entries in JSON](data/models.json) · [JSON Schema](data/models.schema.json) · [Field guide and Python example (Chinese)](data/README.md)
