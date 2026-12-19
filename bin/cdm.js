@@ -158,6 +158,7 @@ function usage(log) {
   log('     cdm --model <ID>   按稳定 ID 输出单条模型（JSON）');
   log('     cdm --check        校验结构化模型库、精简版名单、README 计数及相对链接');
   log('     cdm --check-output <文件路径或 ->  校验中文分析报告格式（- 表示标准输入）');
+  log('     cdm benchmark      导出基准题、评分或比较两份作答');
   log('     cdm review         复盘报告：add / due / list / record / stats（运行 cdm review 查看用法）');
   log('     cdm --list         列出支持的宿主');
 }
@@ -383,6 +384,7 @@ function showRecommendations(input) {
 
 function main() {
   const args = process.argv.slice(2);
+  if (args[0] === 'benchmark') return require('./benchmark')(args.slice(1));
   if (args[0] === 'review') return require('./review')(args.slice(1), readReport);
   if (args[0] === '--models' || args[0] === '--model') {
     const single = args[0] === '--model';

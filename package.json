@@ -1,6 +1,6 @@
 {
   "name": "cross-disciplinary-models",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "description": "跨学科方法通论 Agent Skill —— 25+ 学科 189 条思维模型 + 资本论/矛盾论/实践论，把 AI 的分析变成可验证的判断。支持 Claude Code / Codex / Cursor / Windsurf / Cline / Gemini CLI / Qoder 与粘贴式宿主。",
   "keywords": [
     "agent-skill",
@@ -21,6 +21,7 @@
   "files": [
     "bin/",
     "data/",
+    "benchmarks/",
     "metadata/",
     "prompts/",
     "references/",
@@ -37,7 +38,7 @@
   "scripts": {
     "build:models": "node bin/models.js",
     "check": "node bin/cdm.js --check",
-    "test": "npm run check && node test/check.js && node test/models.js && node test/output.js && node test/recommend.js && node test/recommend-cli.js && node test/review.js && node test/map.js && node test/install.js"
+    "test": "npm run check && node test/check.js && node test/models.js && node test/benchmark.js && node test/output.js && node test/recommend.js && node test/recommend-cli.js && node test/review.js && node test/map.js && node test/install.js"
   },
   "repository": {
     "type": "git",

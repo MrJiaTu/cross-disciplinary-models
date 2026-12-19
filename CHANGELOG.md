@@ -2,6 +2,10 @@
 
 遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号用[语义化版本](https://semver.org/lang/zh-CN/)。
 
+## v1.7.0 — 2026-12-19
+
+- 新增 12 道决策基准题，覆盖职业、副业和技术方案。支持导出三种测试条件、按题评分和配对比较。
+
 ## v1.6.0 — 2026-12-19
 
 ### 新增

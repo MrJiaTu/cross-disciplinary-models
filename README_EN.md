@@ -61,6 +61,10 @@ The first command returns a single record. The second prints the full library as
 
 When evaluating an answer about leaving work for graduate school, check whether it uses the best feasible alternative for opportunity cost. Adding up salaries from mutually exclusive jobs would overstate the loss. This gives reviewers a concrete error to look for across different AI systems.
 
+## Compare answers on the same tasks
+
+The [decision benchmark](benchmarks/README.md) includes 12 Chinese questions on career, business and engineering decisions. Run `node bin/cdm.js benchmark export baseline` to export the questions without the answer key. Compare direct answers, a short checklist and the lite prompt. Scoring checks choices, and each case includes a rubric for human review of the explanation.
+
 ## Explore the interactive map
 
 ```bash
