@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Cross-Disciplinary Models Extension",
+  "description": "一个扩展包使用一个命名空间。加载时还需核对 ID 前缀、唯一性和关联目标。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "schema_version", "namespace", "models"],
+  "properties": {
+    "$schema": { "const": "./extension.schema.json" },
+    "schema_version": { "const": "1.0.0" },
+    "namespace": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+    },
+    "models": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/model" }
+    }
+  },
+  "$defs": {
+    "text": { "type": "string", "pattern": "\\S" },
+    "texts": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/text" }
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*\\.[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+    },
+    "model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id", "name", "discipline", "description", "applicable_scenarios",
+        "questions", "limitations", "related_models"
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "type": "string", "pattern": "^(?!\\s)(?!.*\\s$)(?!.*\\*\\*)[^【】\\r\\n]+$" },
+        "discipline": { "type": "string", "pattern": "^(?!\\s)(?!.*\\s$)(?!.*\\*\\*)[^【】\\r\\n·]+$" },
+        "description": { "$ref": "#/$defs/text" },
+        "applicable_scenarios": { "$ref": "#/$defs/texts" },
+        "questions": { "$ref": "#/$defs/texts" },
+        "limitations": { "$ref": "#/$defs/texts" },
+        "related_models": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/id" }
+        }
+      }
+    }
+  }
+}

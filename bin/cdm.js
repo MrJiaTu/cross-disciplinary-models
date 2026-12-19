@@ -155,6 +155,7 @@ function usage(log) {
   log('     cdm --model <ID>   按稳定 ID 输出单条模型（JSON）');
   log('     cdm --check        校验结构化模型库、精简版名单、README 计数及相对链接');
   log('     cdm --check-output <文件路径或 ->  校验中文分析报告格式（- 表示标准输入）');
+  log('     cdm --extension <扩展包.json> <命令>  可叠加，用于查询、推荐、报告检查、复盘和 MCP');
   log('     cdm mcp            启动本地只读 MCP 服务（stdio）');
   log('     cdm benchmark      导出基准题、评分或比较两份作答');
   log('     cdm review         复盘报告：add / due / list / record / stats（运行 cdm review 查看用法）');
@@ -335,14 +336,14 @@ function check() {
   console.log('\nPASS — 结构化模型库、精简版名单、README 计数和相对链接均已核对。');
 }
 
-function readReport(file) {
+function readReport(file, library) {
   let markdown;
   try {
     markdown = fs.readFileSync(file === '-' ? 0 : file, 'utf8');
   } catch (err) {
     throw new Error('无法读取 ' + file + '（' + err.code + '）');
   }
-  const report = require('./check-output').parseReport(markdown, readCatalog().modules);
+  const report = library.checkReport(markdown);
   if (report.problems.length) {
     throw new Error('FAIL — ' + report.problems.length + ' 处报告格式问题\n  ✗ ' + report.problems.join('\n  ✗ '));
   }
@@ -402,31 +403,43 @@ function query(args, engine) {
 function showRecommendations({ topics, models }) {
   console.log(topics.length ? '匹配场景：' + topics.join('、') : '结合模型库匹配和通用视角。');
   for (const { model, reasons } of models) {
-    const { file, line } = model.source;
-    console.log('\n【' + model.discipline + '·' + model.name + '】 ' + file + ':' + line + '  ' + model.id);
+    const { file, line, extension } = model.source;
+    const origin = extension ? '扩展包 ' + extension : file + ':' + line;
+    console.log('\n【' + model.discipline + '·' + model.name + '】 ' + origin + '  ' + model.id);
     console.log(reasons.join(' '));
-    console.log(model.questions[0]);
+    console.log(model.questions.join('\n'));
   }
 }
 
-function createEngine() {
-  return require('./engine')(require('../data/models.json').models);
-}
+const queries = ['--model', '--search', '--related', '--route', '--recommend'];
 
 function main() {
   const args = process.argv.slice(2);
+  const extensions = [];
+  while (args[0] === '--extension') {
+    const [, file] = args.splice(0, 2);
+    if (!file || file.startsWith('--')) throw new Error('请指定 --extension <扩展包.json>');
+    try {
+      extensions.push(JSON.parse(fs.readFileSync(file, 'utf8')));
+    } catch (err) {
+      throw new Error('无法读取扩展包 ' + file + '（' + (err.code || 'JSON 格式无效') + '）');
+    }
+  }
+  const usesLibrary = queries.includes(args[0]) || ['mcp', '--check-output', 'review'].includes(args[0]);
+  if (extensions.length && !usesLibrary) throw new Error('--extension 只适用于查询、推荐、报告检查、复盘和 MCP');
+  const library = usesLibrary ? require('..').createLibrary({ extensions }) : undefined;
   if (args[0] === 'mcp') {
     if (args.length !== 1) throw new Error('请单独使用 cdm mcp');
-    return require('./mcp')(createEngine());
+    return require('./mcp')(library);
   }
   if (args[0] === 'benchmark') return require('./benchmark')(args.slice(1));
-  if (args[0] === 'review') return require('./review')(args.slice(1), readReport);
+  if (args[0] === 'review') return require('./review')(args.slice(1), file => readReport(file, library));
   if (args[0] === '--models') {
     if (args.length !== 1) fail('请单独使用 --models');
     return console.log(JSON.stringify(require('../data/models.json'), null, 2));
   }
-  if (['--model', '--search', '--related', '--route', '--recommend'].includes(args[0])) {
-    const result = query(args, createEngine());
+  if (queries.includes(args[0])) {
+    const result = query(args, library);
     if (args[0] === '--recommend') return showRecommendations(result);
     return console.log(JSON.stringify(result, null, 2));
   }
@@ -434,7 +447,7 @@ function main() {
   if (opts.help) return usage(console.log);
   if (opts.map) return exportMap(opts.map);
   if (opts.output) {
-    readReport(opts.output);
+    readReport(opts.output, library);
     return console.log('PASS — 章节、置信度、模型归属与对账日期通过格式检查。请人工核对事实和判断。');
   }
   if (opts.print) {

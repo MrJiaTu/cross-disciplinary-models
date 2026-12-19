@@ -1,7 +1,7 @@
 {
   "name": "cross-disciplinary-models",
-  "version": "1.9.0",
-  "description": "跨学科方法通论 Agent Skill —— 25+ 学科 189 条思维模型 + 资本论/矛盾论/实践论，把 AI 的分析变成可验证的判断。支持 Claude Code / Codex / Cursor / Windsurf / Cline / Gemini CLI / Qoder 与粘贴式宿主。",
+  "version": "2.0.0",
+  "description": "跨学科方法通论。189 条思维模型，支持本地检索、推荐、关联查询、报告检查和决策复盘。提供 Agent Skill、CLI、MCP 服务及 Node.js SDK。",
   "keywords": [
     "agent-skill",
     "claude-code",
@@ -10,15 +10,22 @@
     "mental-models",
     "cross-disciplinary",
     "cursor-rules",
-    "agents-md"
+    "agents-md",
+    "model-context-protocol",
+    "decision-support"
   ],
   "license": "MIT",
   "author": "MrJiaTu",
+  "main": "index.js",
+  "types": "index.d.ts",
   "bin": {
     "cdm": "bin/cdm.js",
     "cross-disciplinary-models": "bin/cdm.js"
   },
   "files": [
+    "index.js",
+    "index.d.ts",
+    "extensions/",
     "bin/",
     "data/",
     "benchmarks/",
@@ -26,6 +33,7 @@
     "prompts/",
     "references/",
     "examples/",
+    "SDK.md",
     "SKILL.md",
     "AGENTS.md",
     "README.md",
@@ -38,7 +46,7 @@
   "scripts": {
     "build:models": "node bin/models.js",
     "check": "node bin/cdm.js --check",
-    "test": "npm run check && node test/check.js && node test/models.js && node test/benchmark.js && node test/output.js && node test/recommend.js && node test/recommend-cli.js && node test/engine.js && node test/engine-cli.js && node test/mcp.js && node test/review.js && node test/map.js && node test/install.js"
+    "test": "npm run check && node test/check.js && node test/models.js && node test/benchmark.js && node test/output.js && node test/recommend.js && node test/recommend-cli.js && node test/engine.js && node test/engine-cli.js && node test/mcp.js && node test/extensions.js && node test/sdk.js && node test/review.js && node test/map.js && node test/install.js"
   },
   "repository": {
     "type": "git",

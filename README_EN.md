@@ -12,6 +12,21 @@ The framework spans 25+ disciplines — natural sciences (entropy & thermodynami
 
 ---
 
+## Using v2.0
+
+[Try a question](#start-with-a-question) · [Offline map](#explore-the-interactive-map) · [MCP setup](#connect-an-mcp-client) · [SDK guide in Chinese](SDK.md) · [Benchmark and pilot](benchmarks/README.md)
+
+Install with `npm install github:MrJiaTu/cross-disciplinary-models` for Node.js 14 or later. The CommonJS API includes [TypeScript declarations](index.d.ts). It works offline without runtime dependencies.
+
+```js
+const { createLibrary } = require('cross-disciplinary-models');
+const pack = require('cross-disciplinary-models/extensions/product-research.json');
+const library = createLibrary({ extensions: [pack] });
+console.log(library.route('怎样判断简化注册流程能否提高新用户激活率？').models[0]);
+```
+
+The default library contains 189 read-only entries. The optional [product research pack](extensions/README.md) adds three to this instance. The SDK supports `get`, `search`, `related`, `route` and `checkReport`. For CLI or MCP use, put `--extension /absolute/path/pack.json` before the command.
+
 ## See It in 30 Seconds
 
 Same question: *"I'm 24, two years into my job, 100k in savings, no debt. I want to marry and own a home debt-free before 30, while keeping cash flow. How do I plan this first 100k to compound?"*
@@ -75,7 +90,7 @@ Clone the repository and merge this example into a client that supports local st
 
 Reload the client and ask it to look up `economics.opportunity-cost` and follow its links. The four read-only tools are `cdm_get_model(id)`, `cdm_search(query, limit?)`, `cdm_related(id, depth?)` and `cdm_recommend(question)`. Results are JSON text. The server supports protocol versions 2025-06-18, 2025-03-26 and 2024-11-05. It runs locally and leaves review history private. Your client controls where it sends questions and results.
 
-## Structured model library in v1.6
+## Structured model library
 
 [189 entries in JSON](data/models.json) · [JSON Schema](data/models.schema.json) · [Field guide and Python example (Chinese)](data/README.md)
 

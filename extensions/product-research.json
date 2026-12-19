@@ -1,0 +1,74 @@
+{
+  "$schema": "./extension.schema.json",
+  "schema_version": "1.0.0",
+  "namespace": "product-research",
+  "models": [
+    {
+      "id": "product-research.jobs-to-be-done",
+      "name": "用户任务分析",
+      "discipline": "产品研究",
+      "description": "从用户最近一次真实经历中还原触发情境、想达成的结果和现有替代做法，判断产品应优先解决哪个问题。",
+      "applicable_scenarios": [
+        "通过用户访谈判断注册流失是因为步骤繁琐，还是用户只想先预览内容",
+        "客户要求增加批量导出功能时，查清他们拿到文件后还要做什么"
+      ],
+      "questions": [
+        "上一次遇到这个问题时，是什么事促使用户开始行动？怎样才算完成了任务？",
+        "当时用户实际采用了什么替代办法？它在哪一步让用户付出了额外的时间或费用？"
+      ],
+      "limitations": [
+        "访谈可以提出需求假设，不能直接估算需求占比或付费意愿。还要纳入放弃使用的人，并用实际行为核对回忆。"
+      ],
+      "related_models": [
+        "anthropology.participant-observation",
+        "product-research.usability-testing"
+      ]
+    },
+    {
+      "id": "product-research.usability-testing",
+      "name": "可用性测试",
+      "discipline": "产品研究",
+      "description": "让目标用户在没有操作提示的情况下完成真实任务，观察停顿、误操作和求助，找出需要修改的界面或流程。",
+      "applicable_scenarios": [
+        "找出新用户在注册流程中卡住的步骤",
+        "在开发前用原型检查店员能否独立完成部分退款"
+      ],
+      "questions": [
+        "怎样描述任务目标，才能避免提前告诉参与者该点哪个按钮？",
+        "用户最先在哪一步偏离预期？当时看到了什么，又期待发生什么？",
+        "改动后，新的参与者能否在相同条件下独立完成任务？"
+      ],
+      "limitations": [
+        "记录主持人何时提供了帮助，把协助后完成与独立完成分开统计。",
+        "少量观察能定位操作障碍，无法据此推算全体用户的流失率或改版带来的转化提升。"
+      ],
+      "related_models": [
+        "modern-philosophy.back-to-the-things-themselves",
+        "product-research.ab-testing"
+      ]
+    },
+    {
+      "id": "product-research.ab-testing",
+      "name": "A/B 测试",
+      "discipline": "产品研究",
+      "description": "将符合条件的用户随机分配到对照组和实验组，同期比较两版在预先指定的主要指标上的差异，并结合不确定性和不可接受的副作用决定是否推广。",
+      "applicable_scenarios": [
+        "通过随机对照实验评估简化注册流程能否提高新用户激活率",
+        "判断新版结账页能否提高支付转化率，同时控制误购退款风险"
+      ],
+      "questions": [
+        "谁有资格进入实验？按用户还是按团队随机分组，才能减少两组之间的相互影响？",
+        "主要指标的分母和观察期是什么？多大的改善才值得上线，哪些副作用会阻止上线？",
+        "按预定样本量和停止规则分析后，效果区间是否仍包含不可接受的损失？"
+      ],
+      "limitations": [
+        "用户跨组或同一团队成员相互影响时，先检查分组设计再解释组间差异。",
+        "避免反复查看结果并在首次显著时提前结束。样本不足时，未检出差异也无法证明两版等效。"
+      ],
+      "related_models": [
+        "statistics.correlation-and-causation",
+        "modern-philosophy.falsifiability"
+      ]
+    }
+  ]
+}

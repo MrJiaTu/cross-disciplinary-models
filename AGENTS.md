@@ -1,6 +1,6 @@
 # AGENTS.md
 
-本仓库是一个 Agent 技能包：**跨学科方法通论（cross-disciplinary-models）**。它不提供工具或 API，只提供一套可复用的分析方法与工作流。
+**跨学科方法通论（cross-disciplinary-models）** 提供可复用的分析方法与工作流。完整仓库还提供命令行、MCP 服务和 Node.js SDK。仅安装技能文件也可以按下列步骤分析。
 
 ## 何时启用
 

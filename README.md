@@ -12,6 +12,21 @@
 
 ---
 
+## v2.0 使用入口
+
+| 你想做什么 | 从这里开始 |
+| --- | --- |
+| 围绕一个决定找出值得追问的地方 | [试一个问题](#拿一个问题试试) · [离线图谱](#浏览交互式模型图谱) |
+| 在现有 AI 客户端里调用模型库 | [配置本地 MCP 服务](#在-ai-客户端中接入-mcp) |
+| 把模型接入自己的应用 | [Node.js SDK 与 TypeScript 类型](SDK.md) · [产品研究扩展包](extensions/README.md) |
+| 核对 AI 的输出和实际结果 | [报告检查](#检查一份分析报告) · [基准题与首轮试跑](benchmarks/README.md) |
+
+内置库有 189 条模型。按需加载产品研究包后，这个实例可以再使用用户任务分析、可用性测试和 A/B 测试。下面的命令可在仓库根目录直接运行。
+
+```bash
+node bin/cdm.js --extension extensions/product-research.json --recommend "怎样判断简化注册流程能否提高新用户激活率？"
+```
+
 ## 30 秒看效果
 
 同一个问题：*"24 岁，工作 2 年存了 10 万，无负债，想 30 岁前结婚 + 一套不负债的自住房 + 手上有现金流，第一个 10 万怎么规划才能复利？"*
@@ -88,7 +103,7 @@ node bin/cdm.js --related engineering.redundancy 2
 
 `node bin/cdm.js mcp` 启动后会等待客户端输入。服务仅通过标准输入输出收发协议消息，支持 2025-06-18、2025-03-26 和 2024-11-05，结果为 JSON 文本。工具在本地只读运行，不访问复盘记录。客户端如何处理对话和工具结果取决于其隐私设置。
 
-## v1.6 结构化模型库
+## 结构化模型库
 
 [189 条模型数据](data/models.json) · [JSON Schema](data/models.schema.json) · [字段说明和 Python 示例](data/README.md)
 
@@ -253,7 +268,7 @@ node bin/cdm.js --print          # 直接输出到终端；PowerShell 下用 --p
 node bin/cdm.js --stats           # 各参考文件的模块数 / 条目数 / 去重后唯一模型数
 npm run build:models             # 更改 references/ 或 metadata/ 后重建 JSON
 npm run check                    # 核对模型数据、精简版归属、README 计数与相对链接
-npm test                         # 另测报告格式与各宿主安装路径
+npm test                         # 覆盖命令行、SDK、MCP、扩展、报告、复盘和宿主安装
 ```
 
 本 README 与 `README_EN.md` 的数字必须与该输出一致。改过 `references/` 请重跑并同步中英两份 README。
