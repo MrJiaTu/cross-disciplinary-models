@@ -6,6 +6,7 @@
 
 ### 新增
 
+- `cdm --recommend "问题"` 根据中英文关键词推荐跨学科模型，显示原文提问、来源文件和行号。
 - `cdm --check-output <文件路径或 ->` 可离线检查中文 Markdown 报告的章节、日期、数值置信度和模型标签。[教学示例](examples/review-demo.md)可用于试跑。
 - `npm test` 覆盖模型归属、报告格式、安装路径和重复安装。
 

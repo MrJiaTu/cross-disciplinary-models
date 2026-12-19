@@ -38,6 +38,16 @@ All of the above has been reproduced on an independent host (Qoder + Qwen3.8-Fla
 
 ---
 
+## Start with a question
+
+From a checkout with Node.js 14 or later, run the following command.
+
+```bash
+node bin/cdm.js --recommend "Should I quit my job to launch a startup?"
+```
+
+The offline matcher uses Chinese and English keywords across 12 topics to suggest 3–6 models from distinct modules. It combines relevant topics and falls back to general questions when no topic matches. Each suggestion includes the original Chinese question and its source file and line. Use those questions to examine your evidence before making a decision. Pass `-` to read from standard input and keep sensitive questions out of shell history.
+
 ## Check a report
 
 Save a Chinese Markdown response and run these commands from the repository root. The checker runs locally without a network connection or API key.

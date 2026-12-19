@@ -9,6 +9,8 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 
+const readCatalog = require('./catalog');
+
 const PKG_ROOT = path.resolve(__dirname, '..');
 const SKILL_NAME = 'cross-disciplinary-models';
 const MARK_BEGIN = '<!-- BEGIN cross-disciplinary-models (managed block, do not edit inside) -->';
@@ -118,7 +120,13 @@ function parseArgs(argv) {
     else if (a === '--print' || a === '-p') out.print = true;
     else if (a === '--stats') out.stats = true;
     else if (a === '--check') out.check = true;
-    else if (a === '--check-output') {
+    else if (a === '--recommend') {
+      const question = argv[++i];
+      if (!question || question.startsWith('--') || argv.length !== 2) {
+        fail('请单独使用 --recommend "问题" 或 --recommend -');
+      }
+      out.question = question;
+    } else if (a === '--check-output') {
       out.output = argv[++i];
       if (!out.output || out.output.startsWith('--') || argv.length !== 2) {
         fail('请单独使用 --check-output <文件路径> 或 --check-output -');
@@ -136,6 +144,7 @@ function usage(log) {
   log('用法：cdm --tool <' + Object.keys(TOOLS).join('|') + '> [--global] [--dir <path>] [--dry-run]');
   log('     cdm --all          为当前目录已检测到的所有宿主安装');
   log('     cdm --print        输出自包含精简提示词（粘贴进 ChatGPT / 豆包 / DeepSeek 等）');
+  log('     cdm --recommend "问题"  按关键词推荐模型、提问与出处（- 表示标准输入）');
   log('     cdm --stats        统计各参考文件的模块数与模型条目数');
   log('     cdm --check        一致性校验：cdm-lite 封闭名单 / 两份 README 计数 / 全部相对链接');
   log('     cdm --check-output <文件路径或 ->  校验中文分析报告格式（- 表示标准输入）');
@@ -239,42 +248,6 @@ function rel(p) {
   return p.startsWith(home) ? '~' + p.slice(home.length).replace(/\\/g, '/') : path.relative(process.cwd(), p) || '.';
 }
 
-// Full reference labels and their short forms (without parenthetical notes)
-// are both valid. Keep ownership so a real model under the wrong module fails.
-function readCatalog() {
-  const dir = path.join(PKG_ROOT, 'references');
-  const short = (s) => s.replace(/（.*?）|\(.*?\)/g, '').trim();
-  const modules = new Map();
-  const entries = new Set();
-  const perFile = [];
-  for (const file of fs.readdirSync(dir).filter((f) => f.endsWith('.md')).sort()) {
-    const counts = { file, modules: 0, entries: 0 };
-    let current;
-    for (const line of fs.readFileSync(path.join(dir, file), 'utf8').split(/\r?\n/)) {
-      const heading = line.match(/^## 模块\d+：(.+)/);
-      const entry = line.match(/^- \*\*([^*]+)\*\*/);
-      if (heading) {
-        const name = heading[1].trim();
-        current = new Set();
-        modules.set(name, current);
-        modules.set(short(name), current);
-        counts.modules++;
-      } else if (entry) {
-        const name = entry[1].trim();
-        if (!current) fail(file + ' 中的条目「' + name + '」缺少模块标题');
-        current.add(name);
-        current.add(short(name));
-        entries.add(short(name));
-        counts.entries++;
-      }
-    }
-    perFile.push(counts);
-  }
-  const total = perFile.reduce((n, p) => n + p.entries, 0);
-  const totalModules = perFile.reduce((n, p) => n + p.modules, 0);
-  return { modules, entries, perFile, total, totalModules };
-}
-
 function stats() {
   const { entries, perFile, total, totalModules } = readCatalog();
   for (const p of perFile) {
@@ -370,9 +343,24 @@ function checkReport(file) {
   }
 }
 
+function showRecommendations(input) {
+  const question = (input === '-' ? fs.readFileSync(0, 'utf8') : input).trim();
+  if (!question) fail('请输入要分析的问题');
+  const { modules } = readCatalog();
+  const { topics, models } = require('./recommend')(question, modules);
+  console.log(topics.length ? '匹配场景：' + topics.join('、') : '未匹配到具体场景，先用以下通用模型。');
+  for (const model of models) {
+    const source = modules.get(model.module).get(model.name);
+    if (!source.question) throw new Error(source.file + ':' + source.line + ' 缺少分析提问');
+    console.log('\n【' + model.module + '·' + model.name + '】 ' + source.file + ':' + source.line);
+    console.log(source.question);
+  }
+}
+
 function main() {
   const opts = parseArgs(process.argv.slice(2));
   if (opts.help) return usage(console.log);
+  if (opts.question) return showRecommendations(opts.question);
   if (opts.output) return checkReport(opts.output);
   if (opts.print) {
     process.stdout.write(fs.readFileSync(path.join(PKG_ROOT, 'prompts', 'cdm-lite.md'), 'utf8'));
@@ -394,4 +382,9 @@ function main() {
   console.log('\n完成。重启该宿主后，提问「用跨学科思维模型帮我深度分析…」即可触发。');
 }
 
-main();
+try {
+  main();
+} catch (err) {
+  console.error('cdm: ' + err.message);
+  process.exitCode = 1;
+}
