@@ -16,7 +16,9 @@ const SKILL_NAME = 'cross-disciplinary-models';
 const MARK_BEGIN = '<!-- BEGIN cross-disciplinary-models (managed block, do not edit inside) -->';
 const MARK_END = '<!-- END cross-disciplinary-models -->';
 
-const PAYLOAD = ['SKILL.md', 'AGENTS.md', 'prompts', 'references'];
+const PAYLOAD = [
+  'SKILL.md', 'AGENTS.md', 'prompts', 'references', 'data/models.json', 'data/models.schema.json',
+];
 
 // ruleBody: the thin pointer written into vendor rule files.
 const ruleBody = (base, global) => [
@@ -152,7 +154,9 @@ function usage(log) {
   log('     cdm --recommend "问题"  按关键词推荐模型、提问与出处（- 表示标准输入）');
   log('     cdm --map <新文件.html>  导出交互式离线模型图谱');
   log('     cdm --stats        统计各参考文件的模块数与模型条目数');
-  log('     cdm --check        一致性校验：cdm-lite 封闭名单 / 两份 README 计数 / 全部相对链接');
+  log('     cdm --models       输出整个结构化模型库（JSON）');
+  log('     cdm --model <ID>   按稳定 ID 输出单条模型（JSON）');
+  log('     cdm --check        校验结构化模型库、精简版名单、README 计数及相对链接');
   log('     cdm --check-output <文件路径或 ->  校验中文分析报告格式（- 表示标准输入）');
   log('     cdm review         复盘报告：add / due / list / record / stats（运行 cdm review 查看用法）');
   log('     cdm --list         列出支持的宿主');
@@ -267,8 +271,9 @@ function stats() {
 
 function check() {
   const utf8 = (f) => fs.readFileSync(f, 'utf8');
-  const { modules, entries, perFile, total, totalModules } = readCatalog();
+  const { modules, entries, groups, perFile, total, totalModules } = readCatalog();
   const problems = [];
+  require('./models').checkSnapshot(groups);
 
   // 1. The lite prompt may omit entries but must preserve module membership.
   const lite = utf8(path.join(PKG_ROOT, 'prompts', 'cdm-lite.md'));
@@ -328,7 +333,7 @@ function check() {
     problems.forEach((p) => console.log('  ✗ ' + p));
     process.exit(1);
   }
-  console.log('\nPASS — cdm-lite 封闭名单、两份 README 计数、全部相对链接均一致。');
+  console.log('\nPASS — 结构化模型库、精简版名单、README 计数和相对链接均已核对。');
 }
 
 function readReport(file) {
@@ -364,11 +369,14 @@ function showRecommendations(input) {
   if (!question) fail('请输入要分析的问题');
   const { modules } = readCatalog();
   const { topics, models } = require('./recommend')(question, modules);
+  const library = require('../data/models.json').models;
   console.log(topics.length ? '匹配场景：' + topics.join('、') : '未匹配到具体场景，先用以下通用模型。');
   for (const model of models) {
     const source = modules.get(model.module).get(model.name);
     if (!source.question) throw new Error(source.file + ':' + source.line + ' 缺少分析提问');
-    console.log('\n【' + model.module + '·' + model.name + '】 ' + source.file + ':' + source.line);
+    const entry = library.find(m => m.discipline === model.module && m.name === model.name);
+    if (!entry) throw new Error('结构化模型库缺少 ' + model.name + '，请运行 npm run build:models');
+    console.log('\n【' + model.module + '·' + model.name + '】 ' + source.file + ':' + source.line + '  ' + entry.id);
     console.log(source.question);
   }
 }
@@ -376,6 +384,15 @@ function showRecommendations(input) {
 function main() {
   const args = process.argv.slice(2);
   if (args[0] === 'review') return require('./review')(args.slice(1), readReport);
+  if (args[0] === '--models' || args[0] === '--model') {
+    const single = args[0] === '--model';
+    if (args.length !== (single ? 2 : 1)) fail('请单独使用 --models 或 --model <ID>');
+    const library = require('../data/models.json');
+    const result = single ? library.models.find(m => m.id === args[1]) : library;
+    if (!result) throw new Error('未知模型 ID：' + args[1]);
+    process.stdout.write(JSON.stringify(result, null, 2) + '\n');
+    return;
+  }
   const opts = parseArgs(args);
   if (opts.help) return usage(console.log);
   if (opts.map) return exportMap(opts.map);

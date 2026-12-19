@@ -1,0 +1,450 @@
+[
+  {
+    "id": "cognition.dual-process-thinking",
+    "label": "认知心理学·系统1/系统2",
+    "applicable_scenarios": ["面试后用工作样本复核第一印象", "值班时区分能按惯例处理和需复查的告警"],
+    "limitations": ["慢思考也可能替直觉找理由，复核时要引入独立证据或事先约定的判据。"],
+    "related": ["认知心理学·确认偏误", "投资大师思维模型·芒格检查清单"]
+  },
+  {
+    "id": "cognition.anchoring",
+    "label": "认知心理学·锚定效应",
+    "applicable_scenarios": ["谈薪前独立估算同类岗位的薪酬区间", "采购议价时检验首轮报价对预算的影响"],
+    "limitations": ["首个报价可能包含配置或服务差异，先统一比较口径，再判断锚定造成的偏差。"],
+    "related": ["认知心理学·系统1/系统2", "经济学·供需"]
+  },
+  {
+    "id": "cognition.loss-aversion",
+    "label": "认知心理学·损失厌恶",
+    "applicable_scenarios": ["复盘因不愿认亏而推迟卖出的决定", "评估取消旧会员权益引发的反弹"],
+    "limitations": ["先确认当事人以什么为得失基准，不能用固定倍数推算个人对损失的反应。"],
+    "related": ["认知心理学·框架效应", "经济学·沉没成本"]
+  },
+  {
+    "id": "cognition.confirmation-bias",
+    "label": "认知心理学·确认偏误",
+    "applicable_scenarios": ["检查产品访谈是否只采纳支持上线的反馈", "投资前列出能推翻买入理由的证据"],
+    "limitations": ["主动找反例时也要核实来源和代表性，不能为了平衡意见给孤例与系统数据相同权重。"],
+    "related": ["现代哲学·可证伪性", "概率统计·贝叶斯更新"]
+  },
+  {
+    "id": "cognition.availability-heuristic",
+    "label": "认知心理学·可得性启发",
+    "applicable_scenarios": ["读到重大事故报道后重新评估出行风险", "用工单记录核对印象最深的投诉是否常见"],
+    "limitations": ["若近期事件伴随风险条件变化，应查同等条件下的发生率，不能直接套用历史均值。"],
+    "related": ["概率统计·基础概率", "信息论·信噪比"]
+  },
+  {
+    "id": "cognition.framing-effect",
+    "label": "认知心理学·框架效应",
+    "applicable_scenarios": ["对照成功率与失败率两种项目汇报", "测试强调节省金额或额外支出的定价文案"],
+    "limitations": ["先核对分母、时间范围和实际得失是否相同，否则无法把选择变化归因于措辞。"],
+    "related": ["认知心理学·损失厌恶", "函数思维·变量分离"]
+  },
+  {
+    "id": "cognition.endowment-effect",
+    "label": "认知心理学·禀赋效应",
+    "applicable_scenarios": ["比较旧车出售底价与自己愿为同款车支付的价格", "检查团队是否高估自建工具的价值"],
+    "limitations": ["先扣除迁移成本和专属用途带来的真实价值，再看持有者与买方的估值差距。"],
+    "related": ["认知心理学·损失厌恶", "历史学·路径依赖"]
+  },
+  {
+    "id": "cognition.peak-end-rule",
+    "label": "认知心理学·峰终定律",
+    "applicable_scenarios": ["追踪售后结案方式对事后评价的影响", "对照旅行日记与返程后最常提起的片段"],
+    "limitations": ["事后回忆不能替代全程记录，评估服务时仍要检查累计等待时间和反复出错的环节。"],
+    "related": ["脑科学·峰终定律", "语言表达·故事弧线"]
+  },
+  {
+    "id": "networks.structural-holes",
+    "label": "社会网络学·结构洞",
+    "applicable_scenarios": ["寻找能把一线客户反馈带给研发的人", "为互不往来的行业社群搭建合作渠道"],
+    "limitations": ["先核实两边有互补需求且愿意交换信息，缺少直接联系本身不能证明中介有价值。"],
+    "related": ["社会网络学·中心度", "经济学·比较优势"]
+  },
+  {
+    "id": "networks.strong-and-weak-ties",
+    "label": "社会网络学·强弱连接",
+    "applicable_scenarios": ["转行时向圈外熟人打听岗位线索", "创业组队时寻找能长期协作的伙伴"],
+    "limitations": ["联系频率无法单独说明信任或信息新鲜度，要分别核实合作记录和消息来源。"],
+    "related": ["社会网络学·网络密度与冗余", "实践论·直接经验与间接经验"]
+  },
+  {
+    "id": "networks.centrality",
+    "label": "社会网络学·中心度",
+    "applicable_scenarios": ["从工单转派记录中定位跨组瓶颈", "为新政策寻找能触达各团队负责人的传达者"],
+    "limitations": ["先定义连线代表咨询、审批还是转发，不能用通讯录人数直接推断决策权。"],
+    "related": ["社会网络学·结构洞", "系统论·系统边界"]
+  },
+  {
+    "id": "networks.small-world-effect",
+    "label": "社会网络学·小世界效应",
+    "applicable_scenarios": ["通过共同联系人安排专家引荐", "追踪消息从一个分部传到另一个分部的路径"],
+    "limitations": ["最短路径上的人未必愿意转介，要核实每一环的可达性，不能用平均步数承诺触达。"],
+    "related": ["社会网络学·强弱连接", "系统论·时间延迟"]
+  },
+  {
+    "id": "networks.tipping-point-rules",
+    "label": "社会网络学·传播三法则",
+    "applicable_scenarios": ["排查社群活动邀请在哪一环停止转发", "为公益倡议测试发起人、口号和发布时机"],
+    "limitations": ["若传播者、文案和时间同时变化，单次传播量无法区分三者贡献，应分开测试。"],
+    "related": ["社会网络学·中心度", "营销学·AARRR增长漏斗"]
+  },
+  {
+    "id": "networks.density-and-redundancy",
+    "label": "社会网络学·网络密度与冗余",
+    "applicable_scenarios": ["检查投资交流群的多条消息是否同源", "判断跨部门项目是否缺少日常协作联系"],
+    "limitations": ["高密度团队也可能拥有多元的外部信源，判断信息重复程度要追溯原始出处。"],
+    "related": ["社会网络学·结构洞", "信息论·冗余度"]
+  },
+  {
+    "id": "finance.risk-return-tradeoff",
+    "label": "金融学·风险收益对称",
+    "applicable_scenarios": ["核查高息理财产品由谁承担违约损失", "比较不同担保条件下的债券收益率"],
+    "limitations": ["承担更多风险未必能获得补偿，比较预期收益时要计入违约概率和违约后的回收金额。"],
+    "related": ["概率统计·期望值", "金融学·流动性"]
+  },
+  {
+    "id": "finance.leverage",
+    "label": "金融学·杠杆",
+    "applicable_scenarios": ["测算融资买入后触发追加保证金的跌幅", "评估举债扩产后销量下滑对股东权益的冲击"],
+    "limitations": ["只看负债倍数会漏掉中途被迫卖出的风险，还要核对利息、还款日和担保条款。"],
+    "related": ["会计学·资产=负债+所有者权益", "金融学·期限错配"]
+  },
+  {
+    "id": "finance.liquidity",
+    "label": "金融学·流动性",
+    "applicable_scenarios": ["核对家庭应急资产能否在付款日前到账", "估算企业急售库存时需要接受的折价"],
+    "limitations": ["日常小额成交价不能代表紧急大额变现价格，应按所需数量核实买盘和到账时间。"],
+    "related": ["金融学·期限错配", "会计学·现金流为王"]
+  },
+  {
+    "id": "finance.time-value-and-discounting",
+    "label": "金融学·时间价值与贴现",
+    "applicable_scenarios": ["比较一次性收款与分期收款的现值", "评估回款周期不同的设备投资方案"],
+    "limitations": ["现金流和贴现率要统一计息周期与通胀口径，并检查贴现率变化是否会颠倒方案排序。"],
+    "related": ["函数思维·指数与复利", "经济学·机会成本"]
+  },
+  {
+    "id": "finance.cycles",
+    "label": "金融学·周期",
+    "applicable_scenarios": ["结合库存和新订单判断是否扩产", "在信贷收紧时重估下一轮融资难度"],
+    "limitations": ["历史周期长度不能用来推算本轮拐点，应核对库存、信贷与需求信号是否一致。"],
+    "related": ["系统论·时间延迟", "历史学·历史周期"]
+  },
+  {
+    "id": "finance.reflexivity",
+    "label": "金融学·反身性",
+    "applicable_scenarios": ["分析股价上涨如何通过增发融资影响经营", "追踪抵押物降价、信贷收缩与被迫抛售的连锁反应"],
+    "limitations": ["价格与预期同向变化还不足以确认反馈回路，要查到融资或交易行为改变基本面的证据。"],
+    "related": ["系统论·正/负反馈回路", "概率统计·相关≠因果"]
+  },
+  {
+    "id": "finance.maturity-mismatch",
+    "label": "金融学·期限错配",
+    "applicable_scenarios": ["排查用短期贷款建设长期项目的续贷风险", "核对基金赎回安排与底层资产回款日期"],
+    "limitations": ["平均期限会掩盖集中到期的缺口，应按期列出现金收支并测算无法续借时的余额。"],
+    "related": ["金融学·流动性", "会计学·现金流为王"]
+  },
+  {
+    "id": "psychology.maslow-hierarchy-of-needs",
+    "label": "心理学·马斯洛需求层次",
+    "applicable_scenarios": ["访谈新员工对工作稳定性和团队归属的需求", "判断社区服务应先改善安全保障还是增加社交活动"],
+    "limitations": ["多种需求可以并存，应询问当事人此刻愿意怎样取舍，避免按固定层级替人排序。"],
+    "related": ["心理学·自我决定论", "人类学·主位/客位视角"]
+  },
+  {
+    "id": "psychology.self-determination-theory",
+    "label": "心理学·自我决定论",
+    "applicable_scenarios": ["改进志愿者的任务选择与反馈方式", "评估取消打卡奖励后学员是否继续练习"],
+    "limitations": ["奖励结束后参与减少也可能源于时间成本，要分别询问选择空间、胜任感和同伴支持。"],
+    "related": ["经济学·激励机制", "心理学·心流"]
+  },
+  {
+    "id": "psychology.flow",
+    "label": "心理学·心流",
+    "applicable_scenarios": ["根据学员的焦虑和无聊反馈调节练习难度", "为熟练员工重新设计缺乏挑战的日常任务"],
+    "limitations": ["长时间投入也可能源于截止压力，需结合个人体验和任务难度判断是否进入心流。"],
+    "related": ["脑科学·刻意练习", "自我管理·心流"]
+  },
+  {
+    "id": "psychology.cognitive-dissonance",
+    "label": "心理学·认知失调",
+    "applicable_scenarios": ["复盘大额消费后为超支寻找理由的过程", "梳理团队公开承诺质量优先却反复跳过测试的原因"],
+    "limitations": ["言行不一也可能来自外部约束，先还原当时的可选方案，再核对事后解释有无改变。"],
+    "related": ["认知心理学·确认偏误", "系统论·结构决定行为"]
+  },
+  {
+    "id": "psychology.defense-mechanisms",
+    "label": "心理学·防御机制",
+    "applicable_scenarios": ["复盘绩效面谈中突然出现的激烈反驳", "处理事故复盘会上相互推责的局面"],
+    "limitations": ["不能凭一次反应推断无意识动机，应先核对争议事实并让当事人说明顾虑。"],
+    "related": ["心理学·认知失调", "人类学·他者视角"]
+  },
+  {
+    "id": "psychology.growth-mindset",
+    "label": "心理学·成长型思维",
+    "applicable_scenarios": ["帮助考试失利的学生定位可练习的薄弱环节", "把试用期反馈中的能力标签改成具体改进目标"],
+    "limitations": ["不能把停滞都归因于心态，增加练习量前要检查方法、反馈质量和可用资源。"],
+    "related": ["脑科学·刻意练习", "自我管理·复盘机制"]
+  },
+  {
+    "id": "communication.pyramid-principle",
+    "label": "语言表达·金字塔原理",
+    "applicable_scenarios": ["把项目周报改写成供主管决策的摘要", "按核心建议和支撑证据重组预算申请"],
+    "limitations": ["证据不足时应把结论标为暂定，并在对应论点下保留反证与待核实条件。"],
+    "related": ["信息论·编码与压缩", "认知心理学·确认偏误"]
+  },
+  {
+    "id": "communication.scqa",
+    "label": "语言表达·SCQA框架",
+    "applicable_scenarios": ["用交付延期引出流程改造提案", "从客户现有做法与新需求的冲突引出演示主题"],
+    "limitations": ["听众若对背景事实尚无共识，先核对分歧，避免把预设答案藏进提问。"],
+    "related": ["语言表达·金字塔原理", "矛盾论·主要矛盾与次要矛盾"]
+  },
+  {
+    "id": "communication.story-arc",
+    "label": "语言表达·故事弧线",
+    "applicable_scenarios": ["把客户从受阻到解决问题的过程写成案例", "在新人培训中讲述团队如何从事故中改进流程"],
+    "limitations": ["叙事中的转折点未必是结果的成因，讲述真实案例时要保留并行因素和不确定性。"],
+    "related": ["认知心理学·峰终定律", "历史学·多重因果"]
+  },
+  {
+    "id": "communication.feynman-technique",
+    "label": "语言表达·费曼技巧",
+    "applicable_scenarios": ["备考时尝试用日常例子向同学讲解抽象概念", "向非技术同事解释故障原理并回答追问"],
+    "limitations": ["类比讲得顺畅仍可能遗漏适用条件，要用一个类比失效的例子检验理解。"],
+    "related": ["语言表达·听众适配", "实践论·实践是检验真理的唯一标准"]
+  },
+  {
+    "id": "communication.elevator-pitch",
+    "label": "语言表达·电梯演讲",
+    "applicable_scenarios": ["在展会初次接触潜在客户时介绍产品", "在路演开场概括目标用户、问题和独特优势"],
+    "limitations": ["一句话主张只能帮助听众判断是否继续了解，涉及承诺时还要交代证据和适用条件。"],
+    "related": ["营销学·定位", "信息论·信道容量"]
+  },
+  {
+    "id": "communication.audience-adaptation",
+    "label": "语言表达·听众适配",
+    "applicable_scenarios": ["为管理层和工程师分别撰写故障通报", "按新手与熟练用户的知识起点改写操作指南"],
+    "limitations": ["调整术语和详略时应保持事实、风险与关键限制一致，不能按听众偏好筛掉不利信息。"],
+    "related": ["人类学·他者视角", "信息论·信道容量"]
+  },
+  {
+    "id": "economics.supply-and-demand",
+    "label": "经济学·供需",
+    "applicable_scenarios": ["排查旺季原料涨价的原因", "判断门店缺货时要不要扩产"],
+    "limitations": ["仅凭涨价无法区分需求增加和供应收缩，还要核对成交量、库存和交货周期。"],
+    "related": ["系统论·存量与流量", "经济学·边际分析"]
+  },
+  {
+    "id": "economics.opportunity-cost",
+    "label": "经济学·机会成本",
+    "applicable_scenarios": ["比较全职读研与继续工作的得失", "在提前还贷和投资之间分配闲钱"],
+    "limitations": ["只计入同等资源下可行的最佳替代方案的净收益，别把互斥选项的收益相加。"],
+    "related": ["经济学·沉没成本", "经济学·比较优势"]
+  },
+  {
+    "id": "economics.marginal-analysis",
+    "label": "经济学·边际分析",
+    "applicable_scenarios": ["决定是否追加一轮广告预算", "测算工厂多开一个夜班是否合算"],
+    "limitations": ["新增投入一旦触发扩容或增员，就要计入整笔新增成本，不能沿用原来的平均成本。"],
+    "related": ["函数思维·边际", "经济学·机会成本"]
+  },
+  {
+    "id": "economics.comparative-advantage",
+    "label": "经济学·比较优势",
+    "applicable_scenarios": ["安排合伙人分担销售和交付", "决定哪些生产环节适合外包"],
+    "limitations": ["先比较各方完成同一任务放弃的其他产出，再扣除交接、运输和协调成本。"],
+    "related": ["经济学·机会成本", "工程学·分解与模块化"]
+  },
+  {
+    "id": "economics.incentives",
+    "label": "经济学·激励机制",
+    "applicable_scenarios": ["设计销售提成与退货扣款规则", "排查客服结单加快却投诉增多的原因"],
+    "limitations": ["指标改善可能来自挑选容易达标的任务，需抽查被拒绝或被转交的案例。"],
+    "related": ["系统论·结构决定行为", "心理学·自我决定论"]
+  },
+  {
+    "id": "economics.sunk-cost",
+    "label": "经济学·沉没成本",
+    "applicable_scenarios": ["判断亏损项目是否继续追加投资", "决定是否放弃已付费的培训课程"],
+    "limitations": ["只剔除已无法收回的投入，仍可退回的款项和退出时要付的违约金都要参与比较。"],
+    "related": ["经济学·机会成本", "认知心理学·损失厌恶"]
+  },
+  {
+    "id": "economics.rational-choice-and-behavioral-economics",
+    "label": "经济学·理性人假设与行为经济学修正",
+    "applicable_scenarios": ["解释用户为何保留闲置订阅", "排查员工推迟参加储蓄计划的原因"],
+    "limitations": ["把偏离预期的行为归因于认知偏误前，先核实当事人的信息、资金约束和切换成本。"],
+    "related": ["认知心理学·框架效应", "金融学·时间价值与贴现"]
+  },
+  {
+    "id": "economics.externalities",
+    "label": "经济学·外部性",
+    "applicable_scenarios": ["评估夜间配送对周边居民的噪声影响", "讨论开源工具维护费用由哪些受益方分担"],
+    "limitations": ["先比较有无这笔交易时第三方的处境，再区分实际损害与已获补偿，避免重复计算。"],
+    "related": ["系统论·系统边界", "经济学·激励机制"]
+  },
+  {
+    "id": "anthropology.perspective-taking",
+    "label": "人类学·他者视角",
+    "applicable_scenarios": ["理解异地团队为何避免在会上直接反驳", "了解老年用户坚持到柜台办理业务的理由"],
+    "limitations": ["代入对方处境得出的解释仍需向多位当事人核实，尤其要听取做出不同选择的成员的说法。"],
+    "related": ["人类学·主位/客位视角", "语言表达·听众适配"]
+  },
+  {
+    "id": "anthropology.participant-observation",
+    "label": "人类学·田野调查/参与观察",
+    "applicable_scenarios": ["跟班观察护士交接时如何传递信息", "随店员走完退货流程并核对操作手册"],
+    "limitations": ["观察者在场可能改变参与者的行为，应在取得同意后分时段观察并与日常记录核对。"],
+    "related": ["实践论·没有调查就没有发言权", "人类学·主位/客位视角"]
+  },
+  {
+    "id": "anthropology.rituals-and-symbols",
+    "label": "人类学·仪式与符号",
+    "applicable_scenarios": ["评估入职仪式能否帮助新人融入团队", "分析社群徽章和行话如何影响新成员参与"],
+    "limitations": ["仪式出席率无法单独证明认同感，需分别询问自愿参加者、被要求参加者和缺席者。"],
+    "related": ["社会网络学·强弱连接", "心理学·自我决定论"]
+  },
+  {
+    "id": "anthropology.emic-and-etic",
+    "label": "人类学·主位/客位视角",
+    "applicable_scenarios": ["核对平台的活跃用户定义与成员自述", "对照员工离职叙述与人事部门的原因分类"],
+    "limitations": ["整理访谈时要分列当事人原话与研究者分类，保留无法归类和彼此冲突的解释。"],
+    "related": ["人类学·田野调查/参与观察", "回到真实世界·地图不是疆域"]
+  },
+  {
+    "id": "anthropology.cultural-relativism",
+    "label": "人类学·文化相对主义",
+    "applicable_scenarios": ["评估跨国团队的节庆休假安排", "讨论当地送礼习俗与企业合规规则的冲突"],
+    "limitations": ["理解习俗的当地含义后，仍须单独核查参与是否自愿、谁承担损害以及适用的法律约束。"],
+    "related": ["人类学·他者视角", "矛盾论·矛盾的特殊性"]
+  },
+  {
+    "id": "marketing.positioning",
+    "label": "营销学·定位",
+    "applicable_scenarios": ["为新品牌选择顾客容易记住的卖点", "检验品牌改名后顾客能否在同类产品中先想到它"],
+    "limitations": ["提示品牌名后得到的认可度会高估主动联想，应先让目标顾客在没有选项时自行说出品牌。"],
+    "related": ["营销学·STP", "认知心理学·可得性启发"]
+  },
+  {
+    "id": "marketing.stp",
+    "label": "营销学·STP",
+    "applicable_scenarios": ["为新产品选择首批付费客户", "决定是否给家庭和企业用户分别设计套餐"],
+    "limitations": ["按人口特征分组后还要验证需求、支付意愿和触达渠道是否确有差异。"],
+    "related": ["营销学·定位", "人类学·田野调查/参与观察"]
+  },
+  {
+    "id": "marketing.marketing-mix",
+    "label": "营销学·4P/4C",
+    "applicable_scenarios": ["比较直营与经销渠道的购置和售后成本", "排查降价促销后顾客仍放弃下单的原因"],
+    "limitations": ["产品、价格、渠道和推广同时调整后，很难归因于某一项，应分批试验并记录顾客反馈。"],
+    "related": ["营销学·STP", "函数思维·变量分离"]
+  },
+  {
+    "id": "marketing.aarrr-funnel",
+    "label": "营销学·AARRR增长漏斗",
+    "applicable_scenarios": ["定位新用户从注册到首次付费的流失环节", "比较拉新和老用户留存的预算回报"],
+    "limitations": ["跨渠道比较转化率前，应按注册时间分组并统一观察期，避免把尚未到续费日的用户算作流失。"],
+    "related": ["概率统计·辛普森悖论", "经济学·边际分析"]
+  },
+  {
+    "id": "marketing.pain-aspiration-and-gratification",
+    "label": "营销学·痛点-痒点-爽点",
+    "applicable_scenarios": ["区分健身课程用户的健康担忧与形象期待", "测试学习工具的即时反馈能否促成复购"],
+    "limitations": ["同一用户可能同时有多种动机，需用取舍测试和真实付费行为核实哪一种影响购买。"],
+    "related": ["脑科学·多巴胺奖赏回路", "心理学·马斯洛需求层次"]
+  },
+  {
+    "id": "marketing.category-creation",
+    "label": "营销学·品类创新",
+    "applicable_scenarios": ["决定跨品类产品应沿用旧名称还是另起新名", "验证顾客是否会用新品类词搜索和比较产品"],
+    "limitations": ["命名新颖不代表需求独立，须验证顾客会在什么场景替换原有方案并为此付费。"],
+    "related": ["营销学·定位", "工程学·MVP与快速迭代"]
+  },
+  {
+    "id": "history.longue-duree",
+    "label": "历史学·长时段视角",
+    "applicable_scenarios": ["区分楼市短期波动与人口迁移趋势", "评估交通设施变化对城市商业中心的长期影响"],
+    "limitations": ["跨年代比较趋势前需核对行政边界、统计定义和资料覆盖范围是否发生变化。"],
+    "related": ["系统论·时间延迟", "历史学·多重因果"]
+  },
+  {
+    "id": "history.historical-cycles",
+    "label": "历史学·历史周期",
+    "applicable_scenarios": ["比较两轮技术投资热潮的融资条件", "复盘不同年代行业扩张与产能出清的过程"],
+    "limitations": ["用历史类比前要核对制度、技术和资金约束，不能按上轮持续年数推算本轮拐点。"],
+    "related": ["金融学·周期", "认知心理学·确认偏误"]
+  },
+  {
+    "id": "history.path-dependence",
+    "label": "历史学·路径依赖",
+    "applicable_scenarios": ["评估旧软件系统的迁移阻力", "追溯行业标准为何在替代方案出现后仍被沿用"],
+    "limitations": ["要找出兼容性、技能积累等持续强化旧方案的机制，单凭沿用时间长无法证明锁定。"],
+    "related": ["系统论·正/负反馈回路", "经济学·沉没成本"]
+  },
+  {
+    "id": "history.whig-history-critique",
+    "label": "历史学·辉格史观批判",
+    "applicable_scenarios": ["复盘创业团队早期放弃的技术路线", "评估改革初期决策者当时可选的政策方案"],
+    "limitations": ["还原当时的选择时应优先查阅同期材料，把事后才知道的结果和当时可得的信息分开。"],
+    "related": ["概率统计·幸存者偏差", "历史学·路径依赖"]
+  },
+  {
+    "id": "history.structure-and-agency",
+    "label": "历史学·结构与个人",
+    "applicable_scenarios": ["评估换帅对企业扭亏的贡献", "分析关键人物如何影响改革的推进时机"],
+    "limitations": ["领导更替与业绩改善同时发生时，需对照同期同行表现并追踪具体决策的影响。"],
+    "related": ["系统论·结构决定行为", "历史学·多重因果"]
+  },
+  {
+    "id": "history.multiple-causation",
+    "label": "历史学·多重因果",
+    "applicable_scenarios": ["追溯供应链中断的长期隐患与直接诱因", "梳理一家老牌企业从失去市场到破产的过程"],
+    "limitations": ["按时间排列事件后还要逐项核查作用机制，避免把先后发生的所有事件都列为原因。"],
+    "related": ["概率统计·相关≠因果", "历史学·长时段视角"]
+  },
+  {
+    "id": "accounting.accounting-equation",
+    "label": "会计学·资产=负债+所有者权益",
+    "applicable_scenarios": ["拆解企业扩产的资金来源", "比较借款购置设备与股东增资对财务结构的影响"],
+    "limitations": ["恒等式成立无法证明资产可按账面价值变现，还要核查资产质量和负债到期日。"],
+    "related": ["金融学·杠杆", "会计学·三张表联动"]
+  },
+  {
+    "id": "accounting.financial-statement-linkages",
+    "label": "会计学·三张表联动",
+    "applicable_scenarios": ["核查利润增长但经营现金流下降的原因", "追踪新建厂房的资金来源和后续折旧"],
+    "limitations": ["核对三张表前要统一报告期和合并范围，并单独标记未发生现金收付的交易。"],
+    "related": ["系统论·存量与流量", "会计学·权责发生制 vs 收付实现制"]
+  },
+  {
+    "id": "accounting.double-entry-bookkeeping",
+    "label": "会计学·复式记账",
+    "applicable_scenarios": ["核对应收账款回款时的银行入账记录", "排查收到客户预付款时是否误记为收入"],
+    "limitations": ["借贷平衡仍可能漏记整笔交易或用错科目，需与合同、原始凭证和银行流水核对。"],
+    "related": ["会计学·资产=负债+所有者权益", "会计学·权责发生制 vs 收付实现制"]
+  },
+  {
+    "id": "accounting.cash-flow",
+    "label": "会计学·现金流为王",
+    "applicable_scenarios": ["估算创业公司现有现金能维持几个月", "判断旺季备货后能否按时发薪还贷"],
+    "limitations": ["用月均净支出推算资金余量容易漏掉集中还款和季节性缺口，应按预计收付款日期排表。"],
+    "related": ["金融学·期限错配", "会计学·三张表联动"]
+  },
+  {
+    "id": "accounting.net-worth",
+    "label": "会计学·净资产口径",
+    "applicable_scenarios": ["核算家庭扣除房贷后的净资产", "估算企业清算偿债后股东能收回的金额"],
+    "limitations": ["资产和负债应按同一基准日核算，估算清算净值时还需扣除变现折价与处置费用。"],
+    "related": ["会计学·资产=负债+所有者权益", "金融学·流动性"]
+  },
+  {
+    "id": "accounting.accrual-vs-cash",
+    "label": "会计学·权责发生制 vs 收付实现制",
+    "applicable_scenarios": ["核查预收年费在各月的收入确认", "对照赊销订单的交付时间和实际回款日期"],
+    "limitations": ["收入确认早于回款并不足以认定利润虚增，应核对履约证据、合同账期和后续收款。"],
+    "related": ["会计学·现金流为王", "系统论·时间延迟"]
+  }
+]

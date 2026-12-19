@@ -50,6 +50,19 @@ node bin/cdm.js --recommend "该辞职做跨境电商副业，还是留在原公
 
 命令在本机按中英文关键词匹配 12 类场景，从不同模块选出 3–6 个模型。遇到跨领域问题会合并视角，匹配不到时给出通用提问。输出来自中文参考库，最终判断由你或所用的 AI 完成。可以用 `node bin/cdm.js --recommend -` 从标准输入读取问题，避免把敏感内容写入命令历史。
 
+## v1.6 结构化模型库
+
+[189 条模型数据](data/models.json) · [JSON Schema](data/models.schema.json) · [字段说明和 Python 示例](data/README.md)
+
+```bash
+node bin/cdm.js --model economics.opportunity-cost
+node bin/cdm.js --models
+```
+
+第一条命令返回单个模型，第二条输出整库 JSON。推荐结果也附有模型 ID。每条记录保留原理、原始提问、学科与出处，并补充两个应用场景、使用边界和两个关联模型。跨学科同名条目有各自的 ID，例如「心流」在脑科学、心理学和自我管理中各有一条。
+
+以「是否辞职读研」为例，查 `economics.opportunity-cost` 时，值得保留的是它能帮你识别哪一步算错了。读研和留职只能二选一，比较时要看放弃的最佳可行选项，不能把几份互斥工作的工资全算成损失。拿同一道题比较不同模型的回答，就能检查这个错误有没有减少。
+
 ## 浏览交互式模型图谱
 
 ```bash
@@ -169,7 +182,7 @@ npx github:MrJiaTu/cross-disciplinary-models --tool <宿主>
 <details>
 <summary><strong>能读文件的 agent（Claude Code / Codex / Cursor / Windsurf / Cline / Gemini CLI / Qoder / Copilot）</strong></summary>
 
-安装器把 `SKILL.md`、`AGENTS.md`、`references/`、`prompts/` 放进该宿主的技能或规则目录，另写一个只负责「触发 + 指向」的薄适配层；模型库靠渐进式披露按需加载，不会一次塞进上下文。每次分析唯一必载项是 `references/00-three-methodologies.md`（约 6.8k 字符）。
+安装器把 `SKILL.md`、`AGENTS.md`、`references/`、`prompts/` 和两个模型数据文件（`data/*.json`）放进该宿主的技能或规则目录，另写一个只负责「触发 + 指向」的薄适配层；模型库靠渐进式披露按需加载，不会一次塞进上下文。每次分析唯一必载项是 `references/00-three-methodologies.md`（约 6.8k 字符）。
 
 Claude Code 也可以直接手动装：
 
@@ -196,7 +209,8 @@ node bin/cdm.js --print          # 直接输出到终端；PowerShell 下用 --p
 
 ```bash
 node bin/cdm.js --stats           # 各参考文件的模块数 / 条目数 / 去重后唯一模型数
-npm run check                    # 核对精简版模型归属、两份 README 计数与相对链接
+npm run build:models             # 更改 references/ 或 metadata/ 后重建 JSON
+npm run check                    # 核对模型数据、精简版归属、README 计数与相对链接
 npm test                         # 另测报告格式与各宿主安装路径
 ```
 

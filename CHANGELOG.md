@@ -2,9 +2,13 @@
 
 遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号用[语义化版本](https://semver.org/lang/zh-CN/)。
 
-## 未发布
+## v1.6.0 — 2026-12-19
 
 ### 新增
+
+- [结构化模型库](data/README.md) 收录 27 个模块的 189 条模型，按学科分配稳定 ID。随附 JSON Schema、原始提问与出处、378 个应用场景、189 条使用边界和 378 条有向关联。
+- `cdm --models` 导出完整 JSON，`cdm --model <ID>` 查询单条记录。推荐结果附带相同 ID。各宿主安装目录包含 JSON 和 Schema。
+- `npm run build:models` 从 Markdown 原文和编辑元数据重建 JSON。`cdm --check` 同时检查条目覆盖、ID、关联与生成结果。缺失提问时拒绝借用下一条模型的问题。
 
 - `cdm --map models.html` 生成可离线使用的交互式图谱，支持学科浏览、全文搜索和按问题推荐。
 - `cdm review` 支持本地导入报告、查看到期项、记录结果和统计命中率。重复导入保留原复盘结果。

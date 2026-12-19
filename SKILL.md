@@ -28,6 +28,8 @@ description: >
 | `references/02-society-economy-business.md` | 认知心理学、社会网络学、金融学、心理学、语言表达、经济学、人类学、营销学、历史学、会计学 | 分析商业、职业、人际、传播、财务类问题 |
 | `references/03-philosophy-and-praxis.md` | 古代哲学、现代哲学、投资大师思维、自我管理、回到真实世界（模型综合） | 涉及价值取向与意义感、情绪稳态、长期决策准则、时间与精力秩序；收尾自检时 |
 
+若需按 ID 对接外部工具，可在 `data/models.json` 按模块名和条目名查找记录。只提取本次涉及的条目，避免将全库载入上下文。`limitations` 提供使用边界，`related_models` 供按需比较，不能直接作为结论的证据。
+
 ## 宿主不能读文件时
 
 若当前 agent 无法读取本仓库的 `references/`（ChatGPT 自定义指令 / GPTs、豆包、DeepSeek、Kimi 网页等），改用自包含精简版 `prompts/cdm-lite.md`：它不依赖任何外部文件，只带流程骨架与模型名索引。此时**不得凭记忆扩充模型库**，也不得虚构模型名。

@@ -31,13 +31,14 @@ function readCatalog() {
         const name = entry[1].trim();
         if (!current) throw new Error(file + ' 中的条目「' + name + '」缺少模块标题');
         // Some files put the prompt on an indented continuation line.
-        const prompt = line.includes('分析时的提问') ? line : (lines[i + 1] || '');
-        const question = prompt.match(/分析时的提问：「(.+)」/)?.[1];
+        const continuation = lines[i + 1] || '';
+        const prompt = /^\s+→\s*分析时的提问/.test(continuation) ? continuation : line;
+        const question = prompt.match(/→\s*分析时的提问：「(.+)」/)?.[1];
         const principle = entry[2].replace(/^(?:（补充）)?[:：]/, '')
           .replace(/→\s*分析时的提问.*$/, '').replace(/\*\*/g, '').trim();
         const model = { file: group.file, line: i + 1, question };
         const label = short(name);
-        group.models.push({ name: label, principle, question, line: model.line });
+        group.models.push({ name: label, sourceLabel: name, principle, question, line: model.line });
         current.set(name, model);
         current.set(label, model);
         entries.add(label);

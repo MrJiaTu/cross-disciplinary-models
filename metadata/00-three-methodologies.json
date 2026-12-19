@@ -1,0 +1,170 @@
+[
+  {
+    "id": "capital.commodity-duality",
+    "label": "资本论·商品二重性",
+    "applicable_scenarios": ["比较同等功能的品牌商品为何售价悬殊", "评估软件升级节省的工时能否抵消费用涨幅"],
+    "limitations": ["先核对目标用户看重的服务、便利与身份认同，不能仅凭功能相近就认定溢价是泡沫。"],
+    "related": ["经济学·供需", "营销学·4P/4C"]
+  },
+  {
+    "id": "capital.general-formula-of-capital",
+    "label": "资本论·价值形式与资本总公式",
+    "applicable_scenarios": ["比较薄利快销与高毛利长账期订单的资金回报", "追踪一批货从采购到回款的增值来源"],
+    "limitations": ["按完整周转周期扣除各环节投入并核实回款，不能把发货时的账面毛利当成可再投的资金。"],
+    "related": ["会计学·现金流为王", "金融学·时间价值与贴现"]
+  },
+  {
+    "id": "capital.labor-power-as-a-commodity",
+    "label": "资本论·劳动力成为商品",
+    "applicable_scenarios": ["拆解外包人员工资与客户支付的服务费之差", "比较设计师受雇与独立接单时的收益归属"],
+    "limitations": ["核算获客、设备和空闲期成本及风险承担后，再解释客户报价与工资之间的差额。"],
+    "related": ["资本论·剩余价值", "经济学·机会成本"]
+  },
+  {
+    "id": "capital.surplus-value",
+    "label": "资本论·剩余价值",
+    "applicable_scenarios": ["区分工厂增产中加班与工艺改进的贡献", "核查客服人均结单量上升是否靠压缩休息时间"],
+    "limitations": ["比较同等质量下的实际工时、劳动强度和单位产出，排除涨价带来的利润增长。"],
+    "related": ["资本论·生产力与生产关系", "函数思维·变量分离"]
+  },
+  {
+    "id": "capital.accumulation-and-concentration",
+    "label": "资本论·资本积累与集中",
+    "applicable_scenarios": ["追踪连锁企业如何用门店利润扩张网点", "评估行业并购后小企业的进入成本"],
+    "limitations": ["区分利润再投资、并购和短期补贴的作用，核实规模能否持续降低成本或提高进入门槛。"],
+    "related": ["系统论·正/负反馈回路", "投资大师思维模型·护城河"]
+  },
+  {
+    "id": "capital.alienated-labor",
+    "label": "资本论·异化劳动",
+    "applicable_scenarios": ["调查流水线员工长期看不到成品对工作投入的影响", "复盘客服失去处理问题的自主权后为何频繁离职"],
+    "limitations": ["核实员工是否长期脱离成果、决策或协作关系，不能凭一次抱怨就判定劳动异化。"],
+    "related": ["心理学·自我决定论", "系统论·结构决定行为"]
+  },
+  {
+    "id": "capital.productive-forces-and-relations-of-production",
+    "label": "资本论·生产力与生产关系",
+    "applicable_scenarios": ["评估自动化上线后按工时计酬是否阻碍推广", "排查跨部门数据共享受哪些权限和分成规则限制"],
+    "limitations": ["先查工具性能与人员技能，再用小范围规则调整检验制度是否确实限制了产出。"],
+    "related": ["经济学·激励机制", "历史学·路径依赖"]
+  },
+  {
+    "id": "capital.cyclical-crises",
+    "label": "资本论·危机的周期性",
+    "applicable_scenarios": ["在行业库存积压时评估新建产线计划", "判断降价清库存后是否具备恢复生产的需求基础"],
+    "limitations": ["结合订单、库存和产能利用率判断供需变化，不能用上轮周期长度推算本轮见底日期。"],
+    "related": ["金融学·周期", "系统论·存量与流量"]
+  },
+  {
+    "id": "capital.value-creation-delivery-and-capture",
+    "label": "资本论·价值创造—传递—获取三段分析",
+    "applicable_scenarios": ["核对创作者、内容平台与广告代理的贡献和分成", "重谈厂家与经销商之间的售后责任和利润分配"],
+    "limitations": ["逐段列明成本、风险与实际所得，避免用抽成比例直接推断各方净收益或贡献大小。"],
+    "related": ["资本论·劳动力成为商品", "系统论·系统边界"]
+  },
+  {
+    "id": "contradiction.universality",
+    "label": "矛盾论·矛盾的普遍性",
+    "applicable_scenarios": ["上线前排查进度、质量和预算之间的冲突", "梳理销售承诺与交付能力之间的潜在分歧"],
+    "limitations": ["指出双方争用的资源或相互制约的机制，避免把所有差异都列成冲突。"],
+    "related": ["矛盾论·对立统一", "工程学·约束与权衡"]
+  },
+  {
+    "id": "contradiction.particularity",
+    "label": "矛盾论·矛盾的特殊性",
+    "applicable_scenarios": ["判断直营店的管理办法能否移植到加盟店", "评估初创团队扩编后是否仍适合全员共同决策"],
+    "limitations": ["说明情境差异如何改变原方案的成立条件，不能以情况特殊为由排除一切可借鉴经验。"],
+    "related": ["实践论·反对教条主义与经验主义", "历史学·路径依赖"]
+  },
+  {
+    "id": "contradiction.principal-and-secondary-contradictions",
+    "label": "矛盾论·主要矛盾与次要矛盾",
+    "applicable_scenarios": ["在获客不足与客户流失并存时安排增长预算", "项目延期时确定先稳定需求还是先补充人手"],
+    "limitations": ["逐项检验解决后还有哪些问题会随之缓解，避免按催促次数排序。"],
+    "related": ["矛盾论·矛盾的主要方面", "系统论·系统杠杆点"]
+  },
+  {
+    "id": "contradiction.principal-aspect",
+    "label": "矛盾论·矛盾的主要方面",
+    "applicable_scenarios": ["判断交货量主要受订单不足还是产能不足制约", "识别劳资谈判中哪一方更能决定合同条款"],
+    "limitations": ["先固定一对矛盾，再用实际结果辨认主导方，避免把不同问题的优先级混入判断。"],
+    "related": ["矛盾论·矛盾双方的转化条件", "经济学·供需"]
+  },
+  {
+    "id": "contradiction.unity-of-opposites",
+    "label": "矛盾论·对立统一",
+    "applicable_scenarios": ["协调平台抽成与商户持续经营的需要", "设计既保留门店自主权又维护品牌一致性的规则"],
+    "limitations": ["列出双方各自依赖对方的条件和不能让步的利益，避免用共同目标掩盖分配冲突。"],
+    "related": ["矛盾论·对抗性矛盾与非对抗性矛盾", "资本论·价值创造—传递—获取三段分析"]
+  },
+  {
+    "id": "contradiction.balance-and-priorities",
+    "label": "矛盾论·两点论与重点论",
+    "applicable_scenarios": ["集中人手修复核心故障时安排其他风险的监测", "制定以回款为先又兼顾老客户续约的销售计划"],
+    "limitations": ["写明哪项优先投入、哪些只需监测及何时升级，避免把兼顾各方变成平均分配资源。"],
+    "related": ["矛盾论·主要矛盾与次要矛盾", "自我管理·要事第一"]
+  },
+  {
+    "id": "contradiction.conditions-for-reversal",
+    "label": "矛盾论·矛盾双方的转化条件",
+    "applicable_scenarios": ["设定从扩张市场转向保全现金的预警条件", "判断订单增长何时会使交付能力取代获客成为瓶颈"],
+    "limitations": ["预先写明主次互换的触发条件和观察期，避免看到单日波动就更换策略。"],
+    "related": ["复杂性科学·相变与临界点", "系统论·时间延迟"]
+  },
+  {
+    "id": "contradiction.antagonistic-and-non-antagonistic-contradictions",
+    "label": "矛盾论·对抗性矛盾与非对抗性矛盾",
+    "applicable_scenarios": ["区分合伙人对控制权的争夺与经营方式分歧", "判断跨部门争议适合联合试验还是重新谈判利益分配"],
+    "limitations": ["核实各方目标和不可让步的条件是否相容，不能以争论的激烈程度定性。"],
+    "related": ["矛盾论·对立统一", "人类学·他者视角"]
+  },
+  {
+    "id": "practice.knowledge-and-action-cycle",
+    "label": "实践论·实践-认识-再实践-再认识",
+    "applicable_scenarios": ["根据首批付费用户反馈调整下一轮产品试验", "复盘交付争议后在下个项目试用新版验收流程"],
+    "limitations": ["每轮都记录哪条假设因何种证据得到修正，以及下一轮要检验的变化，避免重复原有做法。"],
+    "related": ["工程学·MVP与快速迭代", "自我管理·复盘机制"]
+  },
+  {
+    "id": "practice.from-perception-to-reason",
+    "label": "实践论·感性认识到理性认识的飞跃",
+    "applicable_scenarios": ["从访谈和售后记录中归纳顾客退货的原因", "对照多次故障日志归纳共同触发条件"],
+    "limitations": ["区分原始观察与推断，用反例检验归纳出的规律，避免把重复转述当成多份独立证据。"],
+    "related": ["信息论·信噪比", "概率统计·相关≠因果"]
+  },
+  {
+    "id": "practice.practice-as-the-test-of-truth",
+    "label": "实践论·实践是检验真理的唯一标准",
+    "applicable_scenarios": ["用实际续费检验新增功能是否值得付费", "按预定观察期核对培训后返工率是否下降"],
+    "limitations": ["事先确定验收指标和观察期限，不能用一次试点的短期波动裁定长期效果。"],
+    "related": ["现代哲学·可证伪性", "系统论·时间延迟"]
+  },
+  {
+    "id": "practice.direct-and-indirect-experience",
+    "label": "实践论·直接经验与间接经验",
+    "applicable_scenarios": ["用自己的订单样本复核供应商宣称的处理效率", "转岗前通过跟岗核对他人描述的工作内容"],
+    "limitations": ["追溯转述的原始条件，再亲自验证最影响判断的一环，避免用一次亲历否定全部外部证据。"],
+    "related": ["实践论·没有调查就没有发言权", "人类学·田野调查/参与观察"]
+  },
+  {
+    "id": "practice.unity-of-knowledge-and-action",
+    "label": "实践论·知行合一",
+    "applicable_scenarios": ["把事故复盘结论落实为每次发布前的检查动作", "将保护专注时间的计划落实到每周日程"],
+    "limitations": ["核对下一次遇到同类情境时行为是否改变，避免把口头认同或写完计划当作执行。"],
+    "related": ["回到真实世界·从模型到行动", "自我管理·习惯回路"]
+  },
+  {
+    "id": "practice.investigation-before-judgment",
+    "label": "实践论·没有调查就没有发言权",
+    "applicable_scenarios": ["调整排班前跟访不同班次的一线员工", "判断客户流失原因前访谈已退订用户并核对服务记录"],
+    "limitations": ["主动接触与初步判断不符的样本，避免只访谈方便联系或赞同自己的人。"],
+    "related": ["人类学·田野调查/参与观察", "认知心理学·确认偏误"]
+  },
+  {
+    "id": "practice.avoiding-dogmatism-and-empiricism",
+    "label": "实践论·反对教条主义与经验主义",
+    "applicable_scenarios": ["检验行业标准流程是否适合小批量定制订单", "审查单店促销经验能否在其他城市复制"],
+    "limitations": ["列出原方法成立的条件并检查失败案例，避免仅凭权威推荐或一次成功就全面推广。"],
+    "related": ["矛盾论·矛盾的特殊性", "概率统计·幸存者偏差"]
+  }
+]

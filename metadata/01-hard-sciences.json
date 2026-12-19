@@ -1,0 +1,436 @@
+[
+  {
+    "id": "thermodynamics.entropy-increase",
+    "label": "熵与热力学·熵增定律",
+    "applicable_scenarios": ["追查共享文档为何越积越乱", "估算设备停保后积压的检修任务"],
+    "limitations": ["用于组织管理时只作类比，先记录重复文档或漏检次数，再判断哪些维护工作中断了。"],
+    "related": ["熵与热力学·开放系统", "系统论·存量与流量"]
+  },
+  {
+    "id": "thermodynamics.dissipative-structures",
+    "label": "熵与热力学·耗散结构",
+    "applicable_scenarios": ["盘点开源项目保持更新所需的贡献", "评估志愿者流失后社区食堂能否持续供餐"],
+    "limitations": ["持续投入也可能被浪费，需要追踪每项投入怎样维持分工或服务，并核对中断后的变化。"],
+    "related": ["系统论·存量与流量", "复杂性科学·自组织"]
+  },
+  {
+    "id": "thermodynamics.open-systems",
+    "label": "熵与热力学·开放系统",
+    "applicable_scenarios": ["决定研发团队何时引入外部评审", "为长期服务老客户的产品收集新用户反馈"],
+    "limitations": ["开放前先划定保密范围和筛选标准，再比较外部信息带来的纠错收益与处理成本。"],
+    "related": ["系统论·系统边界", "信息论·信噪比"]
+  },
+  {
+    "id": "thermodynamics.maxwells-demon",
+    "label": "熵与热力学·麦克斯韦妖",
+    "applicable_scenarios": ["比较人工分派和自动分派客服工单的成本", "决定投稿初审需要收集哪些信息"],
+    "limitations": ["核算筛选收益时要扣除信息采集、规则维护和误筛后重新处理的成本。"],
+    "related": ["信息论·信道容量", "函数思维·边际"]
+  },
+  {
+    "id": "thermodynamics.free-energy",
+    "label": "熵与热力学·自由能",
+    "applicable_scenarios": ["核算本周能抽调多少人手支援交付", "盘点紧急付款前能动用的现金"],
+    "limitations": ["按任务截止日扣除已承诺、受限和来不及调拨的资源，避免把账面余额全算进去。"],
+    "related": ["金融学·流动性", "工程学·约束与权衡"]
+  },
+  {
+    "id": "thermodynamics.irreversibility",
+    "label": "熵与热力学·不可逆性",
+    "applicable_scenarios": ["决定迁移后何时删除旧数据库", "评估拆除旧产线前是否保留试产能力"],
+    "limitations": ["先演练恢复步骤并估算耗时和损失，再区分无法恢复与恢复代价过高。"],
+    "related": ["工程学·冗余设计", "工程学·故障模式分析"]
+  },
+  {
+    "id": "systems.elements-connections-purpose",
+    "label": "系统论·要素-连接-目标",
+    "applicable_scenarios": ["排查客服增员后投诉仍然积压的原因", "分析销售承诺与交付能力为何脱节"],
+    "limitations": ["从实际考核和资源分配核对团队追求的目标，避免只看组织图和口号。"],
+    "related": ["系统论·结构决定行为", "经济学·激励机制"]
+  },
+  {
+    "id": "systems.feedback-loops",
+    "label": "系统论·正/负反馈回路",
+    "applicable_scenarios": ["分析用户推荐如何带来更多推荐者", "排查反复补货却时常缺货的原因"],
+    "limitations": ["先追踪结果怎样反过来改变起因，只有单向影响时不能认定存在反馈回路。"],
+    "related": ["系统论·时间延迟", "复杂性科学·网络效应"]
+  },
+  {
+    "id": "systems.stocks-and-flows",
+    "label": "系统论·存量与流量",
+    "applicable_scenarios": ["按新增和解决工单数估计积压量", "核对每月收付款与账户余额变化"],
+    "limitations": ["流入和流出须按同一时段、同一单位计算，并用期初和期末存量核对差额。"],
+    "related": ["会计学·三张表联动", "函数思维·指数与复利"]
+  },
+  {
+    "id": "systems.time-delays",
+    "label": "系统论·时间延迟",
+    "applicable_scenarios": ["决定广告投放多久后评估成交效果", "安排新员工培训后的独立上岗评估"],
+    "limitations": ["按行动批次追踪结果并预设复查日期，超期仍无改善时应重查因果假设。"],
+    "related": ["系统论·正/负反馈回路", "概率统计·相关≠因果"]
+  },
+  {
+    "id": "systems.leverage-points",
+    "label": "系统论·系统杠杆点",
+    "applicable_scenarios": ["在增加审批人和下放审批权之间取舍", "比较增设质检岗与调整计件奖励的效果"],
+    "limitations": ["改变规则前先小范围试行，同时观察目标指标和转移给其他环节的负担。"],
+    "related": ["矛盾论·主要矛盾与次要矛盾", "经济学·激励机制"]
+  },
+  {
+    "id": "systems.system-traps",
+    "label": "系统论·系统陷阱",
+    "applicable_scenarios": ["追查团队为何反复靠加班赶工", "分析多个部门抢占共享设备的原因"],
+    "limitations": ["先还原各方短期获益和长期代价如何相互强化，单次失误不足以判定系统陷阱。"],
+    "related": ["经济学·外部性", "系统论·正/负反馈回路"]
+  },
+  {
+    "id": "systems.boundaries",
+    "label": "系统论·系统边界",
+    "applicable_scenarios": ["测算外包后内部协调与返工的成本", "评估自助结账给顾客增加的操作时间"],
+    "limitations": ["逐项列出被排除的参与者和成本，优先纳入足以改变决策的影响。"],
+    "related": ["经济学·外部性", "资本论·价值创造—传递—获取三段分析"]
+  },
+  {
+    "id": "systems.structure-drives-behavior",
+    "label": "系统论·结构决定行为",
+    "applicable_scenarios": ["调查换人后仍发生的交接遗漏", "排查销售员普遍偏向短期订单的原因"],
+    "limitations": ["比较不同人在同一岗位和同一人在不同规则下的表现，再区分制度影响与个人差异。"],
+    "related": ["经济学·激励机制", "历史学·结构与个人"]
+  },
+  {
+    "id": "engineering.modularity",
+    "label": "工程学·分解与模块化",
+    "applicable_scenarios": ["拆分经常一起出错的导入和校验流程", "为更换支付服务商设计独立接口"],
+    "limitations": ["用一次真实变更检查需要同步改动的模块数量，若依赖反而增多就重新划分边界。"],
+    "related": ["系统论·系统边界", "工程学·复用与标准化"]
+  },
+  {
+    "id": "engineering.redundancy",
+    "label": "工程学·冗余设计",
+    "applicable_scenarios": ["为订单服务安排备用数据库", "给只有一人掌握的关键岗位安排替补"],
+    "limitations": ["检查主备是否依赖同一故障点，并在主方案不可用时实际演练切换。"],
+    "related": ["工程学·故障模式分析", "熵与热力学·不可逆性"]
+  },
+  {
+    "id": "engineering.reuse-and-standardization",
+    "label": "工程学·复用与标准化",
+    "applicable_scenarios": ["为多个项目提取共用的日期处理组件", "统一门店交接时的库存核对清单"],
+    "limitations": ["把各场景的例外逐项列出，若适配例外比单独维护更费力就缩小共用范围。"],
+    "related": ["工程学·分解与模块化", "矛盾论·矛盾的特殊性"]
+  },
+  {
+    "id": "engineering.mvp-iteration",
+    "label": "工程学·MVP与快速迭代",
+    "applicable_scenarios": ["用人工接单验证预约服务需求", "用小样本原型验证重写工具能否提速"],
+    "limitations": ["试验前写清哪些结果会推翻核心假设，并保留安全和数据完整性所需的检查。"],
+    "related": ["现代哲学·可证伪性", "实践论·实践-认识-再实践-再认识"]
+  },
+  {
+    "id": "engineering.robustness",
+    "label": "工程学·鲁棒性",
+    "applicable_scenarios": ["测试网络间歇中断时表单能否保存", "核对原料延迟到货时生产计划能否兑现"],
+    "limitations": ["明确可承受的扰动范围和最低服务要求，单次正常运行无法证明方案能抵抗波动。"],
+    "related": ["工程学·故障模式分析", "投资大师思维模型·安全边际"]
+  },
+  {
+    "id": "engineering.constraints-and-tradeoffs",
+    "label": "工程学·约束与权衡",
+    "applicable_scenarios": ["在固定交付日下决定删减哪些功能", "在有限电池容量下平衡采样频率与续航"],
+    "limitations": ["先区分不可突破的底线和可协商的偏好，排除越过底线的方案后再比较得失。"],
+    "related": ["经济学·机会成本", "矛盾论·两点论与重点论"]
+  },
+  {
+    "id": "engineering.failure-mode-analysis",
+    "label": "工程学·故障模式分析",
+    "applicable_scenarios": ["给上线前的支付异常测试排优先级", "检查冷链运输中容易漏报的温控故障"],
+    "limitations": ["对后果严重且难以及时发现的故障单独审查，避免粗略的概率评分掩盖风险。"],
+    "related": ["概率统计·基础概率", "工程学·冗余设计"]
+  },
+  {
+    "id": "functions.input-output-mapping",
+    "label": "函数思维·输入-输出映射",
+    "applicable_scenarios": ["拆解工厂日产量受哪些工序影响", "梳理报名人数与曝光量和报名完成率的关系"],
+    "limitations": ["区分可控输入和外部条件，未用实际数据验证前只列候选变量，不给出精确权重。"],
+    "related": ["函数思维·变量分离", "系统论·要素-连接-目标"]
+  },
+  {
+    "id": "functions.variable-isolation",
+    "label": "函数思维·变量分离",
+    "applicable_scenarios": ["固定流量来源测试不同页面标题", "用同一份数据比较两种排序算法的耗时"],
+    "limitations": ["若某项改动的效果随另一项条件变化，应补做组合对照，再判断哪个因素更重要。"],
+    "related": ["概率统计·相关≠因果", "概率统计·辛普森悖论"]
+  },
+  {
+    "id": "functions.exponential-growth-and-compounding",
+    "label": "函数思维·指数与复利",
+    "applicable_scenarios": ["比较收益再投入与定期提取的长期差异", "估算老用户持续邀请新用户时的增长"],
+    "limitations": ["先确认新增量能参与下一轮增长，再检验增长率下降或中途退出时结果如何变化。"],
+    "related": ["系统论·正/负反馈回路", "函数思维·S曲线"]
+  },
+  {
+    "id": "functions.marginal-analysis",
+    "label": "函数思维·边际",
+    "applicable_scenarios": ["判断是否值得再增加一班配送", "比较多一小时复习投给不同科目的收益"],
+    "limitations": ["比较下一单位投入的新增收益与新增成本，若跨过扩容门槛还要计入整笔扩容费用。"],
+    "related": ["经济学·机会成本", "工程学·约束与权衡"]
+  },
+  {
+    "id": "functions.extrema-and-inflection-points",
+    "label": "函数思维·极值与拐点",
+    "applicable_scenarios": ["寻找使订单总利润最高的折扣幅度", "判断新增用户的增长速度何时开始放缓"],
+    "limitations": ["分别核对指标和增速的变化方向，增速回落时指标本身仍可能上升。"],
+    "related": ["函数思维·边际", "系统论·存量与流量"]
+  },
+  {
+    "id": "functions.s-curve",
+    "label": "函数思维·S曲线",
+    "applicable_scenarios": ["判断现有产品的用户覆盖是否接近饱和", "决定技能进步放缓后何时尝试新练法"],
+    "limitations": ["先排查短期波动、渠道中断和测量口径变化，再把持续放缓视为接近平台期的信号。"],
+    "related": ["函数思维·极值与拐点", "脑科学·刻意练习"]
+  },
+  {
+    "id": "functions.convexity-and-concavity",
+    "label": "函数思维·凸性与凹性",
+    "applicable_scenarios": ["比较小额多次试销与一次大批进货的损益", "评估固定报酬且承担延期赔偿的合同风险"],
+    "limitations": ["比较同等幅度的有利和不利波动后，还要核对多次试错的累计损失是否超过承受上限。"],
+    "related": ["概率统计·期望值", "金融学·风险收益对称"]
+  },
+  {
+    "id": "complexity.emergence",
+    "label": "复杂性科学·涌现",
+    "applicable_scenarios": ["排查没有事故却反复出现的堵车", "分析各部门按时交付但项目整体延期的原因"],
+    "limitations": ["先追踪个体间的互动，若单个故障已能解释全局现象，就不必诉诸涌现。"],
+    "related": ["复杂性科学·自组织", "系统论·结构决定行为"]
+  },
+  {
+    "id": "complexity.self-organization",
+    "label": "复杂性科学·自组织",
+    "applicable_scenarios": ["设计开源社区的任务认领规则", "让志愿者根据值班缺口自行换班"],
+    "limitations": ["试行自主分工时记录无人认领的任务，并为关键空缺指定兜底人。"],
+    "related": ["经济学·激励机制", "系统论·系统杠杆点"]
+  },
+  {
+    "id": "complexity.chaos-and-butterfly-effect",
+    "label": "复杂性科学·混沌与蝴蝶效应",
+    "applicable_scenarios": ["评估天气预报能支撑多远的活动安排", "比较交通仿真中初始车距微调后的拥堵走势"],
+    "limitations": ["先固定外部条件并微调初值做对照，单次预测失准不足以证明系统混沌。"],
+    "related": ["函数思维·变量分离", "工程学·鲁棒性"]
+  },
+  {
+    "id": "complexity.power-law",
+    "label": "复杂性科学·幂律分布",
+    "applicable_scenarios": ["评估店铺营收对少数爆款的依赖", "核查少数热门页面对站点流量均值的影响"],
+    "limitations": ["头部集中只能提示分布偏斜，外推极端值前还需比较其他长尾分布的拟合。"],
+    "related": ["概率统计·期望值", "社会网络学·中心度"]
+  },
+  {
+    "id": "complexity.phase-transition",
+    "label": "复杂性科学·相变与临界点",
+    "applicable_scenarios": ["压测请求量增加到何处会引发排队激增", "观察社区争论何时从局部扩散到全站"],
+    "limitations": ["一次突增可能源于外部冲击，先比较多轮相近负载下的响应和恢复过程。"],
+    "related": ["系统论·正/负反馈回路", "矛盾论·矛盾双方的转化条件"]
+  },
+  {
+    "id": "complexity.network-effects",
+    "label": "复杂性科学·网络效应",
+    "applicable_scenarios": ["决定二手交易平台先在哪个城区聚集买卖双方", "检验协作工具新增同事后老用户是否更常使用"],
+    "limitations": ["排除补贴和推广影响后，再看新增用户是否改善老用户的匹配或协作体验。"],
+    "related": ["社会网络学·网络密度与冗余", "经济学·外部性"]
+  },
+  {
+    "id": "complexity.fractals-and-self-similarity",
+    "label": "复杂性科学·分形与自相似",
+    "applicable_scenarios": ["比较小组和部门之间反复出现的审批瓶颈", "核对不同时间尺度下客流高峰的形态"],
+    "limitations": ["跨尺度迁移做法前要核实产生模式的机制，外观相似不足以证明机制相同。"],
+    "related": ["系统论·系统边界", "矛盾论·矛盾的特殊性"]
+  },
+  {
+    "id": "statistics.bayesian-updating",
+    "label": "概率统计·贝叶斯更新",
+    "applicable_scenarios": ["根据试销订单修正新品需求判断", "用新增日志调整各个故障原因的排查顺序"],
+    "limitations": ["核实证据是否同源，避免把同一条消息的多次转述当作独立证据反复更新。"],
+    "related": ["概率统计·基础概率", "认知心理学·确认偏误"]
+  },
+  {
+    "id": "statistics.base-rate",
+    "label": "概率统计·基础概率",
+    "applicable_scenarios": ["结合历史故障率判断告警有多可信", "参考同类岗位的录取比例安排投递量"],
+    "limitations": ["先核对统计对象、时间范围和分母，旧流程下的发生率未必适用于新流程。"],
+    "related": ["概率统计·贝叶斯更新", "认知心理学·可得性启发"]
+  },
+  {
+    "id": "statistics.law-of-large-numbers",
+    "label": "概率统计·大数定律",
+    "applicable_scenarios": ["判断新店首批访客的转化率能否代表常态", "比较不同样本量下配送平均耗时的波动"],
+    "limitations": ["先检查抽样范围和重复观测，若只调查回头客，问卷再多也无法代表全部顾客。"],
+    "related": ["概率统计·幸存者偏差", "实践论·感性认识到理性认识的飞跃"]
+  },
+  {
+    "id": "statistics.regression-to-the-mean",
+    "label": "概率统计·均值回归",
+    "applicable_scenarios": ["评估只给低分学员补课后的成绩回升", "判断销售冠军下月业绩回落是否值得干预"],
+    "limitations": ["选取起点同样极端的对照组，再把超出自然回落或反弹的差异纳入效果评估。"],
+    "related": ["概率统计·相关≠因果", "函数思维·变量分离"]
+  },
+  {
+    "id": "statistics.survivorship-bias",
+    "label": "概率统计·幸存者偏差",
+    "applicable_scenarios": ["复盘创业经验时追查已经停业的同行", "评估课程效果时纳入中途退课的学员"],
+    "limitations": ["从最初参与者名单追踪去向，将无法联系者单列，避免擅自判定其成败。"],
+    "related": ["概率统计·基础概率", "历史学·辉格史观批判"]
+  },
+  {
+    "id": "statistics.correlation-and-causation",
+    "label": "概率统计·相关≠因果",
+    "applicable_scenarios": ["检验使用新功能是否让用户留得更久", "判断培训参与度与工作表现为何同时提升"],
+    "limitations": ["先核对时间顺序和共同影响因素，缺乏可信对照时只报告关联。"],
+    "related": ["函数思维·变量分离", "历史学·多重因果"]
+  },
+  {
+    "id": "statistics.expected-value",
+    "label": "概率统计·期望值",
+    "applicable_scenarios": ["比较不同投标项目的中标机会与准备成本", "权衡设备预防性维护开销与停机损失"],
+    "limitations": ["算完平均收益还要检查最坏损失，单次失败就无法继续时不能只按期望值排序。"],
+    "related": ["金融学·风险收益对称", "投资大师思维模型·安全边际"]
+  },
+  {
+    "id": "statistics.simpsons-paradox",
+    "label": "概率统计·辛普森悖论",
+    "applicable_scenarios": ["追查各渠道转化率上升但全站下滑的原因", "按工单难度复核客服团队的处理速度排名"],
+    "limitations": ["先按业务机制选分组变量并比较各组权重，避免反复切分直到找到想要的趋势。"],
+    "related": ["概率统计·相关≠因果", "函数思维·变量分离"]
+  },
+  {
+    "id": "statistics.gamblers-fallacy",
+    "label": "概率统计·赌徒谬误",
+    "applicable_scenarios": ["判断连续抛出正面后反面的概率", "辨别抽奖连败后加注的理由是否成立"],
+    "limitations": ["先查是否有保底、无放回抽取等规则，只有独立且概率固定时才能忽略前次结果。"],
+    "related": ["概率统计·大数定律", "认知心理学·损失厌恶"]
+  },
+  {
+    "id": "information.shannon-entropy",
+    "label": "信息论·香农熵",
+    "applicable_scenarios": ["比较不同问卷选项能否区分受访者", "评估每日状态报告中哪些字段几乎不变"],
+    "limitations": ["删除低熵字段前先检查罕见取值的后果，低频异常也可能需要立即处置。"],
+    "related": ["信息论·信息即意外", "工程学·故障模式分析"]
+  },
+  {
+    "id": "information.signal-to-noise-ratio",
+    "label": "信息论·信噪比",
+    "applicable_scenarios": ["合并重复告警以突出待处理故障", "精简周报让负责人快速找出待决事项"],
+    "limitations": ["按接收者要做的决定区分信号和噪音，删减后用历史案例检查是否漏掉关键信息。"],
+    "related": ["语言表达·听众适配", "信息论·信道容量"]
+  },
+  {
+    "id": "information.redundancy",
+    "label": "信息论·冗余度",
+    "applicable_scenarios": ["安排停机通知的备用渠道和回执", "交接班时让接班人复述尚未处理的风险"],
+    "limitations": ["检查备用渠道是否依赖同一系统，并用实际确认率判断重复通知是否有用。"],
+    "related": ["工程学·冗余设计", "信息论·信噪比"]
+  },
+  {
+    "id": "information.coding-and-compression",
+    "label": "信息论·编码与压缩",
+    "applicable_scenarios": ["把长篇研究报告压缩成一页决策摘要", "为手机界面上的常见操作设计短标签"],
+    "limitations": ["请目标读者复述摘要中的适用条件和例外，若理解偏离原意就补回限定语。"],
+    "related": ["语言表达·金字塔原理", "语言表达·费曼技巧"]
+  },
+  {
+    "id": "information.surprisal",
+    "label": "信息论·信息即意外",
+    "applicable_scenarios": ["在复盘会上突出实测与预期差距最大的结果", "用反直觉案例引出课堂讨论"],
+    "limitations": ["先记录受众原来的预期，再核验意外结果的来源，避免把惊讶程度当作可信度。"],
+    "related": ["脑科学·大脑是预测机器", "概率统计·贝叶斯更新"]
+  },
+  {
+    "id": "information.channel-capacity",
+    "label": "信息论·信道容量",
+    "applicable_scenarios": ["安排短会中必须当场决定的议题", "拆分新员工首日需要掌握的操作步骤"],
+    "limitations": ["用复述或实际操作检查接收效果，不能从讲完的页数推断对方理解了多少。"],
+    "related": ["信息论·编码与压缩", "语言表达·电梯演讲"]
+  },
+  {
+    "id": "neuroscience.triune-brain",
+    "label": "脑科学·三重大脑",
+    "applicable_scenarios": ["在争执升级时判断是否暂缓讨论方案", "安排投诉沟通中倾听与解释的先后顺序"],
+    "limitations": ["仅作区分情绪与推理需求的比喻，勿据此推断脑区活动或给当事人贴标签。"],
+    "related": ["认知心理学·系统1/系统2", "回到真实世界·地图不是疆域"]
+  },
+  {
+    "id": "neuroscience.neuroplasticity",
+    "label": "脑科学·神经可塑性",
+    "applicable_scenarios": ["用分段练习纠正长期形成的打字指法", "为外语发音训练安排重复练习和回听"],
+    "limitations": ["用隔一段时间后的独立表现检验学习效果，练习次数本身不能证明神经通路改变。"],
+    "related": ["脑科学·刻意练习", "生理学·用进废退"]
+  },
+  {
+    "id": "neuroscience.dopamine-reward-circuit",
+    "label": "脑科学·多巴胺奖赏回路",
+    "applicable_scenarios": ["追踪睡前反复刷新消息的触发点", "评估关闭随机推送后查看手机的次数"],
+    "limitations": ["分别记录想点开的冲动和使用后的满足感，不能仅凭点击次数推断多巴胺水平。"],
+    "related": ["自我管理·习惯回路", "心理学·自我决定论"]
+  },
+  {
+    "id": "neuroscience.peak-end-rule",
+    "label": "脑科学·峰终定律",
+    "applicable_scenarios": ["复盘一次售后服务中最难忘的环节", "设计课程收尾并回访学员记住的内容"],
+    "limitations": ["将事后回忆与过程记录对照，结尾的好评不能抵消长时间等待造成的损失。"],
+    "related": ["认知心理学·可得性启发", "语言表达·故事弧线"]
+  },
+  {
+    "id": "neuroscience.deliberate-practice",
+    "label": "脑科学·刻意练习",
+    "applicable_scenarios": ["针对演讲中反复卡顿的转场做录像复练", "从编程错题中挑出边界条件单独训练"],
+    "limitations": ["先确定可观察的错误和反馈标准，再用陌生任务检验进步，避免只练熟原题。"],
+    "related": ["工程学·分解与模块化", "自我管理·复盘机制"]
+  },
+  {
+    "id": "neuroscience.flow",
+    "label": "脑科学·心流",
+    "applicable_scenarios": ["为练琴者挑选难度合适的曲段", "给长时间写作设置阶段目标和反馈点"],
+    "limitations": ["根据分心、挫败和完成情况逐步调难度，避免用固定百分比推算个人最佳挑战。"],
+    "related": ["心理学·自我决定论", "自我管理·精力管理"]
+  },
+  {
+    "id": "neuroscience.predictive-processing",
+    "label": "脑科学·大脑是预测机器",
+    "applicable_scenarios": ["让学生先预测实验结果再解释偏差", "用用户点击前的预期排查界面误操作"],
+    "limitations": ["提前记录预测并在揭示结果后追问原因，只制造意外无法证明对方修正了理解。"],
+    "related": ["信息论·信息即意外", "概率统计·贝叶斯更新"]
+  },
+  {
+    "id": "physiology.homeostasis",
+    "label": "生理学·内稳态",
+    "applicable_scenarios": ["观察日常活动结束后心率如何回落", "比较不同环境温度下出汗与体温变化"],
+    "limitations": ["记录扰动前后的变化过程，单次测量不足以推断个人调节范围或诊断异常。"],
+    "related": ["系统论·正/负反馈回路", "系统论·时间延迟"]
+  },
+  {
+    "id": "physiology.supercompensation",
+    "label": "生理学·应激与超量恢复",
+    "applicable_scenarios": ["安排跑步训练中高强度日和休息日", "复盘连续训练后成绩下降与疲劳的关系"],
+    "limitations": ["若疲劳持续且表现下降，先暂停加量并评估恢复，勿把每次疲劳都视作进步前兆。"],
+    "related": ["系统论·时间延迟", "自我管理·精力管理"]
+  },
+  {
+    "id": "physiology.circadian-rhythm",
+    "label": "生理学·昼夜节律",
+    "applicable_scenarios": ["比较早晚写作时的专注程度", "评估轮班调整前后的清醒程度与差错记录"],
+    "limitations": ["比较不同时段时同步记录睡眠时长和任务难度，避免把缺觉影响归为个人节律。"],
+    "related": ["函数思维·变量分离", "自我管理·精力管理"]
+  },
+  {
+    "id": "physiology.use-and-disuse",
+    "label": "生理学·用进废退",
+    "applicable_scenarios": ["评估停练后原有运动技能的保留程度", "为不常使用的外语口语安排维持练习"],
+    "limitations": ["用相同任务复测保持程度，再调整练习间隔，避免把一次生疏当成永久退化。"],
+    "related": ["脑科学·神经可塑性", "函数思维·边际"]
+  },
+  {
+    "id": "physiology.hormesis",
+    "label": "生理学·毒物兴奋效应",
+    "applicable_scenarios": ["比较不同日常运动负荷下的恢复记录", "审查宣称低剂量刺激有益的健康报道"],
+    "limitations": ["先核对具体刺激、剂量和适用人群的证据，切勿据此自行尝试有害物质或极端暴露。"],
+    "related": ["函数思维·极值与拐点", "生理学·应激与超量恢复"]
+  }
+]

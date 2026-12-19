@@ -1,0 +1,4732 @@
+{
+  "$schema": "./models.schema.json",
+  "schema_version": "1.0.0",
+  "library_version": "1.6.0",
+  "models": [
+    {
+      "id": "capital.commodity-duality",
+      "name": "商品二重性",
+      "discipline": "资本论",
+      "description": "任何商品（含服务、内容、流量）同时是具有使用价值的物和承载交换价值的价值体；二者的背离是理解定价、泡沫与品牌溢价的钥匙",
+      "applicable_scenarios": [
+        "比较同等功能的品牌商品为何售价悬殊",
+        "评估软件升级节省的工时能否抵消费用涨幅"
+      ],
+      "questions": [
+        "这个东西的使用价值（真实效用）和交换价值（市场价格）各是多少？二者的裂口是机会还是泡沫？"
+      ],
+      "limitations": [
+        "先核对目标用户看重的服务、便利与身份认同，不能仅凭功能相近就认定溢价是泡沫。"
+      ],
+      "related_models": [
+        "economics.supply-and-demand",
+        "marketing.marketing-mix"
+      ],
+      "source": {
+        "file": "references/00-three-methodologies.md",
+        "line": 14,
+        "label": "商品二重性（使用价值/交换价值）"
+      }
+    },
+    {
+      "id": "capital.general-formula-of-capital",
+      "name": "价值形式与资本总公式",
+      "discipline": "资本论",
+      "description": "货币不是目的而是价值形式；资本的运动是货币—商品—更多货币，增殖（G′>G）是资本存在的理由，不增殖的钱只是货币不是资本",
+      "applicable_scenarios": [
+        "比较薄利快销与高毛利长账期订单的资金回报",
+        "追踪一批货从采购到回款的增值来源"
+      ],
+      "questions": [
+        "这笔钱的循环一周能增殖多少、多快？增殖来自真实价值创造还是纯粹的价差搬运？"
+      ],
+      "limitations": [
+        "按完整周转周期扣除各环节投入并核实回款，不能把发货时的账面毛利当成可再投的资金。"
+      ],
+      "related_models": [
+        "accounting.cash-flow",
+        "finance.time-value-and-discounting"
+      ],
+      "source": {
+        "file": "references/00-three-methodologies.md",
+        "line": 16,
+        "label": "价值形式与资本总公式（G-W-G′，补充）"
+      }
+    },
+    {
+      "id": "capital.labor-power-as-a-commodity",
+      "name": "劳动力成为商品",
+      "discipline": "资本论",
+      "description": "劳动者出卖的不是劳动而是劳动力；劳动力的价值（维持再生产所需）与其使用价值（能创造更多价值）之间的差额，是一切利润的来源",
+      "applicable_scenarios": [
+        "拆解外包人员工资与客户支付的服务费之差",
+        "比较设计师受雇与独立接单时的收益归属"
+      ],
+      "questions": [
+        "这笔交易里谁在出售『能生产更多价值的能力』？买方赚取的差额来自哪里？"
+      ],
+      "limitations": [
+        "核算获客、设备和空闲期成本及风险承担后，再解释客户报价与工资之间的差额。"
+      ],
+      "related_models": [
+        "capital.surplus-value",
+        "economics.opportunity-cost"
+      ],
+      "source": {
+        "file": "references/00-three-methodologies.md",
+        "line": 18,
+        "label": "劳动力成为商品"
+      }
+    },
+    {
+      "id": "capital.surplus-value",
+      "name": "剩余价值",
+      "discipline": "资本论",
+      "description": "绝对剩余价值靠延长劳动时间、提高强度取得；相对剩余价值靠技术进步压缩必要劳动时间取得——这是企业压榨利润的两条基本路径",
+      "applicable_scenarios": [
+        "区分工厂增产中加班与工艺改进的贡献",
+        "核查客服人均结单量上升是否靠压缩休息时间"
+      ],
+      "questions": [
+        "这家公司的利润增长，是靠『多干』（加班、扩张）还是靠『少花』（技术、效率）？哪条路快到头了？"
+      ],
+      "limitations": [
+        "比较同等质量下的实际工时、劳动强度和单位产出，排除涨价带来的利润增长。"
+      ],
+      "related_models": [
+        "capital.productive-forces-and-relations-of-production",
+        "functions.variable-isolation"
+      ],
+      "source": {
+        "file": "references/00-three-methodologies.md",
+        "line": 20,
+        "label": "剩余价值（绝对/相对）"
+      }
+    },
+    {
+      "id": "capital.accumulation-and-concentration",
+      "name": "资本积累与集中",
+      "discipline": "资本论",
+      "description": "剩余价值再投入形成积累，竞争与信用推动资本向头部集中（积聚+集中），规模壁垒由此而来",
+      "applicable_scenarios": [
+        "追踪连锁企业如何用门店利润扩张网点",
+        "评估行业并购后小企业的进入成本"
+      ],
+      "questions": [
+        "这个行业的利润正在被谁再投资、向谁集中？分散格局还能维持多久？"
+      ],
+      "limitations": [
+        "区分利润再投资、并购和短期补贴的作用，核实规模能否持续降低成本或提高进入门槛。"
+      ],
+      "related_models": [
+        "systems.feedback-loops",
+        "investing.economic-moat"
+      ],
+      "source": {
+        "file": "references/00-three-methodologies.md",
+        "line": 22,
+        "label": "资本积累与集中"
+      }
+    },
+    {
+      "id": "capital.alienated-labor",
+      "name": "异化劳动",
+      "discipline": "资本论",
+      "description": "劳动者同劳动产品、劳动过程、类本质、他人相异化——当工作只剩谋生手段、人与成果彻底分离，效率与忠诚都会系统性流失",
+      "applicable_scenarios": [
+        "调查流水线员工长期看不到成品对工作投入的影响",
+        "复盘客服失去处理问题的自主权后为何频繁离职"
+      ],
+      "questions": [
+        "这个岗位上的人能感受到自己劳动的意义和成果吗？异化程度是否在透支组织？"
+      ],
+      "limitations": [
+        "核实员工是否长期脱离成果、决策或协作关系，不能凭一次抱怨就判定劳动异化。"
+      ],
+      "related_models": [
+        "psychology.self-determination-theory",
+        "systems.structure-drives-behavior"
+      ],
+      "source": {
+        "file": "references/00-three-methodologies.md",
+        "line": 24,
+        "label": "异化劳动"
+      }
+    },
+    {
+      "id": "capital.productive-forces-and-relations-of-production",
+      "name": "生产力与生产关系",
+      "discipline": "资本论",
+      "description": "生产力（技术、工具、劳动者）发展会冲击既有生产关系（产权、分配、组织形式）；不相适应时变革必然发生",
+      "applicable_scenarios": [
+        "评估自动化上线后按工时计酬是否阻碍推广",
+        "排查跨部门数据共享受哪些权限和分成规则限制"
+      ],
+      "questions": [
+        "新技术（生产力）正在被哪种旧的生产关系（股权、雇佣、分配制度）束缚？谁先松绑谁先赢？"
+      ],
+      "limitations": [
+        "先查工具性能与人员技能，再用小范围规则调整检验制度是否确实限制了产出。"
+      ],
+      "related_models": [
+        "economics.incentives",
+        "history.path-dependence"
+      ],
+      "source": {
+        "file": "references/00-three-methodologies.md",
+        "line": 26,
+        "label": "生产力与生产关系"
+      }
+    },
+    {
+      "id": "capital.cyclical-crises",
+      "name": "危机的周期性",
+      "discipline": "资本论",
+      "description": "生产无限扩张与有支付能力的需求相对不足的矛盾，使危机呈周期性爆发；过热—出清—复苏是资本运动的内在节律",
+      "applicable_scenarios": [
+        "在行业库存积压时评估新建产线计划",
+        "判断降价清库存后是否具备恢复生产的需求基础"
+      ],
+      "questions": [
+        "当前处于周期的哪个阶段？过剩产能（库存、泡沫、冗余组织）会以什么形式出清？"
+      ],
+      "limitations": [
+        "结合订单、库存和产能利用率判断供需变化，不能用上轮周期长度推算本轮见底日期。"
+      ],
+      "related_models": [
+        "finance.cycles",
+        "systems.stocks-and-flows"
+      ],
+      "source": {
+        "file": "references/00-three-methodologies.md",
+        "line": 28,
+        "label": "危机的周期性"
+      }
+    },
+    {
+      "id": "capital.value-creation-delivery-and-capture",
+      "name": "价值创造—传递—获取三段分析",
+      "discipline": "资本论",
+      "description": "把一家公司的业务拆到「价值创造—价值传递—价值获取」三段，检查每一段由谁承担、由谁获益",
+      "applicable_scenarios": [
+        "核对创作者、内容平台与广告代理的贡献和分成",
+        "重谈厂家与经销商之间的售后责任和利润分配"
+      ],
+      "questions": [
+        "创造价值的人、传递价值的渠道、获取价值的股东，三者是否错位？错位处在积累什么怨气？"
+      ],
+      "limitations": [
+        "逐段列明成本、风险与实际所得，避免用抽成比例直接推断各方净收益或贡献大小。"
+      ],
+      "related_models": [
+        "capital.labor-power-as-a-commodity",
+        "systems.boundaries"
+      ],
+      "source": {
+        "file": "references/00-three-methodologies.md",
+        "line": 30,
+        "label": "价值创造—传递—获取三段分析（补充）"
+      }
+    },
+    {
+      "id": "contradiction.universality",
+      "name": "矛盾的普遍性",
+      "discipline": "矛盾论",
+      "description": "矛盾存在于一切事物的发展过程中，贯穿每一过程的始终；没有矛盾就没有世界——分析时先默认「矛盾一定存在，没找到是我的问题」",
+      "applicable_scenarios": [
+        "上线前排查进度、质量和预算之间的冲突",
+        "梳理销售承诺与交付能力之间的潜在分歧"
+      ],
+      "questions": [
+        "这个局面里相互对立又相互依存的力量各是什么？我真的把矛盾找全了吗？"
+      ],
+      "limitations": [
+        "指出双方争用的资源或相互制约的机制，避免把所有差异都列成冲突。"
+      ],
+      "related_models": [
+        "contradiction.unity-of-opposites",
+        "engineering.constraints-and-tradeoffs"
+      ],
+      "source": {
+        "file": "references/00-three-methodologies.md",
+        "line": 65,
+        "label": "矛盾的普遍性"
+      }
+    },
+    {
+      "id": "contradiction.particularity",
+      "name": "矛盾的特殊性",
+      "discipline": "矛盾论",
+      "description": "不同事物的矛盾各有特点，同一事物在不同发展阶段的矛盾也各有特点；具体问题具体分析是马克思主义活的灵魂",
+      "applicable_scenarios": [
+        "判断直营店的管理办法能否移植到加盟店",
+        "评估初创团队扩编后是否仍适合全员共同决策"
+      ],
+      "questions": [
+        "这个矛盾和别人家的、和上一阶段的有什么不同？照搬的方案哪里会水土不服？"
+      ],
+      "limitations": [
+        "说明情境差异如何改变原方案的成立条件，不能以情况特殊为由排除一切可借鉴经验。"
+      ],
+      "related_models": [
+        "practice.avoiding-dogmatism-and-empiricism",
+        "history.path-dependence"
+      ],
+      "source": {
+        "file": "references/00-three-methodologies.md",
+        "line": 67,
+        "label": "矛盾的特殊性"
+      }
+    },
+    {
+      "id": "contradiction.principal-and-secondary-contradictions",
+      "name": "主要矛盾与次要矛盾",
+      "discipline": "矛盾论",
+      "description": "在复杂过程中，必有一种矛盾居于支配地位、对发展起决定作用；全力找出并捉住主要矛盾，次要矛盾随之易解",
+      "applicable_scenarios": [
+        "在获客不足与客户流失并存时安排增长预算",
+        "项目延期时确定先稳定需求还是先补充人手"
+      ],
+      "questions": [
+        "所有问题里，哪一个一解决、其他问题就好办？我现在的资源是否正砸在主要矛盾上？"
+      ],
+      "limitations": [
+        "逐项检验解决后还有哪些问题会随之缓解，避免按催促次数排序。"
+      ],
+      "related_models": [
+        "contradiction.principal-aspect",
+        "systems.leverage-points"
+      ],
+      "source": {
+        "file": "references/00-three-methodologies.md",
+        "line": 69,
+        "label": "主要矛盾与次要矛盾"
+      }
+    },
+    {
+      "id": "contradiction.principal-aspect",
+      "name": "矛盾的主要方面",
+      "discipline": "矛盾论",
+      "description": "矛盾双方中处于支配地位、决定事物性质的一方叫主要方面；事物的性质由主要方面规定",
+      "applicable_scenarios": [
+        "判断交货量主要受订单不足还是产能不足制约",
+        "识别劳资谈判中哪一方更能决定合同条款"
+      ],
+      "questions": [
+        "这对矛盾里目前是哪一方占上风、决定着事情的性质？我评价它时用对了主导面吗？"
+      ],
+      "limitations": [
+        "先固定一对矛盾，再用实际结果辨认主导方，避免把不同问题的优先级混入判断。"
+      ],
+      "related_models": [
+        "contradiction.conditions-for-reversal",
+        "economics.supply-and-demand"
+      ],
+      "source": {
+        "file": "references/00-three-methodologies.md",
+        "line": 71,
+        "label": "矛盾的主要方面"
+      }
+    },
+    {
+      "id": "contradiction.unity-of-opposites",
+      "name": "对立统一",
+      "discipline": "矛盾论",
+      "description": "矛盾双方既相互排斥斗争，又相互依存、互为存在条件；只见对立不见统一，或只讲调和不见斗争，都是片面性",
+      "applicable_scenarios": [
+        "协调平台抽成与商户持续经营的需要",
+        "设计既保留门店自主权又维护品牌一致性的规则"
+      ],
+      "questions": [
+        "这对立的两方各自以对方为存在条件的地方在哪？我是否把可以共存的力量当成了你死我活？"
+      ],
+      "limitations": [
+        "列出双方各自依赖对方的条件和不能让步的利益，避免用共同目标掩盖分配冲突。"
+      ],
+      "related_models": [
+        "contradiction.antagonistic-and-non-antagonistic-contradictions",
+        "capital.value-creation-delivery-and-capture"
+      ],
+      "source": {
+        "file": "references/00-three-methodologies.md",
+        "line": 73,
+        "label": "对立统一"
+      }
+    },
+    {
+      "id": "contradiction.balance-and-priorities",
+      "name": "两点论与重点论",
+      "discipline": "矛盾论",
+      "description": "既要看到矛盾双方、看到主要与次要（两点论），又要分清主次、抓住重点（重点论）；反对一点论，也反对均衡论",
+      "applicable_scenarios": [
+        "集中人手修复核心故障时安排其他风险的监测",
+        "制定以回款为先又兼顾老客户续约的销售计划"
+      ],
+      "questions": [
+        "我的分析是不是只讲了一面？或者面面俱到却没有重点？哪20%的矛盾决定80%的走向？"
+      ],
+      "limitations": [
+        "写明哪项优先投入、哪些只需监测及何时升级，避免把兼顾各方变成平均分配资源。"
+      ],
+      "related_models": [
+        "contradiction.principal-and-secondary-contradictions",
+        "self-management.first-things-first"
+      ],
+      "source": {
+        "file": "references/00-three-methodologies.md",
+        "line": 75,
+        "label": "两点论与重点论"
+      }
+    },
+    {
+      "id": "contradiction.conditions-for-reversal",
+      "name": "矛盾双方的转化条件",
+      "discipline": "矛盾论",
+      "description": "主要与次要矛盾、矛盾的主要与次要方面，在一定条件下相互转化；条件变化，主次易位，策略必须跟着变",
+      "applicable_scenarios": [
+        "设定从扩张市场转向保全现金的预警条件",
+        "判断订单增长何时会使交付能力取代获客成为瓶颈"
+      ],
+      "questions": [
+        "什么条件出现时，现在的次要矛盾会升级为主要矛盾？哪个先行信号提示转化正在发生？"
+      ],
+      "limitations": [
+        "预先写明主次互换的触发条件和观察期，避免看到单日波动就更换策略。"
+      ],
+      "related_models": [
+        "complexity.phase-transition",
+        "systems.time-delays"
+      ],
+      "source": {
+        "file": "references/00-three-methodologies.md",
+        "line": 77,
+        "label": "矛盾双方的转化条件"
+      }
+    },
+    {
+      "id": "contradiction.antagonistic-and-non-antagonistic-contradictions",
+      "name": "对抗性矛盾与非对抗性矛盾",
+      "discipline": "矛盾论",
+      "description": "矛盾的性质分对抗（利益根本冲突）与非对抗（同一目标下的方式分歧）两类；不同性质的矛盾只能用不同的方法解决，混淆性质会把内部讨论变成敌我斗争",
+      "applicable_scenarios": [
+        "区分合伙人对控制权的争夺与经营方式分歧",
+        "判断跨部门争议适合联合试验还是重新谈判利益分配"
+      ],
+      "questions": [
+        "这个分歧是对抗性还是非对抗性的？我用的解决方法匹配矛盾的性质吗？"
+      ],
+      "limitations": [
+        "核实各方目标和不可让步的条件是否相容，不能以争论的激烈程度定性。"
+      ],
+      "related_models": [
+        "contradiction.unity-of-opposites",
+        "anthropology.perspective-taking"
+      ],
+      "source": {
+        "file": "references/00-three-methodologies.md",
+        "line": 79,
+        "label": "对抗性矛盾与非对抗性矛盾（补充）"
+      }
+    },
+    {
+      "id": "practice.knowledge-and-action-cycle",
+      "name": "实践-认识-再实践-再认识",
+      "discipline": "实践论",
+      "description": "认识从实践开始，经实践得到理论，再回到实践去检验和发展；认识运动是无限上升的螺旋，没有一次到位的终极方案",
+      "applicable_scenarios": [
+        "根据首批付费用户反馈调整下一轮产品试验",
+        "复盘交付争议后在下个项目试用新版验收流程"
+      ],
+      "questions": [
+        "我现在的认知处在第几循环？下一轮实践要检验什么假设？"
+      ],
+      "limitations": [
+        "每轮都记录哪条假设因何种证据得到修正，以及下一轮要检验的变化，避免重复原有做法。"
+      ],
+      "related_models": [
+        "engineering.mvp-iteration",
+        "self-management.after-action-review"
+      ],
+      "source": {
+        "file": "references/00-three-methodologies.md",
+        "line": 113,
+        "label": "实践-认识-再实践-再认识"
+      }
+    },
+    {
+      "id": "practice.from-perception-to-reason",
+      "name": "感性认识到理性认识的飞跃",
+      "discipline": "实践论",
+      "description": "实践产生感觉、印象等感性认识；积累足够材料后经过去粗取精、去伪存真、由此及彼、由表及里的改造制作，飞跃为概念与规律性的理性认识",
+      "applicable_scenarios": [
+        "从访谈和售后记录中归纳顾客退货的原因",
+        "对照多次故障日志归纳共同触发条件"
+      ],
+      "questions": [
+        "我手上的原始材料够多够真吗？我对它做过『十六字』加工，还是停留在印象层面就下了结论？"
+      ],
+      "limitations": [
+        "区分原始观察与推断，用反例检验归纳出的规律，避免把重复转述当成多份独立证据。"
+      ],
+      "related_models": [
+        "information.signal-to-noise-ratio",
+        "statistics.correlation-and-causation"
+      ],
+      "source": {
+        "file": "references/00-three-methodologies.md",
+        "line": 115,
+        "label": "感性认识到理性认识的飞跃"
+      }
+    },
+    {
+      "id": "practice.practice-as-the-test-of-truth",
+      "name": "实践是检验真理的唯一标准",
+      "discipline": "实践论",
+      "description": "理论是否正确，不依主观感觉而定，而依社会实践的结果而定；判定认识之是否真理，只能靠实践",
+      "applicable_scenarios": [
+        "用实际续费检验新增功能是否值得付费",
+        "按预定观察期核对培训后返工率是否下降"
+      ],
+      "questions": [
+        "我这个判断打算用什么可观察的实践结果来验收？验收标准和时间点写清楚了吗？"
+      ],
+      "limitations": [
+        "事先确定验收指标和观察期限，不能用一次试点的短期波动裁定长期效果。"
+      ],
+      "related_models": [
+        "modern-philosophy.falsifiability",
+        "systems.time-delays"
+      ],
+      "source": {
+        "file": "references/00-three-methodologies.md",
+        "line": 117,
+        "label": "实践是检验真理的唯一标准"
+      }
+    },
+    {
+      "id": "practice.direct-and-indirect-experience",
+      "name": "直接经验与间接经验",
+      "discipline": "实践论",
+      "description": "一切真知最终发源于直接经验；但人不能事事直接经验，多数知识是间接经验——而间接经验在源头处仍是前人与他人的直接经验，故须以我之实践加以消化验证",
+      "applicable_scenarios": [
+        "用自己的订单样本复核供应商宣称的处理效率",
+        "转岗前通过跟岗核对他人描述的工作内容"
+      ],
+      "questions": [
+        "这个结论是我亲验的，还是转手的？转手了几道？我该用哪个小实验亲自验证关键一环？"
+      ],
+      "limitations": [
+        "追溯转述的原始条件，再亲自验证最影响判断的一环，避免用一次亲历否定全部外部证据。"
+      ],
+      "related_models": [
+        "practice.investigation-before-judgment",
+        "anthropology.participant-observation"
+      ],
+      "source": {
+        "file": "references/00-three-methodologies.md",
+        "line": 119,
+        "label": "直接经验与间接经验"
+      }
+    },
+    {
+      "id": "practice.unity-of-knowledge-and-action",
+      "name": "知行合一",
+      "discipline": "实践论",
+      "description": "认识的能动作用须表现为从理性认识到实践的第二次飞跃——拿规律性的认识去能动地改造世界；知而不行，只是未知",
+      "applicable_scenarios": [
+        "把事故复盘结论落实为每次发布前的检查动作",
+        "将保护专注时间的计划落实到每周日程"
+      ],
+      "questions": [
+        "这个『知道』改变了我的哪个动作？如果行为没变，我是真的知道了吗？"
+      ],
+      "limitations": [
+        "核对下一次遇到同类情境时行为是否改变，避免把口头认同或写完计划当作执行。"
+      ],
+      "related_models": [
+        "praxis.from-models-to-action",
+        "self-management.habit-loop"
+      ],
+      "source": {
+        "file": "references/00-three-methodologies.md",
+        "line": 121,
+        "label": "知行合一"
+      }
+    },
+    {
+      "id": "practice.investigation-before-judgment",
+      "name": "没有调查就没有发言权",
+      "discipline": "实践论",
+      "description": "你对某个问题没有调查，就停止你对某个问题的发言权；一切结论产生于调查情况的末尾，而不是在它的先头",
+      "applicable_scenarios": [
+        "调整排班前跟访不同班次的一线员工",
+        "判断客户流失原因前访谈已退订用户并核对服务记录"
+      ],
+      "questions": [
+        "我这个观点背后是调查还是想象？发言权我挣到了吗？"
+      ],
+      "limitations": [
+        "主动接触与初步判断不符的样本，避免只访谈方便联系或赞同自己的人。"
+      ],
+      "related_models": [
+        "anthropology.participant-observation",
+        "cognition.confirmation-bias"
+      ],
+      "source": {
+        "file": "references/00-three-methodologies.md",
+        "line": 123,
+        "label": "没有调查就没有发言权（毛泽东，补充）"
+      }
+    },
+    {
+      "id": "practice.avoiding-dogmatism-and-empiricism",
+      "name": "反对教条主义与经验主义",
+      "discipline": "实践论",
+      "description": "教条主义抱住本本拒绝对具体实践做具体分析，经验主义拘守局部经验误把一时一地当普遍真理——两者都以主观与客观相分裂为特征",
+      "applicable_scenarios": [
+        "检验行业标准流程是否适合小批量定制订单",
+        "审查单店促销经验能否在其他城市复制"
+      ],
+      "questions": [
+        "我现在是拿书本/惯例压事实（教条），还是拿个案当规律（经验主义）？"
+      ],
+      "limitations": [
+        "列出原方法成立的条件并检查失败案例，避免仅凭权威推荐或一次成功就全面推广。"
+      ],
+      "related_models": [
+        "contradiction.particularity",
+        "statistics.survivorship-bias"
+      ],
+      "source": {
+        "file": "references/00-three-methodologies.md",
+        "line": 125,
+        "label": "反对教条主义与经验主义（补充）"
+      }
+    },
+    {
+      "id": "thermodynamics.entropy-increase",
+      "name": "熵增定律",
+      "discipline": "熵与热力学",
+      "description": "孤立系统的熵（无序度）只增不减，混乱是默认状态，秩序是例外且需持续付出代价",
+      "applicable_scenarios": [
+        "追查共享文档为何越积越乱",
+        "估算设备停保后积压的检修任务"
+      ],
+      "questions": [
+        "这个系统是在封闭运行还是与外界交换？如果切断一切外部输入，它多久会退化到无序？"
+      ],
+      "limitations": [
+        "用于组织管理时只作类比，先记录重复文档或漏检次数，再判断哪些维护工作中断了。"
+      ],
+      "related_models": [
+        "thermodynamics.open-systems",
+        "systems.stocks-and-flows"
+      ],
+      "source": {
+        "file": "references/01-hard-sciences.md",
+        "line": 16,
+        "label": "熵增定律"
+      }
+    },
+    {
+      "id": "thermodynamics.dissipative-structures",
+      "name": "耗散结构",
+      "discipline": "熵与热力学",
+      "description": "远离平衡态的开放系统可通过持续耗散能量与物质，自发涌现出更高层级的有序（城市、生命、企业皆然）",
+      "applicable_scenarios": [
+        "盘点开源项目保持更新所需的贡献",
+        "评估志愿者流失后社区食堂能否持续供餐"
+      ],
+      "questions": [
+        "这份有序靠哪几条'流'维持（能量流、物质流、信息流、人才流、资金流）？哪条流先断，系统就先垮？"
+      ],
+      "limitations": [
+        "持续投入也可能被浪费，需要追踪每项投入怎样维持分工或服务，并核对中断后的变化。"
+      ],
+      "related_models": [
+        "systems.stocks-and-flows",
+        "complexity.self-organization"
+      ],
+      "source": {
+        "file": "references/01-hard-sciences.md",
+        "line": 18,
+        "label": "耗散结构"
+      }
+    },
+    {
+      "id": "thermodynamics.open-systems",
+      "name": "开放系统",
+      "discipline": "熵与热力学",
+      "description": "只有与外界交换物质、能量、信息的系统才能对抗熵增；封闭等于缓慢死亡",
+      "applicable_scenarios": [
+        "决定研发团队何时引入外部评审",
+        "为长期服务老客户的产品收集新用户反馈"
+      ],
+      "questions": [
+        "它的开放接口是什么（新人、新技术、新市场、新信息）？当前的封闭是主动保护还是惰性？保护的代价是不是慢性死亡？"
+      ],
+      "limitations": [
+        "开放前先划定保密范围和筛选标准，再比较外部信息带来的纠错收益与处理成本。"
+      ],
+      "related_models": [
+        "systems.boundaries",
+        "information.signal-to-noise-ratio"
+      ],
+      "source": {
+        "file": "references/01-hard-sciences.md",
+        "line": 20,
+        "label": "开放系统"
+      }
+    },
+    {
+      "id": "thermodynamics.maxwells-demon",
+      "name": "麦克斯韦妖",
+      "discipline": "熵与热力学",
+      "description": "思想实验中的\"妖\"靠获取分子速度信息做分拣，不直接做功即可降熵——信息是负熵，但获取和处理信息本身有成本",
+      "applicable_scenarios": [
+        "比较人工分派和自动分派客服工单的成本",
+        "决定投稿初审需要收集哪些信息"
+      ],
+      "questions": [
+        "这个系统里谁在扮演'分拣者'（筛选机制、规则、把关人）？它靠信息还是靠蛮力维持秩序？获取关键信息的成本是否被低估？"
+      ],
+      "limitations": [
+        "核算筛选收益时要扣除信息采集、规则维护和误筛后重新处理的成本。"
+      ],
+      "related_models": [
+        "information.channel-capacity",
+        "functions.marginal-analysis"
+      ],
+      "source": {
+        "file": "references/01-hard-sciences.md",
+        "line": 22,
+        "label": "麦克斯韦妖（信息对抗熵增）"
+      }
+    },
+    {
+      "id": "thermodynamics.free-energy",
+      "name": "自由能",
+      "discipline": "熵与热力学",
+      "description": "能做有用功的是自由能而非总能量；资源总量≠可调动资源",
+      "applicable_scenarios": [
+        "核算本周能抽调多少人手支援交付",
+        "盘点紧急付款前能动用的现金"
+      ],
+      "questions": [
+        "账面资源里有多少是真正可支配的'自由能'（可动用现金、可投入人力、可分配时间），多少是被锁死的名义存量？"
+      ],
+      "limitations": [
+        "按任务截止日扣除已承诺、受限和来不及调拨的资源，避免把账面余额全算进去。"
+      ],
+      "related_models": [
+        "finance.liquidity",
+        "engineering.constraints-and-tradeoffs"
+      ],
+      "source": {
+        "file": "references/01-hard-sciences.md",
+        "line": 24,
+        "label": "自由能"
+      }
+    },
+    {
+      "id": "thermodynamics.irreversibility",
+      "name": "不可逆性",
+      "discipline": "熵与热力学",
+      "description": "打碎容易复原难，大量过程不可逆，修复成本远高于预防成本",
+      "applicable_scenarios": [
+        "决定迁移后何时删除旧数据库",
+        "评估拆除旧产线前是否保留试产能力"
+      ],
+      "questions": [
+        "这个动作造成的损伤可逆吗？若不可逆或修复极贵，值得用多高的前置成本去预防？"
+      ],
+      "limitations": [
+        "先演练恢复步骤并估算耗时和损失，再区分无法恢复与恢复代价过高。"
+      ],
+      "related_models": [
+        "engineering.redundancy",
+        "engineering.failure-mode-analysis"
+      ],
+      "source": {
+        "file": "references/01-hard-sciences.md",
+        "line": 26,
+        "label": "不可逆性（时间之箭）"
+      }
+    },
+    {
+      "id": "systems.elements-connections-purpose",
+      "name": "要素-连接-目标",
+      "discipline": "系统论",
+      "description": "系统三件套：看得见的要素、看不见但更要命的连接、决定整体行为的目标；换要素影响最小，换目标影响最大",
+      "applicable_scenarios": [
+        "排查客服增员后投诉仍然积压的原因",
+        "分析销售承诺与交付能力为何脱节"
+      ],
+      "questions": [
+        "要素有哪些？连接关系是什么？系统真正的目标是什么（由实际行为反推，而非听其宣称）？三者中动哪个会根本改变局面？"
+      ],
+      "limitations": [
+        "从实际考核和资源分配核对团队追求的目标，避免只看组织图和口号。"
+      ],
+      "related_models": [
+        "systems.structure-drives-behavior",
+        "economics.incentives"
+      ],
+      "source": {
+        "file": "references/01-hard-sciences.md",
+        "line": 47,
+        "label": "要素-连接-目标"
+      }
+    },
+    {
+      "id": "systems.feedback-loops",
+      "name": "正/负反馈回路",
+      "discipline": "系统论",
+      "description": "正反馈（增强回路）滚雪球、自我强化；负反馈（调节回路）求稳定、拉向目标；系统行为是两者博弈的结果",
+      "applicable_scenarios": [
+        "分析用户推荐如何带来更多推荐者",
+        "排查反复补货却时常缺货的原因"
+      ],
+      "questions": [
+        "主导回路是哪个？正反馈的滚雪球引擎是什么？负反馈的刹车装在哪、会不会踩得太迟？"
+      ],
+      "limitations": [
+        "先追踪结果怎样反过来改变起因，只有单向影响时不能认定存在反馈回路。"
+      ],
+      "related_models": [
+        "systems.time-delays",
+        "complexity.network-effects"
+      ],
+      "source": {
+        "file": "references/01-hard-sciences.md",
+        "line": 49,
+        "label": "正/负反馈回路"
+      }
+    },
+    {
+      "id": "systems.stocks-and-flows",
+      "name": "存量与流量",
+      "discipline": "系统论",
+      "description": "存量是浴缸水位（积累量），流量是进出水龙头（变化率）；人盯流量，系统由存量决定",
+      "applicable_scenarios": [
+        "按新增和解决工单数估计积压量",
+        "核对每月收付款与账户余额变化"
+      ],
+      "questions": [
+        "关键存量是什么（信任、技能、现金、用户、口碑）？流入流出各是多少？要改变存量，拧哪个水龙头杠杆最大？"
+      ],
+      "limitations": [
+        "流入和流出须按同一时段、同一单位计算，并用期初和期末存量核对差额。"
+      ],
+      "related_models": [
+        "accounting.financial-statement-linkages",
+        "functions.exponential-growth-and-compounding"
+      ],
+      "source": {
+        "file": "references/01-hard-sciences.md",
+        "line": 51,
+        "label": "存量与流量"
+      }
+    },
+    {
+      "id": "systems.time-delays",
+      "name": "时间延迟",
+      "discipline": "系统论",
+      "description": "行动与结果之间必有延迟；延迟导致过度反应、振荡与误判，在负反馈回路中尤其危险",
+      "applicable_scenarios": [
+        "决定广告投放多久后评估成交效果",
+        "安排新员工培训后的独立上岗评估"
+      ],
+      "questions": [
+        "这个决策的效果多久才显现？当前数据反映的是多久之前的动作？我们会不会因等不及而过度加码，或因没耐心而提前放弃？"
+      ],
+      "limitations": [
+        "按行动批次追踪结果并预设复查日期，超期仍无改善时应重查因果假设。"
+      ],
+      "related_models": [
+        "systems.feedback-loops",
+        "statistics.correlation-and-causation"
+      ],
+      "source": {
+        "file": "references/01-hard-sciences.md",
+        "line": 53,
+        "label": "时间延迟"
+      }
+    },
+    {
+      "id": "systems.leverage-points",
+      "name": "系统杠杆点",
+      "discipline": "系统论",
+      "description": "干预点效力由弱到强：参数调节 < 缓冲器与存量结构 < 信息流 < 规则与激励 < 自组织能力 < 系统目标 < 范式（心智模式）",
+      "applicable_scenarios": [
+        "在增加审批人和下放审批权之间取舍",
+        "比较增设质检岗与调整计件奖励的效果"
+      ],
+      "questions": [
+        "我们拧的是哪一层杠杆？是不是只在调参数（加钱、加人、加KPI），而回避了改规则、改目标、改范式？"
+      ],
+      "limitations": [
+        "改变规则前先小范围试行，同时观察目标指标和转移给其他环节的负担。"
+      ],
+      "related_models": [
+        "contradiction.principal-and-secondary-contradictions",
+        "economics.incentives"
+      ],
+      "source": {
+        "file": "references/01-hard-sciences.md",
+        "line": 55,
+        "label": "系统杠杆点（Meadows）"
+      }
+    },
+    {
+      "id": "systems.system-traps",
+      "name": "系统陷阱",
+      "discipline": "系统论",
+      "description": "经典病态结构——公地悲剧（个体理性集体毁灭）、目标侵蚀（标准悄悄滑坡）、富者愈富（正反馈垄断）、转嫁负担（治标成瘾损害治本能力）、政策阻抗（子系统目标互搏）",
+      "applicable_scenarios": [
+        "追查团队为何反复靠加班赶工",
+        "分析多个部门抢占共享设备的原因"
+      ],
+      "questions": [
+        "这个困局对应哪种经典陷阱？大家在薅公共资源吗？标准在滑坡吗？是在用止痛药掩盖病灶吗？"
+      ],
+      "limitations": [
+        "先还原各方短期获益和长期代价如何相互强化，单次失误不足以判定系统陷阱。"
+      ],
+      "related_models": [
+        "economics.externalities",
+        "systems.feedback-loops"
+      ],
+      "source": {
+        "file": "references/01-hard-sciences.md",
+        "line": 57,
+        "label": "系统陷阱"
+      }
+    },
+    {
+      "id": "systems.boundaries",
+      "name": "系统边界",
+      "discipline": "系统论",
+      "description": "边界划在哪决定你看见什么、漏掉什么；被划到界外的\"外部性\"常常恰是问题根源",
+      "applicable_scenarios": [
+        "测算外包后内部协调与返工的成本",
+        "评估自助结账给顾客增加的操作时间"
+      ],
+      "questions": [
+        "我画的系统边界把谁排除在外了？被归为'外部环境'的因素里，有没有其实应纳入系统内的关键互动方？"
+      ],
+      "limitations": [
+        "逐项列出被排除的参与者和成本，优先纳入足以改变决策的影响。"
+      ],
+      "related_models": [
+        "economics.externalities",
+        "capital.value-creation-delivery-and-capture"
+      ],
+      "source": {
+        "file": "references/01-hard-sciences.md",
+        "line": 59,
+        "label": "系统边界"
+      }
+    },
+    {
+      "id": "systems.structure-drives-behavior",
+      "name": "结构决定行为",
+      "discipline": "系统论",
+      "description": "同样的人放进不同结构会做出不同行为；归因于人品之前，先归因于结构",
+      "applicable_scenarios": [
+        "调查换人后仍发生的交接遗漏",
+        "排查销售员普遍偏向短期订单的原因"
+      ],
+      "questions": [
+        "这个'人的问题'换谁来都会发生吗？如果换谁都犯错，那是结构的错——结构错在哪一环？"
+      ],
+      "limitations": [
+        "比较不同人在同一岗位和同一人在不同规则下的表现，再区分制度影响与个人差异。"
+      ],
+      "related_models": [
+        "economics.incentives",
+        "history.structure-and-agency"
+      ],
+      "source": {
+        "file": "references/01-hard-sciences.md",
+        "line": 61,
+        "label": "结构决定行为"
+      }
+    },
+    {
+      "id": "engineering.modularity",
+      "name": "分解与模块化",
+      "discipline": "工程学",
+      "description": "把复杂系统拆成高内聚、低耦合的模块，接口清晰、可独立开发测试替换",
+      "applicable_scenarios": [
+        "拆分经常一起出错的导入和校验流程",
+        "为更换支付服务商设计独立接口"
+      ],
+      "questions": [
+        "这个大问题能否切成模块？各模块的接口是什么？哪个模块最脆弱、最该可替换？是否存在'改一处动全身'的恶性耦合？"
+      ],
+      "limitations": [
+        "用一次真实变更检查需要同步改动的模块数量，若依赖反而增多就重新划分边界。"
+      ],
+      "related_models": [
+        "systems.boundaries",
+        "engineering.reuse-and-standardization"
+      ],
+      "source": {
+        "file": "references/01-hard-sciences.md",
+        "line": 82,
+        "label": "分解与模块化"
+      }
+    },
+    {
+      "id": "engineering.redundancy",
+      "name": "冗余设计",
+      "discipline": "工程学",
+      "description": "关键路径必须有备份（双引擎、备胎、数据多副本）；冗余看似浪费，实为可靠性的价格",
+      "applicable_scenarios": [
+        "为订单服务安排备用数据库",
+        "给只有一人掌握的关键岗位安排替补"
+      ],
+      "questions": [
+        "单点故障在哪里？它挂了是不是全链条全挂？为关键节点加备份的成本，比起故障损失是否划算？"
+      ],
+      "limitations": [
+        "检查主备是否依赖同一故障点，并在主方案不可用时实际演练切换。"
+      ],
+      "related_models": [
+        "engineering.failure-mode-analysis",
+        "thermodynamics.irreversibility"
+      ],
+      "source": {
+        "file": "references/01-hard-sciences.md",
+        "line": 84,
+        "label": "冗余设计"
+      }
+    },
+    {
+      "id": "engineering.reuse-and-standardization",
+      "name": "复用与标准化",
+      "discipline": "工程学",
+      "description": "成熟方案不重复造轮子；标准件、标准流程降低成本与出错率，把创造力留给真正的创新点",
+      "applicable_scenarios": [
+        "为多个项目提取共用的日期处理组件",
+        "统一门店交接时的库存核对清单"
+      ],
+      "questions": [
+        "这件事里哪些部分已有现成可靠方案可直接复用？真正需要原创的是哪10%？我们是否在重复发明一个更差的轮子？"
+      ],
+      "limitations": [
+        "把各场景的例外逐项列出，若适配例外比单独维护更费力就缩小共用范围。"
+      ],
+      "related_models": [
+        "engineering.modularity",
+        "contradiction.particularity"
+      ],
+      "source": {
+        "file": "references/01-hard-sciences.md",
+        "line": 86,
+        "label": "复用与标准化"
+      }
+    },
+    {
+      "id": "engineering.mvp-iteration",
+      "name": "MVP与快速迭代",
+      "discipline": "工程学",
+      "description": "先做最小可行产品验证核心假设，用真实反馈代替闭门推演，小步快跑、快速纠错",
+      "applicable_scenarios": [
+        "用人工接单验证预约服务需求",
+        "用小样本原型验证重写工具能否提速"
+      ],
+      "questions": [
+        "这个计划的核心假设是什么？验证它所需的最小版本是什么、多久能拿到真实反馈？大而全的设计里，哪些是未经验证的幻想？"
+      ],
+      "limitations": [
+        "试验前写清哪些结果会推翻核心假设，并保留安全和数据完整性所需的检查。"
+      ],
+      "related_models": [
+        "modern-philosophy.falsifiability",
+        "practice.knowledge-and-action-cycle"
+      ],
+      "source": {
+        "file": "references/01-hard-sciences.md",
+        "line": 88,
+        "label": "MVP与快速迭代"
+      }
+    },
+    {
+      "id": "engineering.robustness",
+      "name": "鲁棒性",
+      "discipline": "工程学",
+      "description": "好系统不依赖理想条件，能在输入波动、环境恶化、操作失误下仍然工作",
+      "applicable_scenarios": [
+        "测试网络间歇中断时表单能否保存",
+        "核对原料延迟到货时生产计划能否兑现"
+      ],
+      "questions": [
+        "这个方案对前提假设有多敏感？假设偏了20%还成立吗？压力测试（最坏情况）下它会优雅降级还是直接崩溃？"
+      ],
+      "limitations": [
+        "明确可承受的扰动范围和最低服务要求，单次正常运行无法证明方案能抵抗波动。"
+      ],
+      "related_models": [
+        "engineering.failure-mode-analysis",
+        "investing.margin-of-safety"
+      ],
+      "source": {
+        "file": "references/01-hard-sciences.md",
+        "line": 90,
+        "label": "鲁棒性"
+      }
+    },
+    {
+      "id": "engineering.constraints-and-tradeoffs",
+      "name": "约束与权衡",
+      "discipline": "工程学",
+      "description": "工程即权衡——成本、质量、速度、范围不可兼得，任何方案先问约束",
+      "applicable_scenarios": [
+        "在固定交付日下决定删减哪些功能",
+        "在有限电池容量下平衡采样频率与续航"
+      ],
+      "questions": [
+        "硬约束是什么（预算、时间、物理极限、法规）？我们宣称'全都要'的地方，实际正在牺牲哪一项？"
+      ],
+      "limitations": [
+        "先区分不可突破的底线和可协商的偏好，排除越过底线的方案后再比较得失。"
+      ],
+      "related_models": [
+        "economics.opportunity-cost",
+        "contradiction.balance-and-priorities"
+      ],
+      "source": {
+        "file": "references/01-hard-sciences.md",
+        "line": 92,
+        "label": "约束与权衡（没有银弹）"
+      }
+    },
+    {
+      "id": "engineering.failure-mode-analysis",
+      "name": "故障模式分析",
+      "discipline": "工程学",
+      "description": "预先枚举一切可能的故障模式，按概率×严重度×可检测性排优先级，对高危项先行设防",
+      "applicable_scenarios": [
+        "给上线前的支付异常测试排优先级",
+        "检查冷链运输中容易漏报的温控故障"
+      ],
+      "questions": [
+        "最可能以哪几种方式失败？每种失败的概率、后果、事前可检测性如何？排第一的故障模式有预案吗？"
+      ],
+      "limitations": [
+        "对后果严重且难以及时发现的故障单独审查，避免粗略的概率评分掩盖风险。"
+      ],
+      "related_models": [
+        "statistics.base-rate",
+        "engineering.redundancy"
+      ],
+      "source": {
+        "file": "references/01-hard-sciences.md",
+        "line": 94,
+        "label": "故障模式分析（FMEA）"
+      }
+    },
+    {
+      "id": "functions.input-output-mapping",
+      "name": "输入-输出映射",
+      "discipline": "函数思维",
+      "description": "任何结果都可视为若干输入变量的函数；改变不了输出，就先检查输入与映射关系",
+      "applicable_scenarios": [
+        "拆解工厂日产量受哪些工序影响",
+        "梳理报名人数与曝光量和报名完成率的关系"
+      ],
+      "questions": [
+        "想改变的这个输出是哪些输入的函数？各输入的权重与可控性如何？花在不可控变量上的精力是否过多？"
+      ],
+      "limitations": [
+        "区分可控输入和外部条件，未用实际数据验证前只列候选变量，不给出精确权重。"
+      ],
+      "related_models": [
+        "functions.variable-isolation",
+        "systems.elements-connections-purpose"
+      ],
+      "source": {
+        "file": "references/01-hard-sciences.md",
+        "line": 115,
+        "label": "输入-输出映射"
+      }
+    },
+    {
+      "id": "functions.variable-isolation",
+      "name": "变量分离",
+      "discipline": "函数思维",
+      "description": "多变量纠缠时固定其余、单变量分析（偏导思维），先找出主变量",
+      "applicable_scenarios": [
+        "固定流量来源测试不同页面标题",
+        "用同一份数据比较两种排序算法的耗时"
+      ],
+      "questions": [
+        "这几个纠缠变量能否分离考察？一次只动一个，哪个的边际影响最大？相关性里是否藏着混淆变量？"
+      ],
+      "limitations": [
+        "若某项改动的效果随另一项条件变化，应补做组合对照，再判断哪个因素更重要。"
+      ],
+      "related_models": [
+        "statistics.correlation-and-causation",
+        "statistics.simpsons-paradox"
+      ],
+      "source": {
+        "file": "references/01-hard-sciences.md",
+        "line": 117,
+        "label": "变量分离"
+      }
+    },
+    {
+      "id": "functions.exponential-growth-and-compounding",
+      "name": "指数与复利",
+      "discipline": "函数思维",
+      "description": "增长率作用于存量本身则呈指数；前期平缓得令人怀疑，后期陡峭得超出直觉；时间与增长率比本金更重要",
+      "applicable_scenarios": [
+        "比较收益再投入与定期提取的长期差异",
+        "估算老用户持续邀请新用户时的增长"
+      ],
+      "questions": [
+        "这是线性增长还是复利增长？若是复利，'利率'是什么、能否再提高一个点？我们是否在用线性直觉预判指数过程（传播、口碑、技术采纳）？"
+      ],
+      "limitations": [
+        "先确认新增量能参与下一轮增长，再检验增长率下降或中途退出时结果如何变化。"
+      ],
+      "related_models": [
+        "systems.feedback-loops",
+        "functions.s-curve"
+      ],
+      "source": {
+        "file": "references/01-hard-sciences.md",
+        "line": 119,
+        "label": "指数与复利"
+      }
+    },
+    {
+      "id": "functions.marginal-analysis",
+      "name": "边际",
+      "discipline": "函数思维",
+      "description": "决策不看总量看边际——下一单位投入带来多少产出；边际收益递减是普遍规律，理性人在边际收益=边际成本处停手",
+      "applicable_scenarios": [
+        "判断是否值得再增加一班配送",
+        "比较多一小时复习投给不同科目的收益"
+      ],
+      "questions": [
+        "再多投一份资源，边际产出多少、是否已低于边际成本？我们是在边际收益最高的环节加码，还是在已递减的领域继续堆量？"
+      ],
+      "limitations": [
+        "比较下一单位投入的新增收益与新增成本，若跨过扩容门槛还要计入整笔扩容费用。"
+      ],
+      "related_models": [
+        "economics.opportunity-cost",
+        "engineering.constraints-and-tradeoffs"
+      ],
+      "source": {
+        "file": "references/01-hard-sciences.md",
+        "line": 121,
+        "label": "边际"
+      }
+    },
+    {
+      "id": "functions.extrema-and-inflection-points",
+      "name": "极值与拐点",
+      "discipline": "函数思维",
+      "description": "最优值常在导数为零处；拐点（二阶导变号）是加速变减速、量变转质变的前兆",
+      "applicable_scenarios": [
+        "寻找使订单总利润最高的折扣幅度",
+        "判断新增用户的增长速度何时开始放缓"
+      ],
+      "questions": [
+        "这个指标是否并非越大越好、而是存在极值点？当前是否正接近拐点（增速见顶、成本陡升的临界区）？"
+      ],
+      "limitations": [
+        "分别核对指标和增速的变化方向，增速回落时指标本身仍可能上升。"
+      ],
+      "related_models": [
+        "functions.marginal-analysis",
+        "systems.stocks-and-flows"
+      ],
+      "source": {
+        "file": "references/01-hard-sciences.md",
+        "line": 123,
+        "label": "极值与拐点"
+      }
+    },
+    {
+      "id": "functions.s-curve",
+      "name": "S曲线",
+      "discipline": "函数思维",
+      "description": "技术、业务、技能的成长多呈S形：起步慢、爆发快、成熟平；一条曲线见顶前要启动第二条",
+      "applicable_scenarios": [
+        "判断现有产品的用户覆盖是否接近饱和",
+        "决定技能进步放缓后何时尝试新练法"
+      ],
+      "questions": [
+        "我们在这条S曲线的哪一段——酝酿期、爆发期还是平台期？平台期的投入产出比还划算吗？第二曲线何时启动（答案：第一条还在增长时）？"
+      ],
+      "limitations": [
+        "先排查短期波动、渠道中断和测量口径变化，再把持续放缓视为接近平台期的信号。"
+      ],
+      "related_models": [
+        "functions.extrema-and-inflection-points",
+        "neuroscience.deliberate-practice"
+      ],
+      "source": {
+        "file": "references/01-hard-sciences.md",
+        "line": 125,
+        "label": "S曲线"
+      }
+    },
+    {
+      "id": "functions.convexity-and-concavity",
+      "name": "凸性与凹性",
+      "discipline": "函数思维",
+      "description": "凸函数（损失有底、收益无上限，如期权、低成本试错）从波动中受益；凹函数相反，厌恶波动",
+      "applicable_scenarios": [
+        "比较小额多次试销与一次大批进货的损益",
+        "评估固定报酬且承担延期赔偿的合同风险"
+      ],
+      "questions": [
+        "这个策略的收益函数是凸还是凹？下行有底、上行不封顶的事可以大胆多试；上行有限、下行无底的事要极度小心——当前是哪种？"
+      ],
+      "limitations": [
+        "比较同等幅度的有利和不利波动后，还要核对多次试错的累计损失是否超过承受上限。"
+      ],
+      "related_models": [
+        "statistics.expected-value",
+        "finance.risk-return-tradeoff"
+      ],
+      "source": {
+        "file": "references/01-hard-sciences.md",
+        "line": 127,
+        "label": "凸性与凹性"
+      }
+    },
+    {
+      "id": "complexity.emergence",
+      "name": "涌现",
+      "discipline": "复杂性科学",
+      "description": "整体大于部分之和；宏观性质（意识、市场、蚁群智慧）无法从个体属性直接推导，也无法还原",
+      "applicable_scenarios": [
+        "排查没有事故却反复出现的堵车",
+        "分析各部门按时交付但项目整体延期的原因"
+      ],
+      "questions": [
+        "这个整体现象是哪个层级涌现的？只盯着个体层面（员工、神经元、单只股票）分析，是否漏掉了互动结构这个真正成因？"
+      ],
+      "limitations": [
+        "先追踪个体间的互动，若单个故障已能解释全局现象，就不必诉诸涌现。"
+      ],
+      "related_models": [
+        "complexity.self-organization",
+        "systems.structure-drives-behavior"
+      ],
+      "source": {
+        "file": "references/01-hard-sciences.md",
+        "line": 148,
+        "label": "涌现"
+      }
+    },
+    {
+      "id": "complexity.self-organization",
+      "name": "自组织",
+      "discipline": "复杂性科学",
+      "description": "无需中央指挥，简单规则+局部互动即可自下而上形成秩序（鸟群、市场、开源社区）",
+      "applicable_scenarios": [
+        "设计开源社区的任务认领规则",
+        "让志愿者根据值班缺口自行换班"
+      ],
+      "questions": [
+        "这里的秩序是设计出来的还是长出来的？能否不加强控制，而改几条简单规则（激励、信息透明、局部互动机制）让秩序自己涌现？"
+      ],
+      "limitations": [
+        "试行自主分工时记录无人认领的任务，并为关键空缺指定兜底人。"
+      ],
+      "related_models": [
+        "economics.incentives",
+        "systems.leverage-points"
+      ],
+      "source": {
+        "file": "references/01-hard-sciences.md",
+        "line": 150,
+        "label": "自组织"
+      }
+    },
+    {
+      "id": "complexity.chaos-and-butterfly-effect",
+      "name": "混沌与蝴蝶效应",
+      "discipline": "复杂性科学",
+      "description": "确定性系统对初始条件极端敏感，微小误差被指数放大，长期行为原则上不可预测（天气、股市）",
+      "applicable_scenarios": [
+        "评估天气预报能支撑多远的活动安排",
+        "比较交通仿真中初始车距微调后的拥堵走势"
+      ],
+      "questions": [
+        "这个系统是混沌型的吗？若是，长期精确预测本就是幻觉——是否该转向'情景预案+快速响应'，而非追求精确点预测？"
+      ],
+      "limitations": [
+        "先固定外部条件并微调初值做对照，单次预测失准不足以证明系统混沌。"
+      ],
+      "related_models": [
+        "functions.variable-isolation",
+        "engineering.robustness"
+      ],
+      "source": {
+        "file": "references/01-hard-sciences.md",
+        "line": 152,
+        "label": "混沌与蝴蝶效应"
+      }
+    },
+    {
+      "id": "complexity.power-law",
+      "name": "幂律分布",
+      "discipline": "复杂性科学",
+      "description": "复杂系统常产出幂律（长尾）而非正态：少数节点占绝大多数资源与影响，均值无意义，尾部不可忽视",
+      "applicable_scenarios": [
+        "评估店铺营收对少数爆款的依赖",
+        "核查少数热门页面对站点流量均值的影响"
+      ],
+      "questions": [
+        "这个领域的分布是正态还是幂律？若是幂律，'平均值'是否在误导决策？头部效应有多极端——该押注头部还是广撒网赌长尾？"
+      ],
+      "limitations": [
+        "头部集中只能提示分布偏斜，外推极端值前还需比较其他长尾分布的拟合。"
+      ],
+      "related_models": [
+        "statistics.expected-value",
+        "networks.centrality"
+      ],
+      "source": {
+        "file": "references/01-hard-sciences.md",
+        "line": 154,
+        "label": "幂律分布"
+      }
+    },
+    {
+      "id": "complexity.phase-transition",
+      "name": "相变与临界点",
+      "discipline": "复杂性科学",
+      "description": "连续量变积累到阈值引发不连续质变（水结冰、舆情爆发、生态崩溃）；临界点附近系统极度敏感",
+      "applicable_scenarios": [
+        "压测请求量增加到何处会引发排队激增",
+        "观察社区争论何时从局部扩散到全站"
+      ],
+      "questions": [
+        "系统存在临界阈值吗？当前距相变多远？有没有先行指标（波动加剧、恢复变慢）显示正在逼近临界点？"
+      ],
+      "limitations": [
+        "一次突增可能源于外部冲击，先比较多轮相近负载下的响应和恢复过程。"
+      ],
+      "related_models": [
+        "systems.feedback-loops",
+        "contradiction.conditions-for-reversal"
+      ],
+      "source": {
+        "file": "references/01-hard-sciences.md",
+        "line": 156,
+        "label": "相变与临界点"
+      }
+    },
+    {
+      "id": "complexity.network-effects",
+      "name": "网络效应",
+      "discipline": "复杂性科学",
+      "description": "节点价值随连接数增长（价值∝n²量级），强者愈强；冷启动是生死关，枢纽节点决定传播",
+      "applicable_scenarios": [
+        "决定二手交易平台先在哪个城区聚集买卖双方",
+        "检验协作工具新增同事后老用户是否更常使用"
+      ],
+      "questions": [
+        "这个产品的价值随用户增长而增长吗？冷启动的最小网络密度怎么达到？网络中的关键枢纽是谁——拿下或失去它们各意味着什么？"
+      ],
+      "limitations": [
+        "排除补贴和推广影响后，再看新增用户是否改善老用户的匹配或协作体验。"
+      ],
+      "related_models": [
+        "networks.density-and-redundancy",
+        "economics.externalities"
+      ],
+      "source": {
+        "file": "references/01-hard-sciences.md",
+        "line": 158,
+        "label": "网络效应"
+      }
+    },
+    {
+      "id": "complexity.fractals-and-self-similarity",
+      "name": "分形与自相似",
+      "discipline": "复杂性科学",
+      "description": "复杂系统的局部与整体常自相似，同一模式在不同尺度重复出现",
+      "applicable_scenarios": [
+        "比较小组和部门之间反复出现的审批瓶颈",
+        "核对不同时间尺度下客流高峰的形态"
+      ],
+      "questions": [
+        "这个问题在更大或更小尺度上是否重演（个人-团队-公司-行业）？某尺度验证过的解法能否迁移到相邻尺度？"
+      ],
+      "limitations": [
+        "跨尺度迁移做法前要核实产生模式的机制，外观相似不足以证明机制相同。"
+      ],
+      "related_models": [
+        "systems.boundaries",
+        "contradiction.particularity"
+      ],
+      "source": {
+        "file": "references/01-hard-sciences.md",
+        "line": 160,
+        "label": "分形与自相似"
+      }
+    },
+    {
+      "id": "statistics.bayesian-updating",
+      "name": "贝叶斯更新",
+      "discipline": "概率统计",
+      "description": "先验概率×证据似然→后验概率；观点应随证据持续修正，更新幅度取决于证据的区分度",
+      "applicable_scenarios": [
+        "根据试销订单修正新品需求判断",
+        "用新增日志调整各个故障原因的排查顺序"
+      ],
+      "questions": [
+        "我的先验是多少？这条证据在假设成立/不成立两种情况下出现的概率各是多少（似然比）？更新后的后验是多少——我是否看了证据却纹丝不动，或反应过度？"
+      ],
+      "limitations": [
+        "核实证据是否同源，避免把同一条消息的多次转述当作独立证据反复更新。"
+      ],
+      "related_models": [
+        "statistics.base-rate",
+        "cognition.confirmation-bias"
+      ],
+      "source": {
+        "file": "references/01-hard-sciences.md",
+        "line": 181,
+        "label": "贝叶斯更新"
+      }
+    },
+    {
+      "id": "statistics.base-rate",
+      "name": "基础概率",
+      "discipline": "概率统计",
+      "description": "个案判断前先查该类事件的基础发生率；罕见事件+不完美的检测=阳性大多是假阳性",
+      "applicable_scenarios": [
+        "结合历史故障率判断告警有多可信",
+        "参考同类岗位的录取比例安排投递量"
+      ],
+      "questions": [
+        "这类事的基础发生率是多少？我是否被鲜活个案带跑、忘了分母多大？罕见病检测阳性时，真患病的概率其实有多低？"
+      ],
+      "limitations": [
+        "先核对统计对象、时间范围和分母，旧流程下的发生率未必适用于新流程。"
+      ],
+      "related_models": [
+        "statistics.bayesian-updating",
+        "cognition.availability-heuristic"
+      ],
+      "source": {
+        "file": "references/01-hard-sciences.md",
+        "line": 183,
+        "label": "基础概率（基率）"
+      }
+    },
+    {
+      "id": "statistics.law-of-large-numbers",
+      "name": "大数定律",
+      "discipline": "概率统计",
+      "description": "样本量越大，观测均值越收敛于真实期望；小样本波动巨大，极端表现多出自小样本",
+      "applicable_scenarios": [
+        "判断新店首批访客的转化率能否代表常态",
+        "比较不同样本量下配送平均耗时的波动"
+      ],
+      "questions": [
+        "这个结论基于多大样本？小样本的惊人数字（某小店转化率50%、某新股民翻倍）是否只是噪音？多少样本才够下结论？"
+      ],
+      "limitations": [
+        "先检查抽样范围和重复观测，若只调查回头客，问卷再多也无法代表全部顾客。"
+      ],
+      "related_models": [
+        "statistics.survivorship-bias",
+        "practice.from-perception-to-reason"
+      ],
+      "source": {
+        "file": "references/01-hard-sciences.md",
+        "line": 185,
+        "label": "大数定律"
+      }
+    },
+    {
+      "id": "statistics.regression-to-the-mean",
+      "name": "均值回归",
+      "discipline": "概率统计",
+      "description": "极端表现之后倾向回归平均；极高极低的单期结果多含运气，下一次大概率没那么极端",
+      "applicable_scenarios": [
+        "评估只给低分学员补课后的成绩回升",
+        "判断销售冠军下月业绩回落是否值得干预"
+      ],
+      "questions": [
+        "这次极好/极差的表现里实力占多少、运气占多少？我们是否在奖励/惩罚一个即将自动回归均值的随机波动？"
+      ],
+      "limitations": [
+        "选取起点同样极端的对照组，再把超出自然回落或反弹的差异纳入效果评估。"
+      ],
+      "related_models": [
+        "statistics.correlation-and-causation",
+        "functions.variable-isolation"
+      ],
+      "source": {
+        "file": "references/01-hard-sciences.md",
+        "line": 187,
+        "label": "均值回归"
+      }
+    },
+    {
+      "id": "statistics.survivorship-bias",
+      "name": "幸存者偏差",
+      "discipline": "概率统计",
+      "description": "只看到\"活下来\"的样本，系统性忽略沉默的失败者，归因严重失真（成功学、返航轰炸机的弹孔）",
+      "applicable_scenarios": [
+        "复盘创业经验时追查已经停业的同行",
+        "评估课程效果时纳入中途退课的学员"
+      ],
+      "questions": [
+        "这个数据集里失败者、退出者、沉默者在哪？只采访了赢家吗？正确的问题或许是'失败者有什么不同'？"
+      ],
+      "limitations": [
+        "从最初参与者名单追踪去向，将无法联系者单列，避免擅自判定其成败。"
+      ],
+      "related_models": [
+        "statistics.base-rate",
+        "history.whig-history-critique"
+      ],
+      "source": {
+        "file": "references/01-hard-sciences.md",
+        "line": 189,
+        "label": "幸存者偏差"
+      }
+    },
+    {
+      "id": "statistics.correlation-and-causation",
+      "name": "相关≠因果",
+      "discipline": "概率统计",
+      "description": "相关可能来自因果、反向因果、共同原因或纯巧合；坐实因果需随机对照、自然实验或机制证据",
+      "applicable_scenarios": [
+        "检验使用新功能是否让用户留得更久",
+        "判断培训参与度与工作表现为何同时提升"
+      ],
+      "questions": [
+        "有没有可能是反过来的（B导致A）？有没有第三变量同时驱动两者？有什么机制或准实验证据能坐实因果？"
+      ],
+      "limitations": [
+        "先核对时间顺序和共同影响因素，缺乏可信对照时只报告关联。"
+      ],
+      "related_models": [
+        "functions.variable-isolation",
+        "history.multiple-causation"
+      ],
+      "source": {
+        "file": "references/01-hard-sciences.md",
+        "line": 191,
+        "label": "相关≠因果"
+      }
+    },
+    {
+      "id": "statistics.expected-value",
+      "name": "期望值",
+      "discipline": "概率统计",
+      "description": "决策价值=各结果概率×损益之和；长期重复中选期望为正的策略，同时盯住方差与破产风险",
+      "applicable_scenarios": [
+        "比较不同投标项目的中标机会与准备成本",
+        "权衡设备预防性维护开销与停机损失"
+      ],
+      "questions": [
+        "期望值是多少？即使期望为正，极端坏结果会否一次让我出局（仓位管理）？期望为负的事，我们是否因'万一呢'一直在做？"
+      ],
+      "limitations": [
+        "算完平均收益还要检查最坏损失，单次失败就无法继续时不能只按期望值排序。"
+      ],
+      "related_models": [
+        "finance.risk-return-tradeoff",
+        "investing.margin-of-safety"
+      ],
+      "source": {
+        "file": "references/01-hard-sciences.md",
+        "line": 193,
+        "label": "期望值"
+      }
+    },
+    {
+      "id": "statistics.simpsons-paradox",
+      "name": "辛普森悖论",
+      "discipline": "概率统计",
+      "description": "分组数据中成立的趋势，合并后可能反转（混杂变量在各组分布不均所致）",
+      "applicable_scenarios": [
+        "追查各渠道转化率上升但全站下滑的原因",
+        "按工单难度复核客服团队的处理速度排名"
+      ],
+      "questions": [
+        "这个总体结论按关键维度分组后还成立吗？合并数据是否掩盖了分组内相反的趋势？"
+      ],
+      "limitations": [
+        "先按业务机制选分组变量并比较各组权重，避免反复切分直到找到想要的趋势。"
+      ],
+      "related_models": [
+        "statistics.correlation-and-causation",
+        "functions.variable-isolation"
+      ],
+      "source": {
+        "file": "references/01-hard-sciences.md",
+        "line": 195,
+        "label": "辛普森悖论"
+      }
+    },
+    {
+      "id": "statistics.gamblers-fallacy",
+      "name": "赌徒谬误",
+      "discipline": "概率统计",
+      "description": "独立随机事件没有记忆，人们却从小样本强行读出规律（\"连涨必跌\"\"连败该转运\"）",
+      "applicable_scenarios": [
+        "判断连续抛出正面后反面的概率",
+        "辨别抽奖连败后加注的理由是否成立"
+      ],
+      "questions": [
+        "这些事件相互独立吗？若独立，'已经连输这么多该赢了'纯属幻觉；若不独立，真正的依赖机制是什么？"
+      ],
+      "limitations": [
+        "先查是否有保底、无放回抽取等规则，只有独立且概率固定时才能忽略前次结果。"
+      ],
+      "related_models": [
+        "statistics.law-of-large-numbers",
+        "cognition.loss-aversion"
+      ],
+      "source": {
+        "file": "references/01-hard-sciences.md",
+        "line": 197,
+        "label": "赌徒谬误"
+      }
+    },
+    {
+      "id": "information.shannon-entropy",
+      "name": "香农熵",
+      "discipline": "信息论",
+      "description": "信息熵度量不确定性的总量：事件越不可预测，其发生携带的信息量越大；各结果等概时熵最大",
+      "applicable_scenarios": [
+        "比较不同问卷选项能否区分受访者",
+        "评估每日状态报告中哪些字段几乎不变"
+      ],
+      "questions": [
+        "这个信源的不确定性有多高？若结果总是八九不离十，每次'汇报'传递的信息量其实接近零——这个信息流真的需要存在吗？"
+      ],
+      "limitations": [
+        "删除低熵字段前先检查罕见取值的后果，低频异常也可能需要立即处置。"
+      ],
+      "related_models": [
+        "information.surprisal",
+        "engineering.failure-mode-analysis"
+      ],
+      "source": {
+        "file": "references/01-hard-sciences.md",
+        "line": 218,
+        "label": "香农熵"
+      }
+    },
+    {
+      "id": "information.signal-to-noise-ratio",
+      "name": "信噪比",
+      "discipline": "信息论",
+      "description": "信号是有用信息，噪音是干扰；提升信噪比两条路：增强信号或削减噪音，后者常被忽视且更便宜",
+      "applicable_scenarios": [
+        "合并重复告警以突出待处理故障",
+        "精简周报让负责人快速找出待决事项"
+      ],
+      "questions": [
+        "这个沟通/报告/界面的信噪比是多少？读者要的信息被多少噪音稀释？砍掉哪些内容能不加新信息反而提高传递效率？"
+      ],
+      "limitations": [
+        "按接收者要做的决定区分信号和噪音，删减后用历史案例检查是否漏掉关键信息。"
+      ],
+      "related_models": [
+        "communication.audience-adaptation",
+        "information.channel-capacity"
+      ],
+      "source": {
+        "file": "references/01-hard-sciences.md",
+        "line": 220,
+        "label": "信噪比"
+      }
+    },
+    {
+      "id": "information.redundancy",
+      "name": "冗余度",
+      "discipline": "信息论",
+      "description": "冗余是抗噪的保险费——关键信息要重复、多渠道、多形式传递以防丢包；但冗余过多=啰嗦，信息量趋零",
+      "applicable_scenarios": [
+        "安排停机通知的备用渠道和回执",
+        "交接班时让接班人复述尚未处理的风险"
+      ],
+      "questions": [
+        "这条关键信息只传了一次、走了一个渠道吗？丢包风险多大，值得加多少冗余（复述、确认、备份）？反过来，冗余是否已高到让读者直接跳过？"
+      ],
+      "limitations": [
+        "检查备用渠道是否依赖同一系统，并用实际确认率判断重复通知是否有用。"
+      ],
+      "related_models": [
+        "engineering.redundancy",
+        "information.signal-to-noise-ratio"
+      ],
+      "source": {
+        "file": "references/01-hard-sciences.md",
+        "line": 222,
+        "label": "冗余度"
+      }
+    },
+    {
+      "id": "information.coding-and-compression",
+      "name": "编码与压缩",
+      "discipline": "信息论",
+      "description": "好编码用最短符号表达最高频信息（霍夫曼编码思想）；压缩=提炼本质模式，有损压缩先丢最不重要的",
+      "applicable_scenarios": [
+        "把长篇研究报告压缩成一页决策摘要",
+        "为手机界面上的常见操作设计短标签"
+      ],
+      "questions": [
+        "这份表达能否压缩——用更少的字传达同样信息？高频概念有没有'短码'（术语、图标、约定俗成的暗号）？压缩时会丢掉哪些关键限定？"
+      ],
+      "limitations": [
+        "请目标读者复述摘要中的适用条件和例外，若理解偏离原意就补回限定语。"
+      ],
+      "related_models": [
+        "communication.pyramid-principle",
+        "communication.feynman-technique"
+      ],
+      "source": {
+        "file": "references/01-hard-sciences.md",
+        "line": 224,
+        "label": "编码与压缩"
+      }
+    },
+    {
+      "id": "information.surprisal",
+      "name": "信息即意外",
+      "discipline": "信息论",
+      "description": "信息量=惊讶程度；完全可预期的话不含信息，意外越大信息越多、但也越难被相信",
+      "applicable_scenarios": [
+        "在复盘会上突出实测与预期差距最大的结果",
+        "用反直觉案例引出课堂讨论"
+      ],
+      "questions": [
+        "这条信息里真正'意外'的部分是什么？若每句对方都能预判，我的信息量就是零——核心意外点提炼出来了吗？它意外到让人不信了吗？"
+      ],
+      "limitations": [
+        "先记录受众原来的预期，再核验意外结果的来源，避免把惊讶程度当作可信度。"
+      ],
+      "related_models": [
+        "neuroscience.predictive-processing",
+        "statistics.bayesian-updating"
+      ],
+      "source": {
+        "file": "references/01-hard-sciences.md",
+        "line": 226,
+        "label": "信息即意外"
+      }
+    },
+    {
+      "id": "information.channel-capacity",
+      "name": "信道容量",
+      "discipline": "信息论",
+      "description": "任何信道都有传输上限，超载必然丢包失真；对方的时间与注意力是硬约束",
+      "applicable_scenarios": [
+        "安排短会中必须当场决定的议题",
+        "拆分新员工首日需要掌握的操作步骤"
+      ],
+      "questions": [
+        "这条信道（对方的时间、注意力、会议时长、带宽）容量还剩多少？我要传的信息超载了吗——该压缩信息，还是换更宽的信道？"
+      ],
+      "limitations": [
+        "用复述或实际操作检查接收效果，不能从讲完的页数推断对方理解了多少。"
+      ],
+      "related_models": [
+        "information.coding-and-compression",
+        "communication.elevator-pitch"
+      ],
+      "source": {
+        "file": "references/01-hard-sciences.md",
+        "line": 228,
+        "label": "信道容量"
+      }
+    },
+    {
+      "id": "neuroscience.triune-brain",
+      "name": "三重大脑",
+      "discipline": "脑科学",
+      "description": "爬行脑（本能、生存反射）、哺乳脑（情绪、边缘系统）、理性脑（新皮层）依次演化叠装；情绪与本能的优先级高于理性，理智常被\"劫持\"",
+      "applicable_scenarios": [
+        "在争执升级时判断是否暂缓讨论方案",
+        "安排投诉沟通中倾听与解释的先后顺序"
+      ],
+      "questions": [
+        "当事人此刻被哪层大脑驱动？我在用理性论证回应一个情绪/生存层面的反应吗？要改变行为，是否该先安抚情绪脑再谈道理？"
+      ],
+      "limitations": [
+        "仅作区分情绪与推理需求的比喻，勿据此推断脑区活动或给当事人贴标签。"
+      ],
+      "related_models": [
+        "cognition.dual-process-thinking",
+        "praxis.map-is-not-the-territory"
+      ],
+      "source": {
+        "file": "references/01-hard-sciences.md",
+        "line": 249,
+        "label": "三重大脑"
+      }
+    },
+    {
+      "id": "neuroscience.neuroplasticity",
+      "name": "神经可塑性",
+      "discipline": "脑科学",
+      "description": "大脑终身可塑，\"一起放电的神经元连在一起\"（赫布定律）；重复的行为与思维会物理性重塑神经通路",
+      "applicable_scenarios": [
+        "用分段练习纠正长期形成的打字指法",
+        "为外语发音训练安排重复练习和回听"
+      ],
+      "questions": [
+        "这个习惯/能力对应的回路被重复激活了多少次？想弱化旧回路，是在强行压制，还是在用新回路替代（替代比戒断有效）？"
+      ],
+      "limitations": [
+        "用隔一段时间后的独立表现检验学习效果，练习次数本身不能证明神经通路改变。"
+      ],
+      "related_models": [
+        "neuroscience.deliberate-practice",
+        "physiology.use-and-disuse"
+      ],
+      "source": {
+        "file": "references/01-hard-sciences.md",
+        "line": 251,
+        "label": "神经可塑性"
+      }
+    },
+    {
+      "id": "neuroscience.dopamine-reward-circuit",
+      "name": "多巴胺奖赏回路",
+      "discipline": "脑科学",
+      "description": "多巴胺驱动\"想要\"而非\"喜欢\"，由预期奖励与不确定性激发（变动比率强化最成瘾）；习惯=触发→行为→奖励的回路",
+      "applicable_scenarios": [
+        "追踪睡前反复刷新消息的触发点",
+        "评估关闭随机推送后查看手机的次数"
+      ],
+      "questions": [
+        "这个行为背后的奖赏回路是什么（触发点、行为、即时奖励）？产品/机制是否在用间歇性不确定奖励制造沉迷？戒断方案是砍回路还是换奖励？"
+      ],
+      "limitations": [
+        "分别记录想点开的冲动和使用后的满足感，不能仅凭点击次数推断多巴胺水平。"
+      ],
+      "related_models": [
+        "self-management.habit-loop",
+        "psychology.self-determination-theory"
+      ],
+      "source": {
+        "file": "references/01-hard-sciences.md",
+        "line": 253,
+        "label": "多巴胺奖赏回路"
+      }
+    },
+    {
+      "id": "neuroscience.peak-end-rule",
+      "name": "峰终定律",
+      "discipline": "脑科学",
+      "description": "人对一段体验的记忆≈峰值时刻与结束时刻的平均，过程时长几乎被忽略",
+      "applicable_scenarios": [
+        "复盘一次售后服务中最难忘的环节",
+        "设计课程收尾并回访学员记住的内容"
+      ],
+      "questions": [
+        "这段体验（服务、旅行、会议、课程）的情绪峰值和结尾分别是什么？资源该砸在制造一个高峰+一个好结尾，还是均匀铺开？现在的结尾是否草草收场？"
+      ],
+      "limitations": [
+        "将事后回忆与过程记录对照，结尾的好评不能抵消长时间等待造成的损失。"
+      ],
+      "related_models": [
+        "cognition.availability-heuristic",
+        "communication.story-arc"
+      ],
+      "source": {
+        "file": "references/01-hard-sciences.md",
+        "line": 255,
+        "label": "峰终定律"
+      }
+    },
+    {
+      "id": "neuroscience.deliberate-practice",
+      "name": "刻意练习",
+      "discipline": "脑科学",
+      "description": "有效练习=明确目标+走出舒适区+即时反馈+高度专注+专攻薄弱环节；单纯重复一万次只是熟练地固化错误",
+      "applicable_scenarios": [
+        "针对演讲中反复卡顿的转场做录像复练",
+        "从编程错题中挑出边界条件单独训练"
+      ],
+      "questions": [
+        "当前练习是在舒适区重复还是在学习区拉伸？反馈是否即时且具体？训练内容瞄准的是最弱的子技能，还是最顺手的部分？"
+      ],
+      "limitations": [
+        "先确定可观察的错误和反馈标准，再用陌生任务检验进步，避免只练熟原题。"
+      ],
+      "related_models": [
+        "engineering.modularity",
+        "self-management.after-action-review"
+      ],
+      "source": {
+        "file": "references/01-hard-sciences.md",
+        "line": 257,
+        "label": "刻意练习"
+      }
+    },
+    {
+      "id": "neuroscience.flow",
+      "name": "心流",
+      "discipline": "脑科学",
+      "description": "挑战略高于技能（约4%法则）+明确目标+即时反馈时，进入全神贯注的最优体验，产出与幸福感双高",
+      "applicable_scenarios": [
+        "为练琴者挑选难度合适的曲段",
+        "给长时间写作设置阶段目标和反馈点"
+      ],
+      "questions": [
+        "当前任务的挑战-技能匹配落在哪区——太难焦虑、太易无聊、还是恰在心流通道？能否调难度或提技能，把人推回通道内？"
+      ],
+      "limitations": [
+        "根据分心、挫败和完成情况逐步调难度，避免用固定百分比推算个人最佳挑战。"
+      ],
+      "related_models": [
+        "psychology.self-determination-theory",
+        "self-management.energy-management"
+      ],
+      "source": {
+        "file": "references/01-hard-sciences.md",
+        "line": 259,
+        "label": "心流"
+      }
+    },
+    {
+      "id": "neuroscience.predictive-processing",
+      "name": "大脑是预测机器",
+      "discipline": "脑科学",
+      "description": "大脑不断预测输入、用预测误差修正模型；惊讶=预测误差=学习的原料，完全在预料之中的输入几乎不被加工",
+      "applicable_scenarios": [
+        "让学生先预测实验结果再解释偏差",
+        "用用户点击前的预期排查界面误操作"
+      ],
+      "questions": [
+        "什么会让人真正记住——重复还是意外？我的教学/沟通/内容制造并利用'预测误差'了吗？还是全在对方的预测之内、左耳进右耳出？"
+      ],
+      "limitations": [
+        "提前记录预测并在揭示结果后追问原因，只制造意外无法证明对方修正了理解。"
+      ],
+      "related_models": [
+        "information.surprisal",
+        "statistics.bayesian-updating"
+      ],
+      "source": {
+        "file": "references/01-hard-sciences.md",
+        "line": 261,
+        "label": "大脑是预测机器"
+      }
+    },
+    {
+      "id": "physiology.homeostasis",
+      "name": "内稳态",
+      "discipline": "生理学",
+      "description": "机体通过负反馈把核心指标（体温、血糖、pH）维持在狭窄区间；扰动会被系统自动拉回，改变需要持续超阈值的刺激",
+      "applicable_scenarios": [
+        "观察日常活动结束后心率如何回落",
+        "比较不同环境温度下出汗与体温变化"
+      ],
+      "questions": [
+        "这个'体质/状态'是不是一个内稳态设定点？单次干预为何总被弹回（节食反弹）？移动设定点需要多大幅度、多持久的刺激？"
+      ],
+      "limitations": [
+        "记录扰动前后的变化过程，单次测量不足以推断个人调节范围或诊断异常。"
+      ],
+      "related_models": [
+        "systems.feedback-loops",
+        "systems.time-delays"
+      ],
+      "source": {
+        "file": "references/01-hard-sciences.md",
+        "line": 282,
+        "label": "内稳态"
+      }
+    },
+    {
+      "id": "physiology.supercompensation",
+      "name": "应激与超量恢复",
+      "discipline": "生理学",
+      "description": "适度压力造成微小损伤，充分恢复后机能超过原有水平（健身、免疫、心理韧性同此理）；只有压力没有恢复=损耗，没有压力=萎缩",
+      "applicable_scenarios": [
+        "安排跑步训练中高强度日和休息日",
+        "复盘连续训练后成绩下降与疲劳的关系"
+      ],
+      "questions": [
+        "当前的压力-恢复配比健康吗？剂量落在'超量恢复区'还是'崩溃区'或'无效区'？恢复时间给够了吗——增长发生在恢复期，而非压力期？"
+      ],
+      "limitations": [
+        "若疲劳持续且表现下降，先暂停加量并评估恢复，勿把每次疲劳都视作进步前兆。"
+      ],
+      "related_models": [
+        "systems.time-delays",
+        "self-management.energy-management"
+      ],
+      "source": {
+        "file": "references/01-hard-sciences.md",
+        "line": 284,
+        "label": "应激与超量恢复"
+      }
+    },
+    {
+      "id": "physiology.circadian-rhythm",
+      "name": "昼夜节律",
+      "discipline": "生理学",
+      "description": "生物钟调控激素、体温、认知与代谢的24小时周期；顺应节律事半功倍，熬夜与倒班的代价是全身系统的长期错位",
+      "applicable_scenarios": [
+        "比较早晚写作时的专注程度",
+        "评估轮班调整前后的清醒程度与差错记录"
+      ],
+      "questions": [
+        "关键任务（决策、创造、运动）是否排在个人节律的峰值时段？当前的透支方案是否在借昼夜节律的高利贷——利息何时显现？"
+      ],
+      "limitations": [
+        "比较不同时段时同步记录睡眠时长和任务难度，避免把缺觉影响归为个人节律。"
+      ],
+      "related_models": [
+        "functions.variable-isolation",
+        "self-management.energy-management"
+      ],
+      "source": {
+        "file": "references/01-hard-sciences.md",
+        "line": 286,
+        "label": "昼夜节律"
+      }
+    },
+    {
+      "id": "physiology.use-and-disuse",
+      "name": "用进废退",
+      "discipline": "生理学",
+      "description": "器官与能力遵循\"用则强化、不用则退化\"（肌肉、骨密度、认知、语言）；维持需要持续的最小剂量刺激",
+      "applicable_scenarios": [
+        "评估停练后原有运动技能的保留程度",
+        "为不常使用的外语口语安排维持练习"
+      ],
+      "questions": [
+        "这项能力/资产多久没用了，正以什么速率退化？维持它的最小有效剂量是多少？哪些'暂时搁置'其实是永久退化的开始？"
+      ],
+      "limitations": [
+        "用相同任务复测保持程度，再调整练习间隔，避免把一次生疏当成永久退化。"
+      ],
+      "related_models": [
+        "neuroscience.neuroplasticity",
+        "functions.marginal-analysis"
+      ],
+      "source": {
+        "file": "references/01-hard-sciences.md",
+        "line": 288,
+        "label": "用进废退"
+      }
+    },
+    {
+      "id": "physiology.hormesis",
+      "name": "毒物兴奋效应",
+      "discipline": "生理学",
+      "description": "剂量决定毒性——低剂量有害刺激（运动、寒冷、禁食）激活修复机制反而有益，高剂量才致命；\"一点都不能碰\"的线性外推是错的",
+      "applicable_scenarios": [
+        "比较不同日常运动负荷下的恢复记录",
+        "审查宣称低剂量刺激有益的健康报道"
+      ],
+      "questions": [
+        "这个'有害因素'的剂量-效应曲线是什么形状？我们是在完全规避它（可能丧失低剂量收益），还是在安全剂量内利用它？规避本身的成本是什么？"
+      ],
+      "limitations": [
+        "先核对具体刺激、剂量和适用人群的证据，切勿据此自行尝试有害物质或极端暴露。"
+      ],
+      "related_models": [
+        "functions.extrema-and-inflection-points",
+        "physiology.supercompensation"
+      ],
+      "source": {
+        "file": "references/01-hard-sciences.md",
+        "line": 290,
+        "label": "毒物兴奋效应（Hormesis）"
+      }
+    },
+    {
+      "id": "cognition.dual-process-thinking",
+      "name": "系统1/系统2",
+      "discipline": "认知心理学",
+      "description": "人脑有直觉快思考（系统1）与理性慢思考（系统2）两套机制，多数决策由系统1自动完成",
+      "applicable_scenarios": [
+        "面试后用工作样本复核第一印象",
+        "值班时区分能按惯例处理和需复查的告警"
+      ],
+      "questions": [
+        "这个判断是直觉自动给出的，还是经过慢思考验证的？哪个环节容易被直觉劫持？"
+      ],
+      "limitations": [
+        "慢思考也可能替直觉找理由，复核时要引入独立证据或事先约定的判据。"
+      ],
+      "related_models": [
+        "cognition.confirmation-bias",
+        "investing.munger-checklist"
+      ],
+      "source": {
+        "file": "references/02-society-economy-business.md",
+        "line": 15,
+        "label": "系统1/系统2"
+      }
+    },
+    {
+      "id": "cognition.anchoring",
+      "name": "锚定效应",
+      "discipline": "认知心理学",
+      "description": "先接触的数字或信息会成为后续判断的基准点，即使它无关或荒谬",
+      "applicable_scenarios": [
+        "谈薪前独立估算同类岗位的薪酬区间",
+        "采购议价时检验首轮报价对预算的影响"
+      ],
+      "questions": [
+        "对方给出的第一个数字/参照物是什么？它在多大程度上扭曲了后续估值？"
+      ],
+      "limitations": [
+        "首个报价可能包含配置或服务差异，先统一比较口径，再判断锚定造成的偏差。"
+      ],
+      "related_models": [
+        "cognition.dual-process-thinking",
+        "economics.supply-and-demand"
+      ],
+      "source": {
+        "file": "references/02-society-economy-business.md",
+        "line": 16,
+        "label": "锚定效应"
+      }
+    },
+    {
+      "id": "cognition.loss-aversion",
+      "name": "损失厌恶",
+      "discipline": "认知心理学",
+      "description": "失去某物的痛苦约为得到同等之物快感的 2 倍，人对损失比对收益敏感",
+      "applicable_scenarios": [
+        "复盘因不愿认亏而推迟卖出的决定",
+        "评估取消旧会员权益引发的反弹"
+      ],
+      "questions": [
+        "这个方案被感知为『获得』还是『失去』？能否把成本框架改写成避免损失？"
+      ],
+      "limitations": [
+        "先确认当事人以什么为得失基准，不能用固定倍数推算个人对损失的反应。"
+      ],
+      "related_models": [
+        "cognition.framing-effect",
+        "economics.sunk-cost"
+      ],
+      "source": {
+        "file": "references/02-society-economy-business.md",
+        "line": 17,
+        "label": "损失厌恶"
+      }
+    },
+    {
+      "id": "cognition.confirmation-bias",
+      "name": "确认偏误",
+      "discipline": "认知心理学",
+      "description": "人倾向寻找、记忆支持既有观点的证据，忽视反证",
+      "applicable_scenarios": [
+        "检查产品访谈是否只采纳支持上线的反馈",
+        "投资前列出能推翻买入理由的证据"
+      ],
+      "questions": [
+        "我们是在寻找真相，还是在为已有结论收集证据？什么证据会推翻当前假设？"
+      ],
+      "limitations": [
+        "主动找反例时也要核实来源和代表性，不能为了平衡意见给孤例与系统数据相同权重。"
+      ],
+      "related_models": [
+        "modern-philosophy.falsifiability",
+        "statistics.bayesian-updating"
+      ],
+      "source": {
+        "file": "references/02-society-economy-business.md",
+        "line": 18,
+        "label": "确认偏误"
+      }
+    },
+    {
+      "id": "cognition.availability-heuristic",
+      "name": "可得性启发",
+      "discipline": "认知心理学",
+      "description": "越容易想起的案例被认为越常见，记忆鲜明度替代了真实概率",
+      "applicable_scenarios": [
+        "读到重大事故报道后重新评估出行风险",
+        "用工单记录核对印象最深的投诉是否常见"
+      ],
+      "questions": [
+        "这个风险判断是基于统计数据，还是基于最近/最轰动的案例？"
+      ],
+      "limitations": [
+        "若近期事件伴随风险条件变化，应查同等条件下的发生率，不能直接套用历史均值。"
+      ],
+      "related_models": [
+        "statistics.base-rate",
+        "information.signal-to-noise-ratio"
+      ],
+      "source": {
+        "file": "references/02-society-economy-business.md",
+        "line": 19,
+        "label": "可得性启发"
+      }
+    },
+    {
+      "id": "cognition.framing-effect",
+      "name": "框架效应",
+      "discipline": "认知心理学",
+      "description": "同一事实用不同方式表述（收益/损失、存活率/死亡率）会导致不同选择",
+      "applicable_scenarios": [
+        "对照成功率与失败率两种项目汇报",
+        "测试强调节省金额或额外支出的定价文案"
+      ],
+      "questions": [
+        "换一种表述方式，受众的决策会反转吗？当前框架是谁设定的、利于谁？"
+      ],
+      "limitations": [
+        "先核对分母、时间范围和实际得失是否相同，否则无法把选择变化归因于措辞。"
+      ],
+      "related_models": [
+        "cognition.loss-aversion",
+        "functions.variable-isolation"
+      ],
+      "source": {
+        "file": "references/02-society-economy-business.md",
+        "line": 20,
+        "label": "框架效应"
+      }
+    },
+    {
+      "id": "cognition.endowment-effect",
+      "name": "禀赋效应",
+      "discipline": "认知心理学",
+      "description": "人一旦拥有某物就会高估其价值，『我的』比『同样的』更值钱",
+      "applicable_scenarios": [
+        "比较旧车出售底价与自己愿为同款车支付的价格",
+        "检查团队是否高估自建工具的价值"
+      ],
+      "questions": [
+        "用户不愿放弃现状，是因为现状真的好，还是仅仅因为『已经拥有』？"
+      ],
+      "limitations": [
+        "先扣除迁移成本和专属用途带来的真实价值，再看持有者与买方的估值差距。"
+      ],
+      "related_models": [
+        "cognition.loss-aversion",
+        "history.path-dependence"
+      ],
+      "source": {
+        "file": "references/02-society-economy-business.md",
+        "line": 21,
+        "label": "禀赋效应"
+      }
+    },
+    {
+      "id": "cognition.peak-end-rule",
+      "name": "峰终定律",
+      "discipline": "认知心理学",
+      "description": "人对一段体验的记忆取决于峰值时刻与结束时刻，而非全程平均",
+      "applicable_scenarios": [
+        "追踪售后结案方式对事后评价的影响",
+        "对照旅行日记与返程后最常提起的片段"
+      ],
+      "questions": [
+        "这段体验的峰值和结尾设计在哪里？用户记住的会是哪一刻？"
+      ],
+      "limitations": [
+        "事后回忆不能替代全程记录，评估服务时仍要检查累计等待时间和反复出错的环节。"
+      ],
+      "related_models": [
+        "neuroscience.peak-end-rule",
+        "communication.story-arc"
+      ],
+      "source": {
+        "file": "references/02-society-economy-business.md",
+        "line": 22,
+        "label": "峰终定律"
+      }
+    },
+    {
+      "id": "networks.structural-holes",
+      "name": "结构洞",
+      "discipline": "社会网络学",
+      "description": "两个不互通群体之间的空隙即结构洞，占据桥接位置者掌握信息差与控制权",
+      "applicable_scenarios": [
+        "寻找能把一线客户反馈带给研发的人",
+        "为互不往来的行业社群搭建合作渠道"
+      ],
+      "questions": [
+        "这个网络里哪些群体彼此隔绝？谁/什么位置能桥接它们并从中获益？"
+      ],
+      "limitations": [
+        "先核实两边有互补需求且愿意交换信息，缺少直接联系本身不能证明中介有价值。"
+      ],
+      "related_models": [
+        "networks.centrality",
+        "economics.comparative-advantage"
+      ],
+      "source": {
+        "file": "references/02-society-economy-business.md",
+        "line": 36,
+        "label": "结构洞"
+      }
+    },
+    {
+      "id": "networks.strong-and-weak-ties",
+      "name": "强弱连接",
+      "discipline": "社会网络学",
+      "description": "强连接提供信任与情感支持，弱连接带来异质信息与新机会（找工作多靠弱连接）",
+      "applicable_scenarios": [
+        "转行时向圈外熟人打听岗位线索",
+        "创业组队时寻找能长期协作的伙伴"
+      ],
+      "questions": [
+        "要解决的问题缺的是信任还是新信息？该激活强连接还是拓展弱连接？"
+      ],
+      "limitations": [
+        "联系频率无法单独说明信任或信息新鲜度，要分别核实合作记录和消息来源。"
+      ],
+      "related_models": [
+        "networks.density-and-redundancy",
+        "practice.direct-and-indirect-experience"
+      ],
+      "source": {
+        "file": "references/02-society-economy-business.md",
+        "line": 37,
+        "label": "强弱连接"
+      }
+    },
+    {
+      "id": "networks.centrality",
+      "name": "中心度",
+      "discipline": "社会网络学",
+      "description": "度中心度（连接多）、中介中心度（卡位要冲）、特征向量中心度（连接重要的人）衡量不同类型的权力",
+      "applicable_scenarios": [
+        "从工单转派记录中定位跨组瓶颈",
+        "为新政策寻找能触达各团队负责人的传达者"
+      ],
+      "questions": [
+        "网络中真正的关键节点是谁？他的权力来自连接数量、卡位还是连接对象的质量？"
+      ],
+      "limitations": [
+        "先定义连线代表咨询、审批还是转发，不能用通讯录人数直接推断决策权。"
+      ],
+      "related_models": [
+        "networks.structural-holes",
+        "systems.boundaries"
+      ],
+      "source": {
+        "file": "references/02-society-economy-business.md",
+        "line": 38,
+        "label": "中心度"
+      }
+    },
+    {
+      "id": "networks.small-world-effect",
+      "name": "小世界效应",
+      "discipline": "社会网络学",
+      "description": "任何两个人之间平均只需约 6 步即可连接，短路径让信息与病毒传播极快",
+      "applicable_scenarios": [
+        "通过共同联系人安排专家引荐",
+        "追踪消息从一个分部传到另一个分部的路径"
+      ],
+      "questions": [
+        "从这个起点出发，几步能触达目标人群？最短传播路径经过哪些超级节点？"
+      ],
+      "limitations": [
+        "最短路径上的人未必愿意转介，要核实每一环的可达性，不能用平均步数承诺触达。"
+      ],
+      "related_models": [
+        "networks.strong-and-weak-ties",
+        "systems.time-delays"
+      ],
+      "source": {
+        "file": "references/02-society-economy-business.md",
+        "line": 39,
+        "label": "小世界效应"
+      }
+    },
+    {
+      "id": "networks.tipping-point-rules",
+      "name": "传播三法则",
+      "discipline": "社会网络学",
+      "description": "个别人物法则（关键人）、附着力法则（信息粘性）、环境威力法则（情境触发）共同决定能否引爆",
+      "applicable_scenarios": [
+        "排查社群活动邀请在哪一环停止转发",
+        "为公益倡议测试发起人、口号和发布时机"
+      ],
+      "questions": [
+        "这次传播失败，是缺关键人物、信息不够粘，还是环境时机没到？"
+      ],
+      "limitations": [
+        "若传播者、文案和时间同时变化，单次传播量无法区分三者贡献，应分开测试。"
+      ],
+      "related_models": [
+        "networks.centrality",
+        "marketing.aarrr-funnel"
+      ],
+      "source": {
+        "file": "references/02-society-economy-business.md",
+        "line": 40,
+        "label": "传播三法则"
+      }
+    },
+    {
+      "id": "networks.density-and-redundancy",
+      "name": "网络密度与冗余",
+      "discipline": "社会网络学",
+      "description": "高密度网络信任强但信息同质化，低密度网络信息新但协作难",
+      "applicable_scenarios": [
+        "检查投资交流群的多条消息是否同源",
+        "判断跨部门项目是否缺少日常协作联系"
+      ],
+      "questions": [
+        "这个团队的网络是过度封闭形成回音室，还是过度松散导致信任不足？"
+      ],
+      "limitations": [
+        "高密度团队也可能拥有多元的外部信源，判断信息重复程度要追溯原始出处。"
+      ],
+      "related_models": [
+        "networks.structural-holes",
+        "information.redundancy"
+      ],
+      "source": {
+        "file": "references/02-society-economy-business.md",
+        "line": 41,
+        "label": "网络密度与冗余"
+      }
+    },
+    {
+      "id": "finance.risk-return-tradeoff",
+      "name": "风险收益对称",
+      "discipline": "金融学",
+      "description": "预期收益是对承担风险的补偿，不存在免费的午餐，高收益必然对应高风险",
+      "applicable_scenarios": [
+        "核查高息理财产品由谁承担违约损失",
+        "比较不同担保条件下的债券收益率"
+      ],
+      "questions": [
+        "这个『低风险高回报』的机会，隐藏的风险被转移到谁身上了？"
+      ],
+      "limitations": [
+        "承担更多风险未必能获得补偿，比较预期收益时要计入违约概率和违约后的回收金额。"
+      ],
+      "related_models": [
+        "statistics.expected-value",
+        "finance.liquidity"
+      ],
+      "source": {
+        "file": "references/02-society-economy-business.md",
+        "line": 55,
+        "label": "风险收益对称"
+      }
+    },
+    {
+      "id": "finance.leverage",
+      "name": "杠杆",
+      "discipline": "金融学",
+      "description": "用少量本金撬动大额资本，同时放大收益与亏损，是加速器而非发动机",
+      "applicable_scenarios": [
+        "测算融资买入后触发追加保证金的跌幅",
+        "评估举债扩产后销量下滑对股东权益的冲击"
+      ],
+      "questions": [
+        "当前杠杆倍数下，多大的反向波动会导致爆仓/断裂？最坏情形能否承受？"
+      ],
+      "limitations": [
+        "只看负债倍数会漏掉中途被迫卖出的风险，还要核对利息、还款日和担保条款。"
+      ],
+      "related_models": [
+        "accounting.accounting-equation",
+        "finance.maturity-mismatch"
+      ],
+      "source": {
+        "file": "references/02-society-economy-business.md",
+        "line": 56,
+        "label": "杠杆"
+      }
+    },
+    {
+      "id": "finance.liquidity",
+      "name": "流动性",
+      "discipline": "金融学",
+      "description": "资产能多快以合理价格变现；流动性溢价平时被忽视，危机时流动性瞬间消失",
+      "applicable_scenarios": [
+        "核对家庭应急资产能否在付款日前到账",
+        "估算企业急售库存时需要接受的折价"
+      ],
+      "questions": [
+        "这笔资产在急需变现时打几折能卖出？现金流能否撑过流动性枯竭期？"
+      ],
+      "limitations": [
+        "日常小额成交价不能代表紧急大额变现价格，应按所需数量核实买盘和到账时间。"
+      ],
+      "related_models": [
+        "finance.maturity-mismatch",
+        "accounting.cash-flow"
+      ],
+      "source": {
+        "file": "references/02-society-economy-business.md",
+        "line": 57,
+        "label": "流动性"
+      }
+    },
+    {
+      "id": "finance.time-value-and-discounting",
+      "name": "时间价值与贴现",
+      "discipline": "金融学",
+      "description": "未来的钱不如今天的钱值钱，用贴现率把未来现金流折算为现值",
+      "applicable_scenarios": [
+        "比较一次性收款与分期收款的现值",
+        "评估回款周期不同的设备投资方案"
+      ],
+      "questions": [
+        "把未来承诺的收益按合理贴现率折回今天还值多少？贴现率假设是否激进？"
+      ],
+      "limitations": [
+        "现金流和贴现率要统一计息周期与通胀口径，并检查贴现率变化是否会颠倒方案排序。"
+      ],
+      "related_models": [
+        "functions.exponential-growth-and-compounding",
+        "economics.opportunity-cost"
+      ],
+      "source": {
+        "file": "references/02-society-economy-business.md",
+        "line": 58,
+        "label": "时间价值与贴现"
+      }
+    },
+    {
+      "id": "finance.cycles",
+      "name": "周期",
+      "discipline": "金融学",
+      "description": "信贷、库存、资本开支等力量使经济呈周期波动，繁荣孕育萧条，反之亦然",
+      "applicable_scenarios": [
+        "结合库存和新订单判断是否扩产",
+        "在信贷收紧时重估下一轮融资难度"
+      ],
+      "questions": [
+        "当前处于周期的哪个位置？哪些信号表明趋势即将反转而非延续？"
+      ],
+      "limitations": [
+        "历史周期长度不能用来推算本轮拐点，应核对库存、信贷与需求信号是否一致。"
+      ],
+      "related_models": [
+        "systems.time-delays",
+        "history.historical-cycles"
+      ],
+      "source": {
+        "file": "references/02-society-economy-business.md",
+        "line": 59,
+        "label": "周期"
+      }
+    },
+    {
+      "id": "finance.reflexivity",
+      "name": "反身性",
+      "discipline": "金融学",
+      "description": "参与者的认知会改变市场基本面，基本面又反过来强化认知，形成自我实现/自我毁灭循环",
+      "applicable_scenarios": [
+        "分析股价上涨如何通过增发融资影响经营",
+        "追踪抵押物降价、信贷收缩与被迫抛售的连锁反应"
+      ],
+      "questions": [
+        "当前的上涨/下跌是否正在改变基本面本身？反馈回路在自我加强还是趋于衰竭？"
+      ],
+      "limitations": [
+        "价格与预期同向变化还不足以确认反馈回路，要查到融资或交易行为改变基本面的证据。"
+      ],
+      "related_models": [
+        "systems.feedback-loops",
+        "statistics.correlation-and-causation"
+      ],
+      "source": {
+        "file": "references/02-society-economy-business.md",
+        "line": 60,
+        "label": "反身性"
+      }
+    },
+    {
+      "id": "finance.maturity-mismatch",
+      "name": "期限错配",
+      "discipline": "金融学",
+      "description": "用短期负债支持长期资产是金融脆弱性的经典来源",
+      "applicable_scenarios": [
+        "排查用短期贷款建设长期项目的续贷风险",
+        "核对基金赎回安排与底层资产回款日期"
+      ],
+      "questions": [
+        "这个主体的资金来源与用途在期限上匹配吗？短钱长用的断裂点在哪？"
+      ],
+      "limitations": [
+        "平均期限会掩盖集中到期的缺口，应按期列出现金收支并测算无法续借时的余额。"
+      ],
+      "related_models": [
+        "finance.liquidity",
+        "accounting.cash-flow"
+      ],
+      "source": {
+        "file": "references/02-society-economy-business.md",
+        "line": 61,
+        "label": "期限错配"
+      }
+    },
+    {
+      "id": "psychology.maslow-hierarchy-of-needs",
+      "name": "马斯洛需求层次",
+      "discipline": "心理学",
+      "description": "需求从生理、安全、归属、尊重到自我实现逐级上升，低层未满足时高层动机难以激活",
+      "applicable_scenarios": [
+        "访谈新员工对工作稳定性和团队归属的需求",
+        "判断社区服务应先改善安全保障还是增加社交活动"
+      ],
+      "questions": [
+        "这个人群当前最紧迫的需求在哪一层？产品在解决低层焦虑还是高层追求？"
+      ],
+      "limitations": [
+        "多种需求可以并存，应询问当事人此刻愿意怎样取舍，避免按固定层级替人排序。"
+      ],
+      "related_models": [
+        "psychology.self-determination-theory",
+        "anthropology.emic-and-etic"
+      ],
+      "source": {
+        "file": "references/02-society-economy-business.md",
+        "line": 75,
+        "label": "马斯洛需求层次"
+      }
+    },
+    {
+      "id": "psychology.self-determination-theory",
+      "name": "自我决定论",
+      "discipline": "心理学",
+      "description": "内在动机由自主感、胜任感、归属感三要素支撑，外在奖励可能挤出内在动机",
+      "applicable_scenarios": [
+        "改进志愿者的任务选择与反馈方式",
+        "评估取消打卡奖励后学员是否继续练习"
+      ],
+      "questions": [
+        "这个激励机制在滋养还是破坏自主/胜任/归属？奖励停掉后行为还会持续吗？"
+      ],
+      "limitations": [
+        "奖励结束后参与减少也可能源于时间成本，要分别询问选择空间、胜任感和同伴支持。"
+      ],
+      "related_models": [
+        "economics.incentives",
+        "psychology.flow"
+      ],
+      "source": {
+        "file": "references/02-society-economy-business.md",
+        "line": 76,
+        "label": "自我决定论"
+      }
+    },
+    {
+      "id": "psychology.flow",
+      "name": "心流",
+      "discipline": "心理学",
+      "description": "挑战与能力匹配时人进入全神投入的最优体验，挑战过高则焦虑、过低则无聊",
+      "applicable_scenarios": [
+        "根据学员的焦虑和无聊反馈调节练习难度",
+        "为熟练员工重新设计缺乏挑战的日常任务"
+      ],
+      "questions": [
+        "任务难度与参与者能力的比值是否落在心流通道内？如何动态调节难度？"
+      ],
+      "limitations": [
+        "长时间投入也可能源于截止压力，需结合个人体验和任务难度判断是否进入心流。"
+      ],
+      "related_models": [
+        "neuroscience.deliberate-practice",
+        "self-management.flow"
+      ],
+      "source": {
+        "file": "references/02-society-economy-business.md",
+        "line": 77,
+        "label": "心流"
+      }
+    },
+    {
+      "id": "psychology.cognitive-dissonance",
+      "name": "认知失调",
+      "discipline": "心理学",
+      "description": "行为与信念冲突时人会感到不适，往往通过改变认知而非改变行为来缓解",
+      "applicable_scenarios": [
+        "复盘大额消费后为超支寻找理由的过程",
+        "梳理团队公开承诺质量优先却反复跳过测试的原因"
+      ],
+      "questions": [
+        "对方在用什么说辞合理化与信念矛盾的行为？让他承认事实需要多大代价？"
+      ],
+      "limitations": [
+        "言行不一也可能来自外部约束，先还原当时的可选方案，再核对事后解释有无改变。"
+      ],
+      "related_models": [
+        "cognition.confirmation-bias",
+        "systems.structure-drives-behavior"
+      ],
+      "source": {
+        "file": "references/02-society-economy-business.md",
+        "line": 78,
+        "label": "认知失调"
+      }
+    },
+    {
+      "id": "psychology.defense-mechanisms",
+      "name": "防御机制",
+      "discipline": "心理学",
+      "description": "压抑、投射、合理化、否认等无意识策略保护自我免受焦虑，但扭曲现实感知",
+      "applicable_scenarios": [
+        "复盘绩效面谈中突然出现的激烈反驳",
+        "处理事故复盘会上相互推责的局面"
+      ],
+      "questions": [
+        "这种激烈反应背后防御的是什么？他是在回应事实，还是在防御某种威胁感？"
+      ],
+      "limitations": [
+        "不能凭一次反应推断无意识动机，应先核对争议事实并让当事人说明顾虑。"
+      ],
+      "related_models": [
+        "psychology.cognitive-dissonance",
+        "anthropology.perspective-taking"
+      ],
+      "source": {
+        "file": "references/02-society-economy-business.md",
+        "line": 79,
+        "label": "防御机制"
+      }
+    },
+    {
+      "id": "psychology.growth-mindset",
+      "name": "成长型思维",
+      "discipline": "心理学",
+      "description": "相信能力可成长的人拥抱挑战，相信能力固定的人回避失败",
+      "applicable_scenarios": [
+        "帮助考试失利的学生定位可练习的薄弱环节",
+        "把试用期反馈中的能力标签改成具体改进目标"
+      ],
+      "questions": [
+        "这个组织/个人把失败解读为能力判决，还是学习反馈？"
+      ],
+      "limitations": [
+        "不能把停滞都归因于心态，增加练习量前要检查方法、反馈质量和可用资源。"
+      ],
+      "related_models": [
+        "neuroscience.deliberate-practice",
+        "self-management.after-action-review"
+      ],
+      "source": {
+        "file": "references/02-society-economy-business.md",
+        "line": 80,
+        "label": "成长型思维"
+      }
+    },
+    {
+      "id": "communication.pyramid-principle",
+      "name": "金字塔原理",
+      "discipline": "语言表达",
+      "description": "结论先行、以上统下、归类分组、逻辑递进，先说答案再给支撑",
+      "applicable_scenarios": [
+        "把项目周报改写成供主管决策的摘要",
+        "按核心建议和支撑证据重组预算申请"
+      ],
+      "questions": [
+        "核心结论能否一句话说清并放在最前？下面的论据是否相互独立、完全穷尽（MECE）？"
+      ],
+      "limitations": [
+        "证据不足时应把结论标为暂定，并在对应论点下保留反证与待核实条件。"
+      ],
+      "related_models": [
+        "information.coding-and-compression",
+        "cognition.confirmation-bias"
+      ],
+      "source": {
+        "file": "references/02-society-economy-business.md",
+        "line": 94,
+        "label": "金字塔原理"
+      }
+    },
+    {
+      "id": "communication.scqa",
+      "name": "SCQA框架",
+      "discipline": "语言表达",
+      "description": "用情境(S)-冲突(C)-疑问(Q)-回答(A)的叙事结构引出观点，制造认知张力",
+      "applicable_scenarios": [
+        "用交付延期引出流程改造提案",
+        "从客户现有做法与新需求的冲突引出演示主题"
+      ],
+      "questions": [
+        "听众已接受的背景是什么？打破平静的冲突是什么？他们心里自然浮现的问题是什么？"
+      ],
+      "limitations": [
+        "听众若对背景事实尚无共识，先核对分歧，避免把预设答案藏进提问。"
+      ],
+      "related_models": [
+        "communication.pyramid-principle",
+        "contradiction.principal-and-secondary-contradictions"
+      ],
+      "source": {
+        "file": "references/02-society-economy-business.md",
+        "line": 95,
+        "label": "SCQA框架"
+      }
+    },
+    {
+      "id": "communication.story-arc",
+      "name": "故事弧线",
+      "discipline": "语言表达",
+      "description": "平凡世界→遭遇挑战→低谷挣扎→转折顿悟→蜕变归来，大脑对故事结构的记忆远强于对观点的记忆",
+      "applicable_scenarios": [
+        "把客户从受阻到解决问题的过程写成案例",
+        "在新人培训中讲述团队如何从事故中改进流程"
+      ],
+      "questions": [
+        "要传递的观点能否装进一个『主角遇冲突并改变』的故事？情感低谷和高潮放在哪？"
+      ],
+      "limitations": [
+        "叙事中的转折点未必是结果的成因，讲述真实案例时要保留并行因素和不确定性。"
+      ],
+      "related_models": [
+        "cognition.peak-end-rule",
+        "history.multiple-causation"
+      ],
+      "source": {
+        "file": "references/02-society-economy-business.md",
+        "line": 96,
+        "label": "故事弧线"
+      }
+    },
+    {
+      "id": "communication.feynman-technique",
+      "name": "费曼技巧",
+      "discipline": "语言表达",
+      "description": "能用简单语言向外行讲明白才算真正理解；讲不清的地方就是理解的缺口",
+      "applicable_scenarios": [
+        "备考时尝试用日常例子向同学讲解抽象概念",
+        "向非技术同事解释故障原理并回答追问"
+      ],
+      "questions": [
+        "能否不用任何术语向一个 12 岁孩子解释这个概念？卡壳之处在哪里？"
+      ],
+      "limitations": [
+        "类比讲得顺畅仍可能遗漏适用条件，要用一个类比失效的例子检验理解。"
+      ],
+      "related_models": [
+        "communication.audience-adaptation",
+        "practice.practice-as-the-test-of-truth"
+      ],
+      "source": {
+        "file": "references/02-society-economy-business.md",
+        "line": 97,
+        "label": "费曼技巧"
+      }
+    },
+    {
+      "id": "communication.elevator-pitch",
+      "name": "电梯演讲",
+      "discipline": "语言表达",
+      "description": "30 秒内说清「为谁、解决什么、凭什么不同」，用一句话价值主张抓住注意力",
+      "applicable_scenarios": [
+        "在展会初次接触潜在客户时介绍产品",
+        "在路演开场概括目标用户、问题和独特优势"
+      ],
+      "questions": [
+        "如果只有 30 秒，砍掉所有铺垫后剩下的那一句话是什么？"
+      ],
+      "limitations": [
+        "一句话主张只能帮助听众判断是否继续了解，涉及承诺时还要交代证据和适用条件。"
+      ],
+      "related_models": [
+        "marketing.positioning",
+        "information.channel-capacity"
+      ],
+      "source": {
+        "file": "references/02-society-economy-business.md",
+        "line": 98,
+        "label": "电梯演讲"
+      }
+    },
+    {
+      "id": "communication.audience-adaptation",
+      "name": "听众适配",
+      "discipline": "语言表达",
+      "description": "同一内容须按听众的知识背景与利益关切重构表达",
+      "applicable_scenarios": [
+        "为管理层和工程师分别撰写故障通报",
+        "按新手与熟练用户的知识起点改写操作指南"
+      ],
+      "questions": [
+        "对方最关心什么、已知什么？我的表达起点应设在他认知地图的哪一点？"
+      ],
+      "limitations": [
+        "调整术语和详略时应保持事实、风险与关键限制一致，不能按听众偏好筛掉不利信息。"
+      ],
+      "related_models": [
+        "anthropology.perspective-taking",
+        "information.channel-capacity"
+      ],
+      "source": {
+        "file": "references/02-society-economy-business.md",
+        "line": 99,
+        "label": "听众适配"
+      }
+    },
+    {
+      "id": "economics.supply-and-demand",
+      "name": "供需",
+      "discipline": "经济学",
+      "description": "价格由供给与需求的交点决定，短缺与过剩都会推动价格回归均衡",
+      "applicable_scenarios": [
+        "排查旺季原料涨价的原因",
+        "判断门店缺货时要不要扩产"
+      ],
+      "questions": [
+        "当前价格异动背后，是需求侧变了、供给侧变了，还是两者间的传导被卡住了？"
+      ],
+      "limitations": [
+        "仅凭涨价无法区分需求增加和供应收缩，还要核对成交量、库存和交货周期。"
+      ],
+      "related_models": [
+        "systems.stocks-and-flows",
+        "economics.marginal-analysis"
+      ],
+      "source": {
+        "file": "references/02-society-economy-business.md",
+        "line": 113,
+        "label": "供需"
+      }
+    },
+    {
+      "id": "economics.opportunity-cost",
+      "name": "机会成本",
+      "discipline": "经济学",
+      "description": "任何选择的真实成本是被放弃的最佳替代选项，而非账面支出",
+      "applicable_scenarios": [
+        "比较全职读研与继续工作的得失",
+        "在提前还贷和投资之间分配闲钱"
+      ],
+      "questions": [
+        "把同样的时间/资金/精力投到次优选项上能得到什么？这个选择真的比它更好吗？"
+      ],
+      "limitations": [
+        "只计入同等资源下可行的最佳替代方案的净收益，别把互斥选项的收益相加。"
+      ],
+      "related_models": [
+        "economics.sunk-cost",
+        "economics.comparative-advantage"
+      ],
+      "source": {
+        "file": "references/02-society-economy-business.md",
+        "line": 114,
+        "label": "机会成本"
+      }
+    },
+    {
+      "id": "economics.marginal-analysis",
+      "name": "边际分析",
+      "discipline": "经济学",
+      "description": "决策应比较「再多一单位」的成本与收益，最优解在边际收益等于边际成本处",
+      "applicable_scenarios": [
+        "决定是否追加一轮广告预算",
+        "测算工厂多开一个夜班是否合算"
+      ],
+      "questions": [
+        "下一份投入带来的增量回报是多少？从哪一刻起继续投入开始不划算？"
+      ],
+      "limitations": [
+        "新增投入一旦触发扩容或增员，就要计入整笔新增成本，不能沿用原来的平均成本。"
+      ],
+      "related_models": [
+        "functions.marginal-analysis",
+        "economics.opportunity-cost"
+      ],
+      "source": {
+        "file": "references/02-society-economy-business.md",
+        "line": 115,
+        "label": "边际分析"
+      }
+    },
+    {
+      "id": "economics.comparative-advantage",
+      "name": "比较优势",
+      "discipline": "经济学",
+      "description": "即使全面落后，专注于相对劣势最小的领域并交换，双方都能获益",
+      "applicable_scenarios": [
+        "安排合伙人分担销售和交付",
+        "决定哪些生产环节适合外包"
+      ],
+      "questions": [
+        "各方的相对（而非绝对）优势在哪里？当前分工是否违反了比较优势？"
+      ],
+      "limitations": [
+        "先比较各方完成同一任务放弃的其他产出，再扣除交接、运输和协调成本。"
+      ],
+      "related_models": [
+        "economics.opportunity-cost",
+        "engineering.modularity"
+      ],
+      "source": {
+        "file": "references/02-society-economy-business.md",
+        "line": 116,
+        "label": "比较优势"
+      }
+    },
+    {
+      "id": "economics.incentives",
+      "name": "激励机制",
+      "discipline": "经济学",
+      "description": "人会对激励做出反应，且常以设计者意想不到的方式钻空子",
+      "applicable_scenarios": [
+        "设计销售提成与退货扣款规则",
+        "排查客服结单加快却投诉增多的原因"
+      ],
+      "questions": [
+        "这个制度实际奖励的行为是什么？会不会出现『指标达成、目标落空』的扭曲？"
+      ],
+      "limitations": [
+        "指标改善可能来自挑选容易达标的任务，需抽查被拒绝或被转交的案例。"
+      ],
+      "related_models": [
+        "systems.structure-drives-behavior",
+        "psychology.self-determination-theory"
+      ],
+      "source": {
+        "file": "references/02-society-economy-business.md",
+        "line": 117,
+        "label": "激励机制"
+      }
+    },
+    {
+      "id": "economics.sunk-cost",
+      "name": "沉没成本",
+      "discipline": "经济学",
+      "description": "已投入且无法收回的成本不应影响未来决策，但人常被它绑架",
+      "applicable_scenarios": [
+        "判断亏损项目是否继续追加投资",
+        "决定是否放弃已付费的培训课程"
+      ],
+      "questions": [
+        "如果今天从零开始还会做这个选择吗？继续投入的理由是新价值还是不甘心？"
+      ],
+      "limitations": [
+        "只剔除已无法收回的投入，仍可退回的款项和退出时要付的违约金都要参与比较。"
+      ],
+      "related_models": [
+        "economics.opportunity-cost",
+        "cognition.loss-aversion"
+      ],
+      "source": {
+        "file": "references/02-society-economy-business.md",
+        "line": 118,
+        "label": "沉没成本"
+      }
+    },
+    {
+      "id": "economics.rational-choice-and-behavioral-economics",
+      "name": "理性人假设与行为经济学修正",
+      "discipline": "经济学",
+      "description": "经典模型假设人完全理性自利，行为经济学用有限理性、双曲贴现、损失厌恶修正它",
+      "applicable_scenarios": [
+        "解释用户为何保留闲置订阅",
+        "排查员工推迟参加储蓄计划的原因"
+      ],
+      "questions": [
+        "按理性人假设人们应该怎么做？实际偏差在哪里、由哪种系统性偏误造成？"
+      ],
+      "limitations": [
+        "把偏离预期的行为归因于认知偏误前，先核实当事人的信息、资金约束和切换成本。"
+      ],
+      "related_models": [
+        "cognition.framing-effect",
+        "finance.time-value-and-discounting"
+      ],
+      "source": {
+        "file": "references/02-society-economy-business.md",
+        "line": 119,
+        "label": "理性人假设与行为经济学修正"
+      }
+    },
+    {
+      "id": "economics.externalities",
+      "name": "外部性",
+      "discipline": "经济学",
+      "description": "交易双方之外的第三方承担了成本或获得了收益，市场价格对此失灵",
+      "applicable_scenarios": [
+        "评估夜间配送对周边居民的噪声影响",
+        "讨论开源工具维护费用由哪些受益方分担"
+      ],
+      "questions": [
+        "这笔交易中谁没上桌却在买单/受益？外部性该如何内部化？"
+      ],
+      "limitations": [
+        "先比较有无这笔交易时第三方的处境，再区分实际损害与已获补偿，避免重复计算。"
+      ],
+      "related_models": [
+        "systems.boundaries",
+        "economics.incentives"
+      ],
+      "source": {
+        "file": "references/02-society-economy-business.md",
+        "line": 120,
+        "label": "外部性"
+      }
+    },
+    {
+      "id": "anthropology.perspective-taking",
+      "name": "他者视角",
+      "discipline": "人类学",
+      "description": "把陌生群体当作有自己完整逻辑的世界来理解，而非用「落后/怪异」来评判",
+      "applicable_scenarios": [
+        "理解异地团队为何避免在会上直接反驳",
+        "了解老年用户坚持到柜台办理业务的理由"
+      ],
+      "questions": [
+        "如果完全不带我的文化预设，这个行为在对方的意义系统里如何讲得通？"
+      ],
+      "limitations": [
+        "代入对方处境得出的解释仍需向多位当事人核实，尤其要听取做出不同选择的成员的说法。"
+      ],
+      "related_models": [
+        "anthropology.emic-and-etic",
+        "communication.audience-adaptation"
+      ],
+      "source": {
+        "file": "references/02-society-economy-business.md",
+        "line": 134,
+        "label": "他者视角"
+      }
+    },
+    {
+      "id": "anthropology.participant-observation",
+      "name": "田野调查/参与观察",
+      "discipline": "人类学",
+      "description": "长期浸入现场、与被研究者共同生活，获得问卷与访谈触达不到的真实",
+      "applicable_scenarios": [
+        "跟班观察护士交接时如何传递信息",
+        "随店员走完退货流程并核对操作手册"
+      ],
+      "questions": [
+        "我掌握的是对方『说的』还是『做的』？如果浸入现场一周，会推翻哪些假设？"
+      ],
+      "limitations": [
+        "观察者在场可能改变参与者的行为，应在取得同意后分时段观察并与日常记录核对。"
+      ],
+      "related_models": [
+        "practice.investigation-before-judgment",
+        "anthropology.emic-and-etic"
+      ],
+      "source": {
+        "file": "references/02-society-economy-business.md",
+        "line": 135,
+        "label": "田野调查/参与观察"
+      }
+    },
+    {
+      "id": "anthropology.rituals-and-symbols",
+      "name": "仪式与符号",
+      "discipline": "人类学",
+      "description": "群体通过重复性仪式和共享符号确认身份、凝聚认同，功能远大于表面形式",
+      "applicable_scenarios": [
+        "评估入职仪式能否帮助新人融入团队",
+        "分析社群徽章和行话如何影响新成员参与"
+      ],
+      "questions": [
+        "这个群体的仪式和符号在确认什么身份边界？谁在维护、谁被排除在外？"
+      ],
+      "limitations": [
+        "仪式出席率无法单独证明认同感，需分别询问自愿参加者、被要求参加者和缺席者。"
+      ],
+      "related_models": [
+        "networks.strong-and-weak-ties",
+        "psychology.self-determination-theory"
+      ],
+      "source": {
+        "file": "references/02-society-economy-business.md",
+        "line": 136,
+        "label": "仪式与符号"
+      }
+    },
+    {
+      "id": "anthropology.emic-and-etic",
+      "name": "主位/客位视角",
+      "discipline": "人类学",
+      "description": "主位（emic）是局内人自己的解释，客位（etic）是研究者的分析框架，两者需对照使用",
+      "applicable_scenarios": [
+        "核对平台的活跃用户定义与成员自述",
+        "对照员工离职叙述与人事部门的原因分类"
+      ],
+      "questions": [
+        "局内人自己怎么解释这件事？我的外部框架会漏掉哪些他们才知道的意义？"
+      ],
+      "limitations": [
+        "整理访谈时要分列当事人原话与研究者分类，保留无法归类和彼此冲突的解释。"
+      ],
+      "related_models": [
+        "anthropology.participant-observation",
+        "praxis.map-is-not-the-territory"
+      ],
+      "source": {
+        "file": "references/02-society-economy-business.md",
+        "line": 137,
+        "label": "主位/客位视角"
+      }
+    },
+    {
+      "id": "anthropology.cultural-relativism",
+      "name": "文化相对主义",
+      "discipline": "人类学",
+      "description": "理解先于评判，文化实践需放在其自身语境中评估，但理解不等于放弃价值立场",
+      "applicable_scenarios": [
+        "评估跨国团队的节庆休假安排",
+        "讨论当地送礼习俗与企业合规规则的冲突"
+      ],
+      "questions": [
+        "我是在理解差异，还是已经在用我的标准打分？理解的边界和评判的起点各在哪里？"
+      ],
+      "limitations": [
+        "理解习俗的当地含义后，仍须单独核查参与是否自愿、谁承担损害以及适用的法律约束。"
+      ],
+      "related_models": [
+        "anthropology.perspective-taking",
+        "contradiction.particularity"
+      ],
+      "source": {
+        "file": "references/02-society-economy-business.md",
+        "line": 138,
+        "label": "文化相对主义"
+      }
+    },
+    {
+      "id": "marketing.positioning",
+      "name": "定位",
+      "discipline": "营销学",
+      "description": "竞争的战场不在产品而在顾客心智，成为某个品类的第一联想即获胜",
+      "applicable_scenarios": [
+        "为新品牌选择顾客容易记住的卖点",
+        "检验品牌改名后顾客能否在同类产品中先想到它"
+      ],
+      "questions": [
+        "消费者想到这个品类时第一个蹦出的名字是谁？我们能在哪个细分词上做到第一联想？"
+      ],
+      "limitations": [
+        "提示品牌名后得到的认可度会高估主动联想，应先让目标顾客在没有选项时自行说出品牌。"
+      ],
+      "related_models": [
+        "marketing.stp",
+        "cognition.availability-heuristic"
+      ],
+      "source": {
+        "file": "references/02-society-economy-business.md",
+        "line": 152,
+        "label": "定位（心智占位）"
+      }
+    },
+    {
+      "id": "marketing.stp",
+      "name": "STP",
+      "discipline": "营销学",
+      "description": "市场细分(Segmentation)→目标选择(Targeting)→定位(Positioning)，先选战场再定打法",
+      "applicable_scenarios": [
+        "为新产品选择首批付费客户",
+        "决定是否给家庭和企业用户分别设计套餐"
+      ],
+      "questions": [
+        "按什么维度切分市场最有区分度？我们明确放弃了哪些人群、主攻哪群人？"
+      ],
+      "limitations": [
+        "按人口特征分组后还要验证需求、支付意愿和触达渠道是否确有差异。"
+      ],
+      "related_models": [
+        "marketing.positioning",
+        "anthropology.participant-observation"
+      ],
+      "source": {
+        "file": "references/02-society-economy-business.md",
+        "line": 153,
+        "label": "STP"
+      }
+    },
+    {
+      "id": "marketing.marketing-mix",
+      "name": "4P/4C",
+      "discipline": "营销学",
+      "description": "4P 从企业出发（产品/价格/渠道/推广），4C 从顾客出发（需求/成本/便利/沟通），互为镜像",
+      "applicable_scenarios": [
+        "比较直营与经销渠道的购置和售后成本",
+        "排查降价促销后顾客仍放弃下单的原因"
+      ],
+      "questions": [
+        "我们的产品/定价/渠道/推广，翻译成顾客的收益/代价/便利/对话后分别是什么？"
+      ],
+      "limitations": [
+        "产品、价格、渠道和推广同时调整后，很难归因于某一项，应分批试验并记录顾客反馈。"
+      ],
+      "related_models": [
+        "marketing.stp",
+        "functions.variable-isolation"
+      ],
+      "source": {
+        "file": "references/02-society-economy-business.md",
+        "line": 154,
+        "label": "4P/4C"
+      }
+    },
+    {
+      "id": "marketing.aarrr-funnel",
+      "name": "AARRR增长漏斗",
+      "discipline": "营销学",
+      "description": "获客(Acquisition)→激活(Activation)→留存(Retention)→收益(Revenue)→推荐(Referral)，逐层诊断漏点",
+      "applicable_scenarios": [
+        "定位新用户从注册到首次付费的流失环节",
+        "比较拉新和老用户留存的预算回报"
+      ],
+      "questions": [
+        "漏斗哪一层转化率最低？把资源从获客移到留存/推荐，总账是否更划算？"
+      ],
+      "limitations": [
+        "跨渠道比较转化率前，应按注册时间分组并统一观察期，避免把尚未到续费日的用户算作流失。"
+      ],
+      "related_models": [
+        "statistics.simpsons-paradox",
+        "economics.marginal-analysis"
+      ],
+      "source": {
+        "file": "references/02-society-economy-business.md",
+        "line": 155,
+        "label": "AARRR增长漏斗"
+      }
+    },
+    {
+      "id": "marketing.pain-aspiration-and-gratification",
+      "name": "痛点-痒点-爽点",
+      "discipline": "营销学",
+      "description": "痛点是恐惧（必须解决）、痒点是渴望（理想自我）、爽点是即时满足（立刻爽）",
+      "applicable_scenarios": [
+        "区分健身课程用户的健康担忧与形象期待",
+        "测试学习工具的即时反馈能否促成复购"
+      ],
+      "questions": [
+        "产品打中的是痛点的恐惧、痒点的向往，还是爽点的即时反馈？与竞品是否打在同一点上？"
+      ],
+      "limitations": [
+        "同一用户可能同时有多种动机，需用取舍测试和真实付费行为核实哪一种影响购买。"
+      ],
+      "related_models": [
+        "neuroscience.dopamine-reward-circuit",
+        "psychology.maslow-hierarchy-of-needs"
+      ],
+      "source": {
+        "file": "references/02-society-economy-business.md",
+        "line": 156,
+        "label": "痛点-痒点-爽点"
+      }
+    },
+    {
+      "id": "marketing.category-creation",
+      "name": "品类创新",
+      "discipline": "营销学",
+      "description": "与其在旧品类争份额，不如开创新品类并定义它，新品类的开创者天然是头部",
+      "applicable_scenarios": [
+        "决定跨品类产品应沿用旧名称还是另起新名",
+        "验证顾客是否会用新品类词搜索和比较产品"
+      ],
+      "questions": [
+        "能否重新定义一个品类词并占据它，而不是在旧品类里做『更好』的第 N 名？"
+      ],
+      "limitations": [
+        "命名新颖不代表需求独立，须验证顾客会在什么场景替换原有方案并为此付费。"
+      ],
+      "related_models": [
+        "marketing.positioning",
+        "engineering.mvp-iteration"
+      ],
+      "source": {
+        "file": "references/02-society-economy-business.md",
+        "line": 157,
+        "label": "品类创新"
+      }
+    },
+    {
+      "id": "history.longue-duree",
+      "name": "长时段视角",
+      "discipline": "历史学",
+      "description": "区分事件（短时段）、局势（中时段）、结构（长时段），慢变量决定快变量的舞台",
+      "applicable_scenarios": [
+        "区分楼市短期波动与人口迁移趋势",
+        "评估交通设施变化对城市商业中心的长期影响"
+      ],
+      "questions": [
+        "眼前的热点是事件层的噪音，还是结构层的位移？哪些慢变量正在悄悄改写规则？"
+      ],
+      "limitations": [
+        "跨年代比较趋势前需核对行政边界、统计定义和资料覆盖范围是否发生变化。"
+      ],
+      "related_models": [
+        "systems.time-delays",
+        "history.multiple-causation"
+      ],
+      "source": {
+        "file": "references/02-society-economy-business.md",
+        "line": 171,
+        "label": "长时段视角"
+      }
+    },
+    {
+      "id": "history.historical-cycles",
+      "name": "历史周期",
+      "discipline": "历史学",
+      "description": "治乱兴衰、帝国起落、技术革命呈现可辨识的节奏，历史不重复但押韵",
+      "applicable_scenarios": [
+        "比较两轮技术投资热潮的融资条件",
+        "复盘不同年代行业扩张与产能出清的过程"
+      ],
+      "questions": [
+        "当前局面与历史上哪个阶段押韵？相似处的驱动力与不同处的约束各是什么？"
+      ],
+      "limitations": [
+        "用历史类比前要核对制度、技术和资金约束，不能按上轮持续年数推算本轮拐点。"
+      ],
+      "related_models": [
+        "finance.cycles",
+        "cognition.confirmation-bias"
+      ],
+      "source": {
+        "file": "references/02-society-economy-business.md",
+        "line": 172,
+        "label": "历史周期"
+      }
+    },
+    {
+      "id": "history.path-dependence",
+      "name": "路径依赖",
+      "discipline": "历史学",
+      "description": "早期偶然选择通过自我强化锁定后续演化方向，切换成本随时间递增",
+      "applicable_scenarios": [
+        "评估旧软件系统的迁移阻力",
+        "追溯行业标准为何在替代方案出现后仍被沿用"
+      ],
+      "questions": [
+        "今天的格局是当下最优解，还是被历史偶然锁定的结果？解锁需要多大代价？"
+      ],
+      "limitations": [
+        "要找出兼容性、技能积累等持续强化旧方案的机制，单凭沿用时间长无法证明锁定。"
+      ],
+      "related_models": [
+        "systems.feedback-loops",
+        "economics.sunk-cost"
+      ],
+      "source": {
+        "file": "references/02-society-economy-business.md",
+        "line": 173,
+        "label": "路径依赖"
+      }
+    },
+    {
+      "id": "history.whig-history-critique",
+      "name": "辉格史观批判",
+      "discipline": "历史学",
+      "description": "以今天的价值观剪裁历史、把历史写成通向今天的必然进步，是危险的倒放电影",
+      "applicable_scenarios": [
+        "复盘创业团队早期放弃的技术路线",
+        "评估改革初期决策者当时可选的政策方案"
+      ],
+      "questions": [
+        "我是不是在拿结果倒推必然性？当事人当时面对的真实选项和不确定性是什么？"
+      ],
+      "limitations": [
+        "还原当时的选择时应优先查阅同期材料，把事后才知道的结果和当时可得的信息分开。"
+      ],
+      "related_models": [
+        "statistics.survivorship-bias",
+        "history.path-dependence"
+      ],
+      "source": {
+        "file": "references/02-society-economy-business.md",
+        "line": 174,
+        "label": "辉格史观批判"
+      }
+    },
+    {
+      "id": "history.structure-and-agency",
+      "name": "结构与个人",
+      "discipline": "历史学",
+      "description": "大势（结构）约束个人选择，关键个人在转折点上也能撬动结构",
+      "applicable_scenarios": [
+        "评估换帅对企业扭亏的贡献",
+        "分析关键人物如何影响改革的推进时机"
+      ],
+      "questions": [
+        "这个结果是结构趋势的必然，还是关键人物的偶然？换个时点的同一个人还能成事吗？"
+      ],
+      "limitations": [
+        "领导更替与业绩改善同时发生时，需对照同期同行表现并追踪具体决策的影响。"
+      ],
+      "related_models": [
+        "systems.structure-drives-behavior",
+        "history.multiple-causation"
+      ],
+      "source": {
+        "file": "references/02-society-economy-business.md",
+        "line": 175,
+        "label": "结构与个人"
+      }
+    },
+    {
+      "id": "history.multiple-causation",
+      "name": "多重因果",
+      "discipline": "历史学",
+      "description": "历史结果由长因、短因、导火索叠加而成，单一归因必然失真",
+      "applicable_scenarios": [
+        "追溯供应链中断的长期隐患与直接诱因",
+        "梳理一家老牌企业从失去市场到破产的过程"
+      ],
+      "questions": [
+        "把成因按『深层结构-中期趋势-直接导火索』分层后，各是什么？"
+      ],
+      "limitations": [
+        "按时间排列事件后还要逐项核查作用机制，避免把先后发生的所有事件都列为原因。"
+      ],
+      "related_models": [
+        "statistics.correlation-and-causation",
+        "history.longue-duree"
+      ],
+      "source": {
+        "file": "references/02-society-economy-business.md",
+        "line": 176,
+        "label": "多重因果"
+      }
+    },
+    {
+      "id": "accounting.accounting-equation",
+      "name": "资产=负债+所有者权益",
+      "discipline": "会计学",
+      "description": "会计恒等式，资产的每一块钱都有来源，不是欠别人的就是自己的",
+      "applicable_scenarios": [
+        "拆解企业扩产的资金来源",
+        "比较借款购置设备与股东增资对财务结构的影响"
+      ],
+      "questions": [
+        "这家公司的资产里多大比例是借来的？扩张靠内生积累还是外部输血？"
+      ],
+      "limitations": [
+        "恒等式成立无法证明资产可按账面价值变现，还要核查资产质量和负债到期日。"
+      ],
+      "related_models": [
+        "finance.leverage",
+        "accounting.financial-statement-linkages"
+      ],
+      "source": {
+        "file": "references/02-society-economy-business.md",
+        "line": 190,
+        "label": "资产=负债+所有者权益"
+      }
+    },
+    {
+      "id": "accounting.financial-statement-linkages",
+      "name": "三张表联动",
+      "discipline": "会计学",
+      "description": "资产负债表是时点快照、利润表是期间成绩、现金流量表是血液流动，三者勾稽互证",
+      "applicable_scenarios": [
+        "核查利润增长但经营现金流下降的原因",
+        "追踪新建厂房的资金来源和后续折旧"
+      ],
+      "questions": [
+        "利润表好看时现金流是否同步？资产扩张的资金来源在三张表里能否对得上？"
+      ],
+      "limitations": [
+        "核对三张表前要统一报告期和合并范围，并单独标记未发生现金收付的交易。"
+      ],
+      "related_models": [
+        "systems.stocks-and-flows",
+        "accounting.accrual-vs-cash"
+      ],
+      "source": {
+        "file": "references/02-society-economy-business.md",
+        "line": 191,
+        "label": "三张表联动"
+      }
+    },
+    {
+      "id": "accounting.double-entry-bookkeeping",
+      "name": "复式记账",
+      "discipline": "会计学",
+      "description": "每笔交易至少在两个账户等额记录，有借必有贷，借贷必相等",
+      "applicable_scenarios": [
+        "核对应收账款回款时的银行入账记录",
+        "排查收到客户预付款时是否误记为收入"
+      ],
+      "questions": [
+        "这笔『收入』对应的另一笔记在哪里？钱进了哪个口袋、又从哪里出去？"
+      ],
+      "limitations": [
+        "借贷平衡仍可能漏记整笔交易或用错科目，需与合同、原始凭证和银行流水核对。"
+      ],
+      "related_models": [
+        "accounting.accounting-equation",
+        "accounting.accrual-vs-cash"
+      ],
+      "source": {
+        "file": "references/02-society-economy-business.md",
+        "line": 192,
+        "label": "复式记账"
+      }
+    },
+    {
+      "id": "accounting.cash-flow",
+      "name": "现金流为王",
+      "discipline": "会计学",
+      "description": "利润是观点，现金流是事实；企业死于现金流断裂而非账面亏损",
+      "applicable_scenarios": [
+        "估算创业公司现有现金能维持几个月",
+        "判断旺季备货后能否按时发薪还贷"
+      ],
+      "questions": [
+        "经营性现金流是否为正且与利润匹配？按当前烧钱速度还能撑几个月？"
+      ],
+      "limitations": [
+        "用月均净支出推算资金余量容易漏掉集中还款和季节性缺口，应按预计收付款日期排表。"
+      ],
+      "related_models": [
+        "finance.maturity-mismatch",
+        "accounting.financial-statement-linkages"
+      ],
+      "source": {
+        "file": "references/02-society-economy-business.md",
+        "line": 193,
+        "label": "现金流为王"
+      }
+    },
+    {
+      "id": "accounting.net-worth",
+      "name": "净资产口径",
+      "discipline": "会计学",
+      "description": "估值与健康状况取决于用哪个口径看资产，账面价值、重置成本、清算价值差异巨大",
+      "applicable_scenarios": [
+        "核算家庭扣除房贷后的净资产",
+        "估算企业清算偿债后股东能收回的金额"
+      ],
+      "questions": [
+        "这里的『值钱』用的是哪个口径？按最保守的清算口径，资产还值多少？"
+      ],
+      "limitations": [
+        "资产和负债应按同一基准日核算，估算清算净值时还需扣除变现折价与处置费用。"
+      ],
+      "related_models": [
+        "accounting.accounting-equation",
+        "finance.liquidity"
+      ],
+      "source": {
+        "file": "references/02-society-economy-business.md",
+        "line": 194,
+        "label": "净资产口径"
+      }
+    },
+    {
+      "id": "accounting.accrual-vs-cash",
+      "name": "权责发生制 vs 收付实现制",
+      "discipline": "会计学",
+      "description": "利润按权责发生制确认，现金按收付实现制流动，两者的时差是调节利润的空间",
+      "applicable_scenarios": [
+        "核查预收年费在各月的收入确认",
+        "对照赊销订单的交付时间和实际回款日期"
+      ],
+      "questions": [
+        "收入确认与现金到账隔了多久？应收账款/存货的异常增长是否在美化利润？"
+      ],
+      "limitations": [
+        "收入确认早于回款并不足以认定利润虚增，应核对履约证据、合同账期和后续收款。"
+      ],
+      "related_models": [
+        "accounting.cash-flow",
+        "systems.time-delays"
+      ],
+      "source": {
+        "file": "references/02-society-economy-business.md",
+        "line": 195,
+        "label": "权责发生制 vs 收付实现制"
+      }
+    },
+    {
+      "id": "ancient-philosophy.reversal",
+      "name": "反者道之动",
+      "discipline": "古代哲学",
+      "description": "事物发展到极点必然向反面转化，循环往复是道的运动方式",
+      "applicable_scenarios": [
+        "判断持续降价何时会因服务缩水而流失客户",
+        "识别加班开始拖慢交付的信号"
+      ],
+      "questions": [
+        "这个趋势是否已接近极端？反转的条件和信号是什么？"
+      ],
+      "limitations": [
+        "仅凭趋势持续时间无法判断反转时点，先找出促使趋势掉头的机制和可观察信号。"
+      ],
+      "related_models": [
+        "contradiction.conditions-for-reversal",
+        "functions.extrema-and-inflection-points"
+      ],
+      "source": {
+        "file": "references/03-philosophy-and-praxis.md",
+        "line": 15,
+        "label": "反者道之动（道家）"
+      }
+    },
+    {
+      "id": "ancient-philosophy.wu-wei",
+      "name": "无为",
+      "discipline": "古代哲学",
+      "description": "不是不做事，而是不妄为——顺应事物自身规律，在最省力的节点介入",
+      "applicable_scenarios": [
+        "精简成熟团队的逐级审批",
+        "判断社区成员之间的分歧是否需要管理员介入"
+      ],
+      "questions": [
+        "我是在顺水推舟还是逆流硬干？哪个动作是多余的人为干预？"
+      ],
+      "limitations": [
+        "减少干预前先约定观察指标和介入条件，风险越界时及时行动。"
+      ],
+      "related_models": [
+        "complexity.self-organization",
+        "systems.leverage-points"
+      ],
+      "source": {
+        "file": "references/03-philosophy-and-praxis.md",
+        "line": 17,
+        "label": "无为（道家）"
+      }
+    },
+    {
+      "id": "ancient-philosophy.strength-in-flexibility",
+      "name": "柔弱胜刚强",
+      "discipline": "古代哲学",
+      "description": "柔弱者具有适应性、存续力和渗透力，刚强者易折",
+      "applicable_scenarios": [
+        "为订单波动大的工厂设计弹性排班",
+        "在交期谈判中用分批交付化解僵局"
+      ],
+      "questions": [
+        "这个系统里谁看起来弱但活得久？刚性方案会在哪个应力点断裂？"
+      ],
+      "limitations": [
+        "先划清安全和质量底线，再决定哪些条款或流程可以随情况调整。"
+      ],
+      "related_models": [
+        "engineering.robustness",
+        "contradiction.antagonistic-and-non-antagonistic-contradictions"
+      ],
+      "source": {
+        "file": "references/03-philosophy-and-praxis.md",
+        "line": 19,
+        "label": "柔弱胜刚强（道家）"
+      }
+    },
+    {
+      "id": "ancient-philosophy.supreme-good-like-water",
+      "name": "上善若水",
+      "discipline": "古代哲学",
+      "description": "水善利万物而不争，处众人之所恶；最高的策略形态是像水一样利他、居低、随形而势不可挡",
+      "applicable_scenarios": [
+        "新团队通过维护共用工具赢得协作机会",
+        "从同行忽略的售后需求寻找市场切入点"
+      ],
+      "questions": [
+        "我能否用成就他人而非争夺的方式达成目标？最低、最不被争抢的位置藏着什么势能？"
+      ],
+      "limitations": [
+        "长期承担无人愿做的工作前，确认受益方的实际需求和自己能承担的成本。"
+      ],
+      "related_models": [
+        "networks.structural-holes",
+        "economics.comparative-advantage"
+      ],
+      "source": {
+        "file": "references/03-philosophy-and-praxis.md",
+        "line": 21,
+        "label": "上善若水（道家，补充）"
+      }
+    },
+    {
+      "id": "ancient-philosophy.doctrine-of-the-mean",
+      "name": "中庸",
+      "discipline": "古代哲学",
+      "description": "不偏不倚、无过无不及，在具体情境中把握最恰当的度，而非简单折中",
+      "applicable_scenarios": [
+        "按故障损失与交付成本设定测试深度",
+        "随新员工的熟练程度调整指导频率"
+      ],
+      "questions": [
+        "两个极端各自的代价是什么？当前情境下恰到好处的『度』在哪里？"
+      ],
+      "limitations": [
+        "分别估算做得过多和不足的代价，别直接取两个方案的平均值。"
+      ],
+      "related_models": [
+        "engineering.constraints-and-tradeoffs",
+        "economics.marginal-analysis"
+      ],
+      "source": {
+        "file": "references/03-philosophy-and-praxis.md",
+        "line": 23,
+        "label": "中庸（儒家）"
+      }
+    },
+    {
+      "id": "ancient-philosophy.self-cultivation",
+      "name": "修齐治平",
+      "discipline": "古代哲学",
+      "description": "修身→齐家→治国→平天下，改变外部世界从改变自己的最近圈层开始，逐圈外推",
+      "applicable_scenarios": [
+        "主管先改进自己的反馈方式再推广团队规范",
+        "从家庭垃圾分类试行经验出发组织社区活动"
+      ],
+      "questions": [
+        "我想影响的圈层与我实际可控的圈层之间，隔了几层？我这一环修好了吗？"
+      ],
+      "limitations": [
+        "把小范围经验推广到更大群体前，重新核对参与者的权限、资源和动机。"
+      ],
+      "related_models": [
+        "ancient-philosophy.dichotomy-of-control",
+        "contradiction.particularity"
+      ],
+      "source": {
+        "file": "references/03-philosophy-and-praxis.md",
+        "line": 25,
+        "label": "修齐治平（儒家）"
+      }
+    },
+    {
+      "id": "ancient-philosophy.dichotomy-of-control",
+      "name": "控制二分法",
+      "discipline": "古代哲学",
+      "description": "把事情分为「我能控制的」与「我不能控制的」，全部精力投入前者，对后者平静接受",
+      "applicable_scenarios": [
+        "等待录用结果期间安排后续求职行动",
+        "供应商延期时区分可自行调整和需要协商的事项"
+      ],
+      "questions": [
+        "这个烦恼里，哪些变量在我控制之内？我有多少情绪花在了不可控项上？"
+      ],
+      "limitations": [
+        "对无法单方面决定的结果，仍要列出可通过沟通或协作影响的环节。"
+      ],
+      "related_models": [
+        "ancient-philosophy.negative-visualization",
+        "systems.leverage-points"
+      ],
+      "source": {
+        "file": "references/03-philosophy-and-praxis.md",
+        "line": 27,
+        "label": "控制二分法（斯多葛）"
+      }
+    },
+    {
+      "id": "ancient-philosophy.negative-visualization",
+      "name": "消极想象",
+      "discipline": "古代哲学",
+      "description": "预先在想象中经历最坏结果（premeditatio malorum），以消解恐惧、校准珍惜、预置预案",
+      "applicable_scenarios": [
+        "辞职前推演求职周期超出预期时的生活安排",
+        "重要演示前预演设备失灵时的替代方案"
+      ],
+      "questions": [
+        "最坏情况具体长什么样？我能否承受？哪个预案现在就该准备？"
+      ],
+      "limitations": [
+        "把最坏情形转成应对步骤和启动条件后停止推演，避免反复想象损失加重焦虑。"
+      ],
+      "related_models": [
+        "engineering.failure-mode-analysis",
+        "engineering.redundancy"
+      ],
+      "source": {
+        "file": "references/03-philosophy-and-praxis.md",
+        "line": 29,
+        "label": "消极想象（斯多葛，补充）"
+      }
+    },
+    {
+      "id": "ancient-philosophy.impermanence",
+      "name": "无常",
+      "discipline": "古代哲学",
+      "description": "一切现象皆处于生灭变化之中，没有任何状态会永恒持续",
+      "applicable_scenarios": [
+        "旺季扩招前检查需求能否延续",
+        "连续求职受挫后重新审视岗位供给的变化"
+      ],
+      "questions": [
+        "我是否把当前的顺境/逆境当成了常态？哪些前提正在悄悄变化？"
+      ],
+      "limitations": [
+        "承认现状会变化并不能推断何时好转，应给等待设定复查日期。"
+      ],
+      "related_models": [
+        "ancient-philosophy.reversal",
+        "finance.cycles"
+      ],
+      "source": {
+        "file": "references/03-philosophy-and-praxis.md",
+        "line": 31,
+        "label": "无常（佛家）"
+      }
+    },
+    {
+      "id": "ancient-philosophy.dependent-origination",
+      "name": "缘起性空",
+      "discipline": "古代哲学",
+      "description": "万物依因缘而生、没有独立不变的自性；任何存在都是条件网络的产物",
+      "applicable_scenarios": [
+        "拆解门店业绩对选址、客群与店长经验的依赖",
+        "评估平台补贴撤销后商家能否留住客户"
+      ],
+      "questions": [
+        "这个结果依赖哪些条件（因缘）？抽掉哪个条件它就瓦解？"
+      ],
+      "limitations": [
+        "列出同时存在的条件后，还需逐项检验移除它们会怎样，避免把巧合当成必要条件。"
+      ],
+      "related_models": [
+        "systems.elements-connections-purpose",
+        "statistics.correlation-and-causation"
+      ],
+      "source": {
+        "file": "references/03-philosophy-and-praxis.md",
+        "line": 33,
+        "label": "缘起性空（佛家）"
+      }
+    },
+    {
+      "id": "ancient-philosophy.four-noble-truths",
+      "name": "四圣谛",
+      "discipline": "古代哲学",
+      "description": "苦（承认问题）→集（找到成因）→灭（确认可解）→道（执行路径），是一套古老的结构化问题解决框架",
+      "applicable_scenarios": [
+        "追查反复返工的原因并制定改进步骤",
+        "梳理家庭分工冲突并约定可接受的改变"
+      ],
+      "questions": [
+        "我是否在回避承认『苦』？成因（集）找准了吗？通往『灭』的路径拆出来了吗？"
+      ],
+      "limitations": [
+        "先让受影响的人说明问题缓解后应有的变化，再检验解决路径是否针对真实成因。"
+      ],
+      "related_models": [
+        "contradiction.principal-and-secondary-contradictions",
+        "praxis.from-models-to-action"
+      ],
+      "source": {
+        "file": "references/03-philosophy-and-praxis.md",
+        "line": 35,
+        "label": "四圣谛（佛家，补充）"
+      }
+    },
+    {
+      "id": "modern-philosophy.existence-precedes-essence",
+      "name": "存在先于本质",
+      "discipline": "现代哲学",
+      "description": "人没有预定好的「本质」，你是你一系列选择的总和；本质由行动塑造",
+      "applicable_scenarios": [
+        "因自认内向而犹豫是否尝试带团队",
+        "转行前通过短期项目检验对自身能力的判断"
+      ],
+      "questions": [
+        "我在用『我就是这样的人』逃避哪个本可以做的选择？下一步行动在把我塑造成什么？"
+      ],
+      "limitations": [
+        "尝试新身份时先明确对现有合作者的承诺和交接责任。"
+      ],
+      "related_models": [
+        "psychology.growth-mindset",
+        "modern-philosophy.self-creation"
+      ],
+      "source": {
+        "file": "references/03-philosophy-and-praxis.md",
+        "line": 61,
+        "label": "存在先于本质（存在主义）"
+      }
+    },
+    {
+      "id": "modern-philosophy.self-creation",
+      "name": "自我塑造",
+      "discipline": "现代哲学",
+      "description": "通过主动承担选择的全部责任来定义自己，拒绝把定义权交给环境与他人",
+      "applicable_scenarios": [
+        "在家人期待与个人兴趣之间选择专业",
+        "决定是否接受与个人职业志向冲突的晋升"
+      ],
+      "questions": [
+        "这个决定是我自己做的，还是默认了别人的脚本？"
+      ],
+      "limitations": [
+        "先写下自己愿意承担的代价，避免仅为反对他人而做相反的选择。"
+      ],
+      "related_models": [
+        "psychology.self-determination-theory",
+        "economics.opportunity-cost"
+      ],
+      "source": {
+        "file": "references/03-philosophy-and-praxis.md",
+        "line": 63,
+        "label": "自我塑造（存在主义）"
+      }
+    },
+    {
+      "id": "modern-philosophy.absurdity-and-revolt",
+      "name": "荒诞与反抗",
+      "discipline": "现代哲学",
+      "description": "世界本无先验意义；承认荒诞后不逃避、不自欺，以持续的反抗、自由与激情活在当下",
+      "applicable_scenarios": [
+        "长期项目被取消后重新选择值得继续的工作",
+        "创作长期无人回应时寻找继续创作的个人理由"
+      ],
+      "questions": [
+        "当外部意义崩塌时，支撑我继续行动的是什么？我是在反抗还是在认命？"
+      ],
+      "limitations": [
+        "把愿意坚持的价值和当前做法分开，后者持续造成伤害时应允许改变或退出。"
+      ],
+      "related_models": [
+        "modern-philosophy.self-creation",
+        "economics.sunk-cost"
+      ],
+      "source": {
+        "file": "references/03-philosophy-and-praxis.md",
+        "line": 65,
+        "label": "荒诞与反抗（加缪，补充）"
+      }
+    },
+    {
+      "id": "modern-philosophy.pragmatic-theory-of-truth",
+      "name": "效果即真理",
+      "discipline": "现代哲学",
+      "description": "一个观念的意义与价值在于它带来的实际后果；有用且经得起实践检验的才是真的",
+      "applicable_scenarios": [
+        "用独立上岗表现比较两套培训方法",
+        "把管理理念之争转成可观察的协作结果差异"
+      ],
+      "questions": [
+        "这个理论/方案落地后会产生什么可观察的差别？如果两种说法效果相同，争论还有意义吗？"
+      ],
+      "limitations": [
+        "评估实际效果时同时检查长期代价和受影响群体，短期见效不能证明做法正当。"
+      ],
+      "related_models": [
+        "practice.practice-as-the-test-of-truth",
+        "economics.externalities"
+      ],
+      "source": {
+        "file": "references/03-philosophy-and-praxis.md",
+        "line": 67,
+        "label": "效果即真理（实用主义）"
+      }
+    },
+    {
+      "id": "modern-philosophy.back-to-the-things-themselves",
+      "name": "回到事情本身",
+      "discipline": "现代哲学",
+      "description": "悬置先入为主的理论与立场，直接描述现象呈现的样子，从一手经验出发",
+      "applicable_scenarios": [
+        "观察用户在付款前停下的具体操作",
+        "核对客服工单原文与管理层投诉摘要的差异"
+      ],
+      "questions": [
+        "我看到的是事实本身，还是被概念、KPI、叙事过滤后的版本？原始数据和一线现场说了什么？"
+      ],
+      "limitations": [
+        "先分开记录所见现象和个人解释，再用更多样本检验解释能否成立。"
+      ],
+      "related_models": [
+        "anthropology.participant-observation",
+        "practice.investigation-before-judgment"
+      ],
+      "source": {
+        "file": "references/03-philosophy-and-praxis.md",
+        "line": 69,
+        "label": "回到事情本身（现象学）"
+      }
+    },
+    {
+      "id": "modern-philosophy.falsifiability",
+      "name": "可证伪性",
+      "discipline": "现代哲学",
+      "description": "一个理论科学的标志是它能被经验证伪；无法被任何观察推翻的命题不是科学命题",
+      "applicable_scenarios": [
+        "试销前约定哪些结果会推翻付费需求假设",
+        "检查行业预测是否给出了可核对的期限和失败条件"
+      ],
+      "questions": [
+        "什么证据出现时，我愿意承认自己错了？我的判断是否被设计成了『怎么都对』？"
+      ],
+      "limitations": [
+        "检验概率预测要考察一组可比事件的结果，单次落空通常不足以推翻预测方法。"
+      ],
+      "related_models": [
+        "statistics.bayesian-updating",
+        "cognition.confirmation-bias"
+      ],
+      "source": {
+        "file": "references/03-philosophy-and-praxis.md",
+        "line": 71,
+        "label": "可证伪性（证伪主义，波普尔）"
+      }
+    },
+    {
+      "id": "modern-philosophy.paradigm-shift",
+      "name": "范式与范式转移",
+      "discipline": "现代哲学",
+      "description": "科学在范式内做常规解题，反常积累到临界点引发范式革命；范式决定人们能提出什么问题",
+      "applicable_scenarios": [
+        "判断反复出现的实验异常是否要求重审理论前提",
+        "新商业模式兴起时检查旧行业指标遗漏的价值来源"
+      ],
+      "questions": [
+        "这个领域的现行范式是什么？哪些『反常』正在积累到必须换范式的程度？"
+      ],
+      "limitations": [
+        "先排除测量错误和局部参数失准，再判断新框架能否同时解释既有事实与反复出现的异常。"
+      ],
+      "related_models": [
+        "modern-philosophy.falsifiability",
+        "praxis.map-is-not-the-territory"
+      ],
+      "source": {
+        "file": "references/03-philosophy-and-praxis.md",
+        "line": 73,
+        "label": "范式与范式转移（库恩，补充）"
+      }
+    },
+    {
+      "id": "investing.margin-of-safety",
+      "name": "安全边际",
+      "discipline": "投资大师思维模型",
+      "description": "以显著低于内在价值的价格买入，为判断错误、坏运气和未知风险预留缓冲",
+      "applicable_scenarios": [
+        "下调盈利预期后检验买入价是否仍有折让",
+        "收购门店前按保守现金流估算可接受报价"
+      ],
+      "questions": [
+        "如果我错了20%-30%，这个决策还成立吗？我的缓冲垫有多厚？"
+      ],
+      "limitations": [
+        "用保守估计的内在价值衡量折让，不能用相对历史高价的跌幅代替。"
+      ],
+      "related_models": [
+        "finance.time-value-and-discounting",
+        "accounting.cash-flow"
+      ],
+      "source": {
+        "file": "references/03-philosophy-and-praxis.md",
+        "line": 97,
+        "label": "安全边际（格雷厄姆）"
+      }
+    },
+    {
+      "id": "investing.mr-market",
+      "name": "市场先生",
+      "discipline": "投资大师思维模型",
+      "description": "把市场波动拟人化为情绪无常的报价员——他是仆人不是向导；你利用他的情绪，不被他感染",
+      "applicable_scenarios": [
+        "股价因消息剧烈波动时重估经营前景",
+        "收到差异悬殊的股权报价时确定谈判底价"
+      ],
+      "questions": [
+        "当前的报价/评价反映价值，还是反映『市场先生』的情绪？我在利用波动还是被波动利用？"
+      ],
+      "limitations": [
+        "把报价变化归因于情绪之前，先查是否出现改变现金流或偿债能力的新信息。"
+      ],
+      "related_models": [
+        "investing.margin-of-safety",
+        "information.signal-to-noise-ratio"
+      ],
+      "source": {
+        "file": "references/03-philosophy-and-praxis.md",
+        "line": 99,
+        "label": "市场先生（格雷厄姆，补充）"
+      }
+    },
+    {
+      "id": "investing.circle-of-competence",
+      "name": "能力圈",
+      "discipline": "投资大师思维模型",
+      "description": "只在自己真正懂的领域下注；圈的大小不重要，清楚圈的边界才重要",
+      "applicable_scenarios": [
+        "投资常用品牌前检验自己能否解释其盈利来源",
+        "跨行创业前划分可独立判断和需要请教的事项"
+      ],
+      "questions": [
+        "这个问题在我的能力圈内还是圈外？我是真懂，还是只是熟悉？"
+      ],
+      "limitations": [
+        "用能否讲清关键变量和失败条件检验理解程度，圈外领域可先小规模学习验证。"
+      ],
+      "related_models": [
+        "communication.feynman-technique",
+        "practice.direct-and-indirect-experience"
+      ],
+      "source": {
+        "file": "references/03-philosophy-and-praxis.md",
+        "line": 101,
+        "label": "能力圈（巴菲特）"
+      }
+    },
+    {
+      "id": "investing.economic-moat",
+      "name": "护城河",
+      "discipline": "投资大师思维模型",
+      "description": "企业抵御竞争的结构性优势：无形资产、转换成本、网络效应、成本优势",
+      "applicable_scenarios": [
+        "评估客户更换软件供应商的迁移成本",
+        "判断竞争对手复制低成本供应链需要哪些投入"
+      ],
+      "questions": [
+        "这个优势是结构性的还是阶段性的？竞争对手复制它需要多大代价？"
+      ],
+      "limitations": [
+        "仅凭市场份额或先发时间无法确认优势持久性，还要核实对手复制或绕开优势的成本。"
+      ],
+      "related_models": [
+        "complexity.network-effects",
+        "history.path-dependence"
+      ],
+      "source": {
+        "file": "references/03-philosophy-and-praxis.md",
+        "line": 103,
+        "label": "护城河（巴菲特）"
+      }
+    },
+    {
+      "id": "investing.second-level-thinking",
+      "name": "第二层思维",
+      "discipline": "投资大师思维模型",
+      "description": "第一层思维看直接因果，第二层思维追问「大家都知道了会怎样」——预期已计入价格，超额收益来自与共识不同且正确的判断",
+      "applicable_scenarios": [
+        "财报公布前比较个人盈利预测与价格隐含预期",
+        "进入热门行业前推演同行集中扩产对利润的影响"
+      ],
+      "questions": [
+        "我的结论和共识一样吗？如果一样，机会还剩多少？共识错在哪？"
+      ],
+      "limitations": [
+        "提出不同判断后，还要说明共识遗漏了什么，以及当前价格是否已反映这项差异。"
+      ],
+      "related_models": [
+        "finance.reflexivity",
+        "investing.contrarian-investing"
+      ],
+      "source": {
+        "file": "references/03-philosophy-and-praxis.md",
+        "line": 105,
+        "label": "第二层思维（霍华德·马克斯）"
+      }
+    },
+    {
+      "id": "investing.contrarian-investing",
+      "name": "逆向投资",
+      "discipline": "投资大师思维模型",
+      "description": "最大机会出现在极度悲观时，最大风险潜伏在极度乐观时；他人恐慌时贪婪，他人贪婪时恐慌",
+      "applicable_scenarios": [
+        "同行业股票遭集中抛售时区分短期恐慌与永久性损失",
+        "市场追捧新技术时检验估值依赖的增长假设"
+      ],
+      "questions": [
+        "当前情绪是极端悲观还是极端乐观？价格里计入了多少恐惧/贪婪？"
+      ],
+      "limitations": [
+        "先独立估算价格偏离价值的幅度，别仅因市场情绪极端就逆向交易。"
+      ],
+      "related_models": [
+        "investing.second-level-thinking",
+        "finance.cycles"
+      ],
+      "source": {
+        "file": "references/03-philosophy-and-praxis.md",
+        "line": 107,
+        "label": "逆向投资（邓普顿/马克斯）"
+      }
+    },
+    {
+      "id": "investing.long-term-compounding",
+      "name": "长期主义与复利",
+      "discipline": "投资大师思维模型",
+      "description": "时间与再投入让微小优势指数级放大；复利的敌人是中断（重大亏损、频繁换道）",
+      "applicable_scenarios": [
+        "评估企业留存利润再投资的长期回报",
+        "比较持续积累专业技能与频繁换行的长期收益"
+      ],
+      "questions": [
+        "这件事做十年会累积成什么？什么会让我的复利中断？"
+      ],
+      "limitations": [
+        "定期核对新增投入的回报，原有优势消失时应重新评估继续持有的理由。"
+      ],
+      "related_models": [
+        "functions.exponential-growth-and-compounding",
+        "economics.sunk-cost"
+      ],
+      "source": {
+        "file": "references/03-philosophy-and-praxis.md",
+        "line": 109,
+        "label": "长期主义与复利"
+      }
+    },
+    {
+      "id": "investing.munger-checklist",
+      "name": "芒格检查清单",
+      "discipline": "投资大师思维模型",
+      "description": "决策前系统过一遍常见误判心理与跨学科模型清单，用流程对抗大脑的天然缺陷",
+      "applicable_scenarios": [
+        "并购表决前检查提案人的奖金安排与利益冲突",
+        "追加投资前寻找团队因既有投入而忽略的反证"
+      ],
+      "questions": [
+        "激励、嫉妒、确认偏误、沉没成本……这个决定里哪些心理偏差在起作用？"
+      ],
+      "limitations": [
+        "对可能改变决定的偏差逐项记录证据和应对措施，避免勾完清单就默认风险已解除。"
+      ],
+      "related_models": [
+        "economics.incentives",
+        "cognition.confirmation-bias"
+      ],
+      "source": {
+        "file": "references/03-philosophy-and-praxis.md",
+        "line": 111,
+        "label": "芒格检查清单（查理·芒格）"
+      }
+    },
+    {
+      "id": "self-management.gtd",
+      "name": "GTD",
+      "discipline": "自我管理",
+      "description": "捕获→厘清→组织→回顾→执行；把大脑从「记事情」中解放出来只做「想事情」",
+      "applicable_scenarios": [
+        "把分散在邮件和聊天里的承诺汇总成待办",
+        "每周梳理并行项目中等待他人回复的事项"
+      ],
+      "questions": [
+        "我脑子里还挂着多少未捕获的事？每件悬而未决之事的『下一步行动』具体是什么？"
+      ],
+      "limitations": [
+        "回顾清单时为每个可推进的项目明确下一步动作，避免反复整理却没有执行。"
+      ],
+      "related_models": [
+        "self-management.two-minute-rule",
+        "praxis.from-models-to-action"
+      ],
+      "source": {
+        "file": "references/03-philosophy-and-praxis.md",
+        "line": 135,
+        "label": "GTD（戴维·艾伦）"
+      }
+    },
+    {
+      "id": "self-management.habit-loop",
+      "name": "习惯回路",
+      "discipline": "自我管理",
+      "description": "暗示→惯常行为→奖赏；改变习惯不是消灭回路，而是保留暗示与奖赏、替换中间的惯常行为",
+      "applicable_scenarios": [
+        "寻找工作遇阻时替代刷手机的短暂放松方式",
+        "把晚饭后收拾餐桌设为散步的固定提示"
+      ],
+      "questions": [
+        "这个坏习惯的暗示和奖赏是什么？哪个替代行为能给同样的奖赏？"
+      ],
+      "limitations": [
+        "先确认旧习惯带来的实际奖赏，再检验替代行为能否满足同一需求。"
+      ],
+      "related_models": [
+        "neuroscience.dopamine-reward-circuit",
+        "self-management.two-minute-rule"
+      ],
+      "source": {
+        "file": "references/03-philosophy-and-praxis.md",
+        "line": 137,
+        "label": "习惯回路（杜希格）"
+      }
+    },
+    {
+      "id": "self-management.backward-planning",
+      "name": "目标倒推",
+      "discipline": "自我管理",
+      "description": "从期望的终点状态反向推导各阶段里程碑与当下该做的事",
+      "applicable_scenarios": [
+        "从申请截止日倒排作品集制作和评审时间",
+        "从产品上线验收条件反推本周开发任务"
+      ],
+      "questions": [
+        "三年后要的结局是什么？倒推回来，今年、本季度、本周必须完成什么？"
+      ],
+      "limitations": [
+        "给关键依赖留出缓冲，一旦前置条件变化就重新安排里程碑。"
+      ],
+      "related_models": [
+        "engineering.modularity",
+        "systems.time-delays"
+      ],
+      "source": {
+        "file": "references/03-philosophy-and-praxis.md",
+        "line": 139,
+        "label": "目标倒推（以终为始）"
+      }
+    },
+    {
+      "id": "self-management.first-things-first",
+      "name": "要事第一",
+      "discipline": "自我管理",
+      "description": "按重要/紧急分四象限，把固定时间块优先投给「重要不紧急」——它在事前消除危机",
+      "applicable_scenarios": [
+        "在会议密集的工作周为长期研究保留整段时间",
+        "在日常故障处理之外安排预防性维护"
+      ],
+      "questions": [
+        "我的日程是被紧急事项驱动，还是被重要事项牵引？本周给第二象限留了几块完整时间？"
+      ],
+      "limitations": [
+        "先核实延迟处理的实际后果，紧急且损失重大的事项仍须优先处理。"
+      ],
+      "related_models": [
+        "economics.opportunity-cost",
+        "self-management.backward-planning"
+      ],
+      "source": {
+        "file": "references/03-philosophy-and-praxis.md",
+        "line": 141,
+        "label": "要事第一（柯维，补充）"
+      }
+    },
+    {
+      "id": "self-management.energy-management",
+      "name": "精力管理",
+      "discipline": "自我管理",
+      "description": "管理的对象是精力而非时间；体能、情绪、注意力和意义感四个维度决定单位时间产出",
+      "applicable_scenarios": [
+        "根据注意力高峰调整写作与例会时段",
+        "为连续高强度客户沟通安排恢复时间"
+      ],
+      "questions": [
+        "我一天的精力高峰在何时？最难的任务排在了高峰还是低谷？"
+      ],
+      "limitations": [
+        "休息后仍难投入时，检查情绪消耗和任务意义感，避免只靠延长睡眠解决。"
+      ],
+      "related_models": [
+        "physiology.circadian-rhythm",
+        "physiology.supercompensation"
+      ],
+      "source": {
+        "file": "references/03-philosophy-and-praxis.md",
+        "line": 143,
+        "label": "精力管理"
+      }
+    },
+    {
+      "id": "self-management.two-minute-rule",
+      "name": "两分钟法则",
+      "discipline": "自我管理",
+      "description": "能在两分钟内做完的事立即做；新习惯从两分钟的微缩版开始",
+      "applicable_scenarios": [
+        "集中处理收件箱时顺手确认会议时间",
+        "把每天阅读的起步动作缩减为读一页书"
+      ],
+      "questions": [
+        "哪些事现在顺手就能清掉？这个新习惯能否缩到两分钟版本先跑起来？"
+      ],
+      "limitations": [
+        "专注工作时先记下临时琐事，留到集中清理时再判断能否立即做完。"
+      ],
+      "related_models": [
+        "self-management.gtd",
+        "neuroscience.flow"
+      ],
+      "source": {
+        "file": "references/03-philosophy-and-praxis.md",
+        "line": 145,
+        "label": "两分钟法则"
+      }
+    },
+    {
+      "id": "self-management.flow",
+      "name": "心流",
+      "discipline": "自我管理",
+      "description": "挑战与技能匹配、目标清晰、反馈即时时进入的最优体验状态，是深度产出的引擎",
+      "applicable_scenarios": [
+        "为编程练习设置难度递进且能即时测试的小目标",
+        "将长篇写作拆成有明确完成标准的专注时段"
+      ],
+      "questions": [
+        "这项任务的挑战度与我的技能匹配吗？目标和即时反馈是否明确？"
+      ],
+      "limitations": [
+        "沉浸感无法证明工作方向正确，结束后仍要按预定标准检查产出。"
+      ],
+      "related_models": [
+        "neuroscience.deliberate-practice",
+        "psychology.flow"
+      ],
+      "source": {
+        "file": "references/03-philosophy-and-praxis.md",
+        "line": 147,
+        "label": "心流（契克森米哈赖，补充）"
+      }
+    },
+    {
+      "id": "self-management.after-action-review",
+      "name": "复盘机制",
+      "discipline": "自我管理",
+      "description": "回顾目标→评估结果→分析原因→总结规律，把每次行动转化为经验资产",
+      "applicable_scenarios": [
+        "项目延期后逐项核对原计划与实际耗时",
+        "活动结束后找出下次可重复验证的招募做法"
+      ],
+      "questions": [
+        "预期与实际的差距是什么？哪些因素可复用、哪些必须改？下次的验证动作是什么？"
+      ],
+      "limitations": [
+        "先还原当时可获得的信息，再区分决策质量与偶然结果，避免凭成败追责。"
+      ],
+      "related_models": [
+        "practice.knowledge-and-action-cycle",
+        "history.whig-history-critique"
+      ],
+      "source": {
+        "file": "references/03-philosophy-and-praxis.md",
+        "line": 149,
+        "label": "复盘机制（AAR）"
+      }
+    },
+    {
+      "id": "praxis.single-model-trap",
+      "name": "单一模型陷阱",
+      "discipline": "回到真实世界",
+      "description": "手里只有锤子，看什么都像钉子；单一学科的模型会把复杂现实削足适履",
+      "applicable_scenarios": [
+        "检查员工离职分析是否只考虑了薪酬",
+        "排查把销量下滑一概归因于广告投放的盲点"
+      ],
+      "questions": [
+        "我是不是又在用最熟的那个模型套一切？换一个学科视角，问题会长成什么样？"
+      ],
+      "limitations": [
+        "补充视角时要求它解释原模型遗漏的现象，避免堆砌结论相同的模型。"
+      ],
+      "related_models": [
+        "cognition.confirmation-bias",
+        "history.multiple-causation"
+      ],
+      "source": {
+        "file": "references/03-philosophy-and-praxis.md",
+        "line": 173,
+        "label": "单一模型陷阱（锤子综合征，芒格）"
+      }
+    },
+    {
+      "id": "praxis.interdisciplinary-cross-validation",
+      "name": "跨学科交叉验证",
+      "discipline": "回到真实世界",
+      "description": "同一问题用两个以上不同学科的模型独立分析，结论相互印证才可信，相互矛盾处正是认知富矿",
+      "applicable_scenarios": [
+        "从现金流和家庭分工分别评估异地跳槽方案",
+        "比较定价分析与用户访谈对续费下降的解释"
+      ],
+      "questions": [
+        "经济学、心理学、系统论分别怎么看这件事？三个结论的交集与冲突点各是什么？"
+      ],
+      "limitations": [
+        "先独立推导各自结论，再核对是否依赖同一假设或数据源，避免把重复引用当成多重证据。"
+      ],
+      "related_models": [
+        "praxis.single-model-trap",
+        "modern-philosophy.falsifiability"
+      ],
+      "source": {
+        "file": "references/03-philosophy-and-praxis.md",
+        "line": 175,
+        "label": "跨学科交叉验证"
+      }
+    },
+    {
+      "id": "praxis.from-models-to-action",
+      "name": "从模型到行动",
+      "discipline": "回到真实世界",
+      "description": "模型的价值以行动改变为终点；分析必须收敛为「谁在什么时间做什么、如何验证」",
+      "applicable_scenarios": [
+        "为候选店址的客流实测指定负责人和截止日",
+        "转行前试做一项典型任务以检验岗位匹配度"
+      ],
+      "questions": [
+        "这套分析改变了哪个具体决策？下一步最小可验证动作是什么？"
+      ],
+      "limitations": [
+        "执行前写明哪种结果会改变决定，避免用完成任务代替验证假设。"
+      ],
+      "related_models": [
+        "practice.unity-of-knowledge-and-action",
+        "engineering.mvp-iteration"
+      ],
+      "source": {
+        "file": "references/03-philosophy-and-praxis.md",
+        "line": 177,
+        "label": "从模型到行动"
+      }
+    },
+    {
+      "id": "praxis.lollapalooza-effect",
+      "name": "lollapalooza效应",
+      "discipline": "回到真实世界",
+      "description": "多种心理偏差与模型同向叠加时产生极端非线性后果——好得离谱或坏得离谱",
+      "applicable_scenarios": [
+        "分析杠杆买入、价格上涨和跟风交易如何相互放大",
+        "排查限时优惠、好友推荐和销量排行叠加引发的抢购"
+      ],
+      "questions": [
+        "此刻有几个力量正指向同一方向？叠加放大后的极端情形我准备好了吗？"
+      ],
+      "limitations": [
+        "逐项说明各因素如何相互强化，仅列出多个并存因素无法证明放大效应。"
+      ],
+      "related_models": [
+        "systems.feedback-loops",
+        "finance.reflexivity"
+      ],
+      "source": {
+        "file": "references/03-philosophy-and-praxis.md",
+        "line": 179,
+        "label": "lollapalooza效应（芒格，补充）"
+      }
+    },
+    {
+      "id": "praxis.map-is-not-the-territory",
+      "name": "地图不是疆域",
+      "discipline": "回到真实世界",
+      "description": "模型是对现实的简化表征，永远不等于现实本身；当地图与疆域冲突，以疆域为准",
+      "applicable_scenarios": [
+        "客服满意度上升但投诉增多时核对问卷覆盖人群",
+        "预测库存充足却频繁缺货时核查各门店的实际分布"
+      ],
+      "questions": [
+        "现实里的哪个细节和我的模型对不上？我该修正现实还是修正模型？"
+      ],
+      "limitations": [
+        "发现现场与模型冲突时先核实观测口径，再修正失效的假设，避免凭单个特例否定整个模型。"
+      ],
+      "related_models": [
+        "modern-philosophy.back-to-the-things-themselves",
+        "systems.boundaries"
+      ],
+      "source": {
+        "file": "references/03-philosophy-and-praxis.md",
+        "line": 181,
+        "label": "地图不是疆域（科日布斯基，补充）"
+      }
+    }
+  ]
+}

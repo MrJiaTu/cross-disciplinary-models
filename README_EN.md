@@ -48,6 +48,19 @@ node bin/cdm.js --recommend "Should I quit my job to launch a startup?"
 
 The offline matcher uses Chinese and English keywords across 12 topics to suggest 3–6 models from distinct modules. It combines relevant topics and falls back to general questions when no topic matches. Each suggestion includes the original Chinese question and its source file and line. Use those questions to examine your evidence before making a decision. Pass `-` to read from standard input and keep sensitive questions out of shell history.
 
+## Structured model library in v1.6
+
+[189 entries in JSON](data/models.json) · [JSON Schema](data/models.schema.json) · [Field guide and Python example (Chinese)](data/README.md)
+
+```bash
+node bin/cdm.js --model economics.opportunity-cost
+node bin/cdm.js --models
+```
+
+The first command returns a single record. The second prints the full library as JSON. Recommendations include the same stable IDs. Each entry preserves the original principle, question, discipline and source location. Editors added two application scenarios, a limitation and two related model IDs per entry. A name may have several distinct IDs across disciplines. For example, flow appears in neuroscience, psychology and self-management.
+
+When evaluating an answer about leaving work for graduate school, check whether it uses the best feasible alternative for opportunity cost. Adding up salaries from mutually exclusive jobs would overstate the loss. This gives reviewers a concrete error to look for across different AI systems.
+
 ## Explore the interactive map
 
 ```bash
@@ -167,7 +180,7 @@ npx github:MrJiaTu/cross-disciplinary-models --tool <host>
 <details>
 <summary><strong>Agents that can read files (Claude Code / Codex / Cursor / Windsurf / Cline / Gemini CLI / Qoder / Copilot)</strong></summary>
 
-The installer places `SKILL.md`, `AGENTS.md`, `references/` and `prompts/` into that host's skill or rules directory, plus a thin adapter whose only job is to trigger the skill and point at the files. The model library loads through progressive disclosure, so it never lands in context all at once. The only mandatory read per analysis is `references/00-three-methodologies.md` (about 6.8k characters).
+The installer places `SKILL.md`, `AGENTS.md`, `references/`, `prompts/` and both `data/*.json` files into that host's skill or rules directory, plus a thin adapter whose only job is to trigger the skill and point at the files. The model library loads through progressive disclosure, so it never lands in context all at once. The only mandatory read per analysis is `references/00-three-methodologies.md` (about 6.8k characters).
 
 Claude Code can also be installed by hand:
 
@@ -194,7 +207,8 @@ node bin/cdm.js --print          # dumps the lite prompt to stdout
 
 ```bash
 node bin/cdm.js --stats          # modules, entries and deduplicated model count per file
-npm run check                    # verify lite model ownership, README counts and links
+npm run build:models             # rebuild JSON after editing references/ or metadata/
+npm run check                    # verify data, model ownership, README counts and links
 npm test                         # also test output validation and installation paths
 ```
 

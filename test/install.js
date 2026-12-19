@@ -24,6 +24,10 @@ function checkFiles(dir, base, rule, global) {
   const folder = path.join(base, skill);
   const pointer = (global ? path.join(dir, folder) : folder).split(path.sep).join('/');
   const text = rule && fs.readFileSync(path.join(dir, rule), 'utf8');
+  for (const name of ['models.json', 'models.schema.json']) {
+    assert.deepStrictEqual(fs.readFileSync(path.join(dir, folder, 'data', name)),
+      fs.readFileSync(path.join(root, 'data', name)));
+  }
   for (const file of files) {
     const ref = pointer + '/' + file;
     if (rule) assert.ok(text.includes('`' + ref + '`'), rule + ' missing ' + ref);

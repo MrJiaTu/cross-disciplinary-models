@@ -1,0 +1,275 @@
+[
+  {
+    "id": "ancient-philosophy.reversal",
+    "label": "古代哲学·反者道之动",
+    "applicable_scenarios": ["判断持续降价何时会因服务缩水而流失客户", "识别加班开始拖慢交付的信号"],
+    "limitations": ["仅凭趋势持续时间无法判断反转时点，先找出促使趋势掉头的机制和可观察信号。"],
+    "related": ["矛盾论·矛盾双方的转化条件", "函数思维·极值与拐点"]
+  },
+  {
+    "id": "ancient-philosophy.wu-wei",
+    "label": "古代哲学·无为",
+    "applicable_scenarios": ["精简成熟团队的逐级审批", "判断社区成员之间的分歧是否需要管理员介入"],
+    "limitations": ["减少干预前先约定观察指标和介入条件，风险越界时及时行动。"],
+    "related": ["复杂性科学·自组织", "系统论·系统杠杆点"]
+  },
+  {
+    "id": "ancient-philosophy.strength-in-flexibility",
+    "label": "古代哲学·柔弱胜刚强",
+    "applicable_scenarios": ["为订单波动大的工厂设计弹性排班", "在交期谈判中用分批交付化解僵局"],
+    "limitations": ["先划清安全和质量底线，再决定哪些条款或流程可以随情况调整。"],
+    "related": ["工程学·鲁棒性", "矛盾论·对抗性矛盾与非对抗性矛盾"]
+  },
+  {
+    "id": "ancient-philosophy.supreme-good-like-water",
+    "label": "古代哲学·上善若水",
+    "applicable_scenarios": ["新团队通过维护共用工具赢得协作机会", "从同行忽略的售后需求寻找市场切入点"],
+    "limitations": ["长期承担无人愿做的工作前，确认受益方的实际需求和自己能承担的成本。"],
+    "related": ["社会网络学·结构洞", "经济学·比较优势"]
+  },
+  {
+    "id": "ancient-philosophy.doctrine-of-the-mean",
+    "label": "古代哲学·中庸",
+    "applicable_scenarios": ["按故障损失与交付成本设定测试深度", "随新员工的熟练程度调整指导频率"],
+    "limitations": ["分别估算做得过多和不足的代价，别直接取两个方案的平均值。"],
+    "related": ["工程学·约束与权衡", "经济学·边际分析"]
+  },
+  {
+    "id": "ancient-philosophy.self-cultivation",
+    "label": "古代哲学·修齐治平",
+    "applicable_scenarios": ["主管先改进自己的反馈方式再推广团队规范", "从家庭垃圾分类试行经验出发组织社区活动"],
+    "limitations": ["把小范围经验推广到更大群体前，重新核对参与者的权限、资源和动机。"],
+    "related": ["古代哲学·控制二分法", "矛盾论·矛盾的特殊性"]
+  },
+  {
+    "id": "ancient-philosophy.dichotomy-of-control",
+    "label": "古代哲学·控制二分法",
+    "applicable_scenarios": ["等待录用结果期间安排后续求职行动", "供应商延期时区分可自行调整和需要协商的事项"],
+    "limitations": ["对无法单方面决定的结果，仍要列出可通过沟通或协作影响的环节。"],
+    "related": ["古代哲学·消极想象", "系统论·系统杠杆点"]
+  },
+  {
+    "id": "ancient-philosophy.negative-visualization",
+    "label": "古代哲学·消极想象",
+    "applicable_scenarios": ["辞职前推演求职周期超出预期时的生活安排", "重要演示前预演设备失灵时的替代方案"],
+    "limitations": ["把最坏情形转成应对步骤和启动条件后停止推演，避免反复想象损失加重焦虑。"],
+    "related": ["工程学·故障模式分析", "工程学·冗余设计"]
+  },
+  {
+    "id": "ancient-philosophy.impermanence",
+    "label": "古代哲学·无常",
+    "applicable_scenarios": ["旺季扩招前检查需求能否延续", "连续求职受挫后重新审视岗位供给的变化"],
+    "limitations": ["承认现状会变化并不能推断何时好转，应给等待设定复查日期。"],
+    "related": ["古代哲学·反者道之动", "金融学·周期"]
+  },
+  {
+    "id": "ancient-philosophy.dependent-origination",
+    "label": "古代哲学·缘起性空",
+    "applicable_scenarios": ["拆解门店业绩对选址、客群与店长经验的依赖", "评估平台补贴撤销后商家能否留住客户"],
+    "limitations": ["列出同时存在的条件后，还需逐项检验移除它们会怎样，避免把巧合当成必要条件。"],
+    "related": ["系统论·要素-连接-目标", "概率统计·相关≠因果"]
+  },
+  {
+    "id": "ancient-philosophy.four-noble-truths",
+    "label": "古代哲学·四圣谛",
+    "applicable_scenarios": ["追查反复返工的原因并制定改进步骤", "梳理家庭分工冲突并约定可接受的改变"],
+    "limitations": ["先让受影响的人说明问题缓解后应有的变化，再检验解决路径是否针对真实成因。"],
+    "related": ["矛盾论·主要矛盾与次要矛盾", "回到真实世界·从模型到行动"]
+  },
+  {
+    "id": "modern-philosophy.existence-precedes-essence",
+    "label": "现代哲学·存在先于本质",
+    "applicable_scenarios": ["因自认内向而犹豫是否尝试带团队", "转行前通过短期项目检验对自身能力的判断"],
+    "limitations": ["尝试新身份时先明确对现有合作者的承诺和交接责任。"],
+    "related": ["心理学·成长型思维", "现代哲学·自我塑造"]
+  },
+  {
+    "id": "modern-philosophy.self-creation",
+    "label": "现代哲学·自我塑造",
+    "applicable_scenarios": ["在家人期待与个人兴趣之间选择专业", "决定是否接受与个人职业志向冲突的晋升"],
+    "limitations": ["先写下自己愿意承担的代价，避免仅为反对他人而做相反的选择。"],
+    "related": ["心理学·自我决定论", "经济学·机会成本"]
+  },
+  {
+    "id": "modern-philosophy.absurdity-and-revolt",
+    "label": "现代哲学·荒诞与反抗",
+    "applicable_scenarios": ["长期项目被取消后重新选择值得继续的工作", "创作长期无人回应时寻找继续创作的个人理由"],
+    "limitations": ["把愿意坚持的价值和当前做法分开，后者持续造成伤害时应允许改变或退出。"],
+    "related": ["现代哲学·自我塑造", "经济学·沉没成本"]
+  },
+  {
+    "id": "modern-philosophy.pragmatic-theory-of-truth",
+    "label": "现代哲学·效果即真理",
+    "applicable_scenarios": ["用独立上岗表现比较两套培训方法", "把管理理念之争转成可观察的协作结果差异"],
+    "limitations": ["评估实际效果时同时检查长期代价和受影响群体，短期见效不能证明做法正当。"],
+    "related": ["实践论·实践是检验真理的唯一标准", "经济学·外部性"]
+  },
+  {
+    "id": "modern-philosophy.back-to-the-things-themselves",
+    "label": "现代哲学·回到事情本身",
+    "applicable_scenarios": ["观察用户在付款前停下的具体操作", "核对客服工单原文与管理层投诉摘要的差异"],
+    "limitations": ["先分开记录所见现象和个人解释，再用更多样本检验解释能否成立。"],
+    "related": ["人类学·田野调查/参与观察", "实践论·没有调查就没有发言权"]
+  },
+  {
+    "id": "modern-philosophy.falsifiability",
+    "label": "现代哲学·可证伪性",
+    "applicable_scenarios": ["试销前约定哪些结果会推翻付费需求假设", "检查行业预测是否给出了可核对的期限和失败条件"],
+    "limitations": ["检验概率预测要考察一组可比事件的结果，单次落空通常不足以推翻预测方法。"],
+    "related": ["概率统计·贝叶斯更新", "认知心理学·确认偏误"]
+  },
+  {
+    "id": "modern-philosophy.paradigm-shift",
+    "label": "现代哲学·范式与范式转移",
+    "applicable_scenarios": ["判断反复出现的实验异常是否要求重审理论前提", "新商业模式兴起时检查旧行业指标遗漏的价值来源"],
+    "limitations": ["先排除测量错误和局部参数失准，再判断新框架能否同时解释既有事实与反复出现的异常。"],
+    "related": ["现代哲学·可证伪性", "回到真实世界·地图不是疆域"]
+  },
+  {
+    "id": "investing.margin-of-safety",
+    "label": "投资大师思维模型·安全边际",
+    "applicable_scenarios": ["下调盈利预期后检验买入价是否仍有折让", "收购门店前按保守现金流估算可接受报价"],
+    "limitations": ["用保守估计的内在价值衡量折让，不能用相对历史高价的跌幅代替。"],
+    "related": ["金融学·时间价值与贴现", "会计学·现金流为王"]
+  },
+  {
+    "id": "investing.mr-market",
+    "label": "投资大师思维模型·市场先生",
+    "applicable_scenarios": ["股价因消息剧烈波动时重估经营前景", "收到差异悬殊的股权报价时确定谈判底价"],
+    "limitations": ["把报价变化归因于情绪之前，先查是否出现改变现金流或偿债能力的新信息。"],
+    "related": ["投资大师思维模型·安全边际", "信息论·信噪比"]
+  },
+  {
+    "id": "investing.circle-of-competence",
+    "label": "投资大师思维模型·能力圈",
+    "applicable_scenarios": ["投资常用品牌前检验自己能否解释其盈利来源", "跨行创业前划分可独立判断和需要请教的事项"],
+    "limitations": ["用能否讲清关键变量和失败条件检验理解程度，圈外领域可先小规模学习验证。"],
+    "related": ["语言表达·费曼技巧", "实践论·直接经验与间接经验"]
+  },
+  {
+    "id": "investing.economic-moat",
+    "label": "投资大师思维模型·护城河",
+    "applicable_scenarios": ["评估客户更换软件供应商的迁移成本", "判断竞争对手复制低成本供应链需要哪些投入"],
+    "limitations": ["仅凭市场份额或先发时间无法确认优势持久性，还要核实对手复制或绕开优势的成本。"],
+    "related": ["复杂性科学·网络效应", "历史学·路径依赖"]
+  },
+  {
+    "id": "investing.second-level-thinking",
+    "label": "投资大师思维模型·第二层思维",
+    "applicable_scenarios": ["财报公布前比较个人盈利预测与价格隐含预期", "进入热门行业前推演同行集中扩产对利润的影响"],
+    "limitations": ["提出不同判断后，还要说明共识遗漏了什么，以及当前价格是否已反映这项差异。"],
+    "related": ["金融学·反身性", "投资大师思维模型·逆向投资"]
+  },
+  {
+    "id": "investing.contrarian-investing",
+    "label": "投资大师思维模型·逆向投资",
+    "applicable_scenarios": ["同行业股票遭集中抛售时区分短期恐慌与永久性损失", "市场追捧新技术时检验估值依赖的增长假设"],
+    "limitations": ["先独立估算价格偏离价值的幅度，别仅因市场情绪极端就逆向交易。"],
+    "related": ["投资大师思维模型·第二层思维", "金融学·周期"]
+  },
+  {
+    "id": "investing.long-term-compounding",
+    "label": "投资大师思维模型·长期主义与复利",
+    "applicable_scenarios": ["评估企业留存利润再投资的长期回报", "比较持续积累专业技能与频繁换行的长期收益"],
+    "limitations": ["定期核对新增投入的回报，原有优势消失时应重新评估继续持有的理由。"],
+    "related": ["函数思维·指数与复利", "经济学·沉没成本"]
+  },
+  {
+    "id": "investing.munger-checklist",
+    "label": "投资大师思维模型·芒格检查清单",
+    "applicable_scenarios": ["并购表决前检查提案人的奖金安排与利益冲突", "追加投资前寻找团队因既有投入而忽略的反证"],
+    "limitations": ["对可能改变决定的偏差逐项记录证据和应对措施，避免勾完清单就默认风险已解除。"],
+    "related": ["经济学·激励机制", "认知心理学·确认偏误"]
+  },
+  {
+    "id": "self-management.gtd",
+    "label": "自我管理·GTD",
+    "applicable_scenarios": ["把分散在邮件和聊天里的承诺汇总成待办", "每周梳理并行项目中等待他人回复的事项"],
+    "limitations": ["回顾清单时为每个可推进的项目明确下一步动作，避免反复整理却没有执行。"],
+    "related": ["自我管理·两分钟法则", "回到真实世界·从模型到行动"]
+  },
+  {
+    "id": "self-management.habit-loop",
+    "label": "自我管理·习惯回路",
+    "applicable_scenarios": ["寻找工作遇阻时替代刷手机的短暂放松方式", "把晚饭后收拾餐桌设为散步的固定提示"],
+    "limitations": ["先确认旧习惯带来的实际奖赏，再检验替代行为能否满足同一需求。"],
+    "related": ["脑科学·多巴胺奖赏回路", "自我管理·两分钟法则"]
+  },
+  {
+    "id": "self-management.backward-planning",
+    "label": "自我管理·目标倒推",
+    "applicable_scenarios": ["从申请截止日倒排作品集制作和评审时间", "从产品上线验收条件反推本周开发任务"],
+    "limitations": ["给关键依赖留出缓冲，一旦前置条件变化就重新安排里程碑。"],
+    "related": ["工程学·分解与模块化", "系统论·时间延迟"]
+  },
+  {
+    "id": "self-management.first-things-first",
+    "label": "自我管理·要事第一",
+    "applicable_scenarios": ["在会议密集的工作周为长期研究保留整段时间", "在日常故障处理之外安排预防性维护"],
+    "limitations": ["先核实延迟处理的实际后果，紧急且损失重大的事项仍须优先处理。"],
+    "related": ["经济学·机会成本", "自我管理·目标倒推"]
+  },
+  {
+    "id": "self-management.energy-management",
+    "label": "自我管理·精力管理",
+    "applicable_scenarios": ["根据注意力高峰调整写作与例会时段", "为连续高强度客户沟通安排恢复时间"],
+    "limitations": ["休息后仍难投入时，检查情绪消耗和任务意义感，避免只靠延长睡眠解决。"],
+    "related": ["生理学·昼夜节律", "生理学·应激与超量恢复"]
+  },
+  {
+    "id": "self-management.two-minute-rule",
+    "label": "自我管理·两分钟法则",
+    "applicable_scenarios": ["集中处理收件箱时顺手确认会议时间", "把每天阅读的起步动作缩减为读一页书"],
+    "limitations": ["专注工作时先记下临时琐事，留到集中清理时再判断能否立即做完。"],
+    "related": ["自我管理·GTD", "脑科学·心流"]
+  },
+  {
+    "id": "self-management.flow",
+    "label": "自我管理·心流",
+    "applicable_scenarios": ["为编程练习设置难度递进且能即时测试的小目标", "将长篇写作拆成有明确完成标准的专注时段"],
+    "limitations": ["沉浸感无法证明工作方向正确，结束后仍要按预定标准检查产出。"],
+    "related": ["脑科学·刻意练习", "心理学·心流"]
+  },
+  {
+    "id": "self-management.after-action-review",
+    "label": "自我管理·复盘机制",
+    "applicable_scenarios": ["项目延期后逐项核对原计划与实际耗时", "活动结束后找出下次可重复验证的招募做法"],
+    "limitations": ["先还原当时可获得的信息，再区分决策质量与偶然结果，避免凭成败追责。"],
+    "related": ["实践论·实践-认识-再实践-再认识", "历史学·辉格史观批判"]
+  },
+  {
+    "id": "praxis.single-model-trap",
+    "label": "回到真实世界·单一模型陷阱",
+    "applicable_scenarios": ["检查员工离职分析是否只考虑了薪酬", "排查把销量下滑一概归因于广告投放的盲点"],
+    "limitations": ["补充视角时要求它解释原模型遗漏的现象，避免堆砌结论相同的模型。"],
+    "related": ["认知心理学·确认偏误", "历史学·多重因果"]
+  },
+  {
+    "id": "praxis.interdisciplinary-cross-validation",
+    "label": "回到真实世界·跨学科交叉验证",
+    "applicable_scenarios": ["从现金流和家庭分工分别评估异地跳槽方案", "比较定价分析与用户访谈对续费下降的解释"],
+    "limitations": ["先独立推导各自结论，再核对是否依赖同一假设或数据源，避免把重复引用当成多重证据。"],
+    "related": ["回到真实世界·单一模型陷阱", "现代哲学·可证伪性"]
+  },
+  {
+    "id": "praxis.from-models-to-action",
+    "label": "回到真实世界·从模型到行动",
+    "applicable_scenarios": ["为候选店址的客流实测指定负责人和截止日", "转行前试做一项典型任务以检验岗位匹配度"],
+    "limitations": ["执行前写明哪种结果会改变决定，避免用完成任务代替验证假设。"],
+    "related": ["实践论·知行合一", "工程学·MVP与快速迭代"]
+  },
+  {
+    "id": "praxis.lollapalooza-effect",
+    "label": "回到真实世界·lollapalooza效应",
+    "applicable_scenarios": ["分析杠杆买入、价格上涨和跟风交易如何相互放大", "排查限时优惠、好友推荐和销量排行叠加引发的抢购"],
+    "limitations": ["逐项说明各因素如何相互强化，仅列出多个并存因素无法证明放大效应。"],
+    "related": ["系统论·正/负反馈回路", "金融学·反身性"]
+  },
+  {
+    "id": "praxis.map-is-not-the-territory",
+    "label": "回到真实世界·地图不是疆域",
+    "applicable_scenarios": ["客服满意度上升但投诉增多时核对问卷覆盖人群", "预测库存充足却频繁缺货时核查各门店的实际分布"],
+    "limitations": ["发现现场与模型冲突时先核实观测口径，再修正失效的假设，避免凭单个特例否定整个模型。"],
+    "related": ["现代哲学·回到事情本身", "系统论·系统边界"]
+  }
+]
