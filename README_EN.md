@@ -6,7 +6,7 @@
 [![Models](https://img.shields.io/badge/mental%20models-189-blue)](references/)
 [![Disciplines](https://img.shields.io/badge/disciplines-25%2B-green)](references/)
 
-> An agent skill that turns AI "analysis" from correct-sounding platitudes into verifiable judgment — using core mental models from 25+ disciplines plus three classic methodologies: *On Contradiction* (矛盾论), *Das Kapital* (资本论), and *On Practice* (实践论).
+> An agent skill for examining a decision from several disciplines. Each report spells out what to do, when to review it, and what evidence would change the recommendation.
 
 The framework spans 25+ disciplines — natural sciences (entropy & thermodynamics, systems theory, engineering, function thinking, complexity science, probability & statistics, information theory, brain science, physiology), social sciences & business (cognitive psychology, social network science, finance, psychology, language & expression, economics, anthropology, marketing, history, accounting), and philosophy & practice (ancient philosophy, modern philosophy, investment masters, self-management, back to the real world) — organized as one workflow: **locate the principal contradiction → cross-examine with multiple disciplines → dissect the interest structure → close the loop through practice**.
 
@@ -28,7 +28,7 @@ Same question: *"I'm 24, two years into my job, 100k in savings, no debt. I want
 >
 > **Where this analysis could be wrong**: **"a home is a hard precondition for marriage"** — if your partner or their family does not require one, the rigidity of "owning a home" collapses and the centre of gravity shifts to living and skills… **(this is the premise that most affects everything else)**
 
-Three of the four gaps listed above are closed here: assumptions stated up front, missing data turned into verification tasks, five unverified premises admitted at the end. **The fourth one failed** — its review checkpoints were written as "the month I turn 30", "after two full years" rather than calendar dates. That defect was written back into `SKILL.md` as a hard rule and the re-run follows it verbatim (see the 规则加固 section of [CHANGELOG.md](CHANGELOG.md)). **This is more trustworthy than a flawless demo**: the defect, the discovery and the fix are all in this repository.
+Three of the four gaps listed above are closed here: assumptions stated up front, missing data turned into verification tasks, five unverified premises admitted at the end. **The fourth one failed** — its review checkpoints were written as "the month I turn 30", "after two full years" rather than calendar dates. The [output template](SKILL.md) now requires calendar dates. The original report is unchanged. Run the check below to see which lines are missing dates.
 
 Full derivations: [Example 02 · compounding your first 100k](examples/02-first-100k-compound-plan.md)｜[Example 01 · should I quit for a cross-border side business](examples/01-quit-job-for-side-business.md) (Chinese).
 
@@ -37,6 +37,20 @@ A fifth omission: **they never audit the user's own goals.** A hard deadline lik
 All of the above has been reproduced on an independent host (Qoder + Qwen3.8-Flash, xhigh reasoning, fresh session, no prompt engineering, output unedited): [real output 01](examples/skill-output-qoder-01.md)｜[real output 02](examples/skill-output-qoder-02.md). Both runs invented essentially no model names, but both used relative dates for review checkpoints — a defect now hardened into a rule in `SKILL.md`.
 
 ---
+
+## Check a report
+
+Save a Chinese Markdown response and run these commands from the repository root. The checker runs locally without a network connection or API key.
+
+```bash
+node bin/cdm.js --check-output examples/review-demo.md          # worked example, expected to pass
+node bin/cdm.js --check-output examples/skill-output-qoder-02.md # historical run, expected to fail
+node bin/cdm.js --check-output report.md                       # your own report
+```
+
+Follow the [Chinese template example](examples/review-demo.md). The checker verifies level-two headings and their order, the baseline date, numeric confidence, and 3–6 model labels from at least three modules. Use one model per `【模块名·条目名】` label. Under `验证与对账`, include at least two list items, one per line. The first date on each line must be a valid review date (`YYYY-MM-DD`) on or after the baseline date.
+
+Pass `-` to read standard input. The command exits with 0 on success and 1 for format or read errors. Evidence, independence of perspectives, the need for a financial analysis section and the usefulness of exit criteria still require [human review](examples/README.md).
 
 ## Why This Skill Exists
 
@@ -106,6 +120,7 @@ One line (needs Node >= 14; pulled straight from GitHub, no npm publish required
 npx github:MrJiaTu/cross-disciplinary-models --tool <host>
 
 # hosts: claude | codex | cursor | windsurf | cline | gemini | qoder | copilot | generic
+# --dir      select the project root for installation and project-relative rule paths
 # --all      detect existing host config in the current directory and install for each
 # --global   install into your home directory (windsurf / cline / copilot are project-level only)
 # --dry-run  print the paths it would write
@@ -138,10 +153,12 @@ node bin/cdm.js --print          # dumps the lite prompt to stdout
 </details>
 
 <details>
-<summary><strong>Verify the numbers</strong></summary>
+<summary><strong>Verify counts and run tests</strong></summary>
 
 ```bash
 node bin/cdm.js --stats          # modules, entries and deduplicated model count per file
+npm run check                    # verify lite model ownership, README counts and links
+npm test                         # also test output validation and installation paths
 ```
 
 Both READMEs must stay in sync with this output. Re-run it after touching `references/`.

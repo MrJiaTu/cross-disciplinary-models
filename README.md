@@ -6,7 +6,7 @@
 [![Models](https://img.shields.io/badge/思维模型-189条-blue)](references/)
 [![Disciplines](https://img.shields.io/badge/学科-25+-green)](references/)
 
-> 一个 Agent 技能（Skill）：用 25+ 学科核心思维模型，加上《资本论》《矛盾论》《实践论》三大方法论，把 AI 的"分析"从正确的废话变成可验证的判断。
+> 这个 Agent 技能用多个学科分析一个决策，把建议写成能回头验证的判断。做什么、哪天检查、看到什么结果就该改主意，都写进同一份报告。
 
 知识框架覆盖 25+ 学科领域——自然科学（熵与热力学、系统论、工程学、函数思维、复杂性科学、概率统计、信息论、脑科学、生理学）、社会科学与商业（认知心理学、社会网络学、金融学、心理学、语言表达、经济学、人类学、营销学、历史学、会计学）、哲学与实践（古代哲学、现代哲学、投资大师思维、自我管理、回到真实世界），组织方式是：**矛盾论定主次 → 多学科交叉透视 → 资本论析结构 → 实践论闭环验证**。
 
@@ -28,7 +28,7 @@
 >
 > **本分析可能错在哪**：**"买房是结婚的硬前提"** —— 若你的伴侣/家庭并不要求婚房，"有房"的刚性骤降，整个资金规划重心会移向"生活与技能"……**（这是最影响全局的假设）**
 
-这一版把上面那四件事里的**三件**做对了：口径写在前面、缺的数字变成查证动作、末尾自陈 5 处未验证前提。**第四件它挂了**——对账点写的是"30 岁生日当月"、"满 2 年时"这类相对日期，而不是日历日期。该缺陷被回写为硬规则，复测输出已逐字执行（见 [CHANGELOG 的规则加固一节](CHANGELOG.md)）。**这比只贴一个完美样例可信**：缺陷、发现、修复三个环节都在仓库里。
+这一版把上面那四件事里的**三件**做对了：口径写在前面、缺的数字变成查证动作、末尾自陈 5 处未验证前提。**第四件它挂了**——对账点写的是"30 岁生日当月"、"满 2 年时"这类相对日期，而不是日历日期。我们把日历日期写进了[输出规则](SKILL.md)，也保留了这份原文。用下面的命令可以自己找到缺日期的那几行。
 
 完整推导：[样例 02 · 第一个 10 万的复利规划](examples/02-first-100k-compound-plan.md)｜[样例 01 · 要不要辞职做跨境副业](examples/01-quit-job-for-side-business.md)。
 
@@ -37,6 +37,22 @@
 上述差异已在独立宿主里实测复现（Qoder + Qwen3.8-Flash，xhigh 思考，新会话，未加提示词，原文未编辑）：[实测输出 01](examples/skill-output-qoder-01.md)｜[实测输出 02](examples/skill-output-qoder-02.md)。两份实测里模型名基本零编造，但都挂在相对日期上——该缺陷已写回 `SKILL.md` 成为硬规则。
 
 ---
+
+## 检查一份分析报告
+
+把中文回答保存成 Markdown，在仓库根目录运行。检查在本机完成，无需联网或 API 密钥。
+
+```bash
+node bin/cdm.js --check-output examples/review-demo.md          # 教学示例，预期通过
+node bin/cdm.js --check-output examples/skill-output-qoder-02.md # 历史实测，预期报错
+node bin/cdm.js --check-output report.md                       # 换成自己的报告
+```
+
+检查器按[中文示例](examples/review-demo.md)读取二级标题及顺序、基准日、数值置信度和模型标签。每个标签只写一个 `【模块名·条目名】`，共 3–6 个，至少覆盖 3 个模块。「验证与对账」至少写两条列表项，每条独占一行，首个日期是对账日（`YYYY-MM-DD`），不能早于基准日。
+
+例如，报告只写「三个月后」时，检查器会标出行号。可以改成「2027-03-19，若试用组能独立完成导入，就开放给全员。否则保留旧流程，先修复失败步骤」。
+
+用 `-` 可从标准输入读取。通过时退出码为 0，未通过或读取失败时为 1。事实依据、判断是否独立、退出条件是否可执行，以及涉钱问题是否写清利益分配，仍需[人工复核](examples/README.md)。
 
 ## 为什么做这个技能
 
@@ -103,6 +119,7 @@ AI 做分析有四个典型的翻车模式，这个技能就是为修它们而�
 npx github:MrJiaTu/cross-disciplinary-models --tool <宿主>
 
 # 宿主：claude | codex | cursor | windsurf | cline | gemini | qoder | copilot | generic
+# --dir      指定目标项目目录，规则中的项目路径以该目录为基准
 # --all      自动识别当前目录已有的宿主配置并逐个安装
 # --global   装到用户目录（windsurf / cline / copilot 仅支持项目级）
 # --dry-run  先打印会往哪些路径写
@@ -135,10 +152,12 @@ node bin/cdm.js --print          # 直接输出到终端；PowerShell 下用 --p
 </details>
 
 <details>
-<summary><strong>校验数字</strong></summary>
+<summary><strong>校验数字与运行测试</strong></summary>
 
 ```bash
 node bin/cdm.js --stats           # 各参考文件的模块数 / 条目数 / 去重后唯一模型数
+npm run check                    # 核对精简版模型归属、两份 README 计数与相对链接
+npm test                         # 另测报告格式与各宿主安装路径
 ```
 
 本 README 与 `README_EN.md` 的数字必须与该输出一致。改过 `references/` 请重跑并同步中英两份 README。

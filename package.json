@@ -33,7 +33,8 @@
     "node": ">=14"
   },
   "scripts": {
-    "check": "node bin/cdm.js --list"
+    "check": "node bin/cdm.js --check",
+    "test": "npm run check && node test/check.js && node test/output.js && node test/install.js"
   },
   "repository": {
     "type": "git",

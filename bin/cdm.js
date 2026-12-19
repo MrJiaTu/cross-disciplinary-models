@@ -17,7 +17,7 @@ const MARK_END = '<!-- END cross-disciplinary-models -->';
 const PAYLOAD = ['SKILL.md', 'AGENTS.md', 'prompts', 'references'];
 
 // ruleBody: the thin pointer written into vendor rule files.
-const RULE_BODY = [
+const ruleBody = (base, global) => [
   '# 跨学科方法通论 (cross-disciplinary-models)',
   '',
   '当用户要求「深度分析 / 多角度分析 / 系统分析 / 用思维模型分析」，或面临要不要做、怎么选、',
@@ -26,12 +26,12 @@ const RULE_BODY = [
   '',
   '不要启用：单点事实查询、纯执行类任务（写代码、改格式、翻译）、只需一个学科答案的问题。',
   '',
-  '执行方式（渐进式披露，禁止一次全读）：',
+  '执行方式（渐进式披露，禁止一次全读）。以下路径' + (global ? '为绝对路径。' : '相对于项目根目录。'),
   '',
-  '1. 读取 `SKILL.md`，严格按其五步工作流与输出模板执行。',
-  '2. 每次分析必加载 `references/00-three-methodologies.md`（资本论 / 矛盾论 / 实践论操作流程）。',
-  '3. 按 `SKILL.md` 第三步的学科路由，只读 `references/01-hard-sciences.md`、',
-  '   `references/02-society-economy-business.md`、`references/03-philosophy-and-praxis.md`',
+  '1. 读取 `' + base + '/SKILL.md`，严格按其五步工作流与输出模板执行。',
+  '2. 每次分析必加载 `' + base + '/references/00-three-methodologies.md`（资本论 / 矛盾论 / 实践论操作流程）。',
+  '3. 按第三步的学科路由，只读 `' + base + '/references/01-hard-sciences.md`、',
+  '   `' + base + '/references/02-society-economy-business.md`、`' + base + '/references/03-philosophy-and-praxis.md`',
   '   中命中的模块。',
   '',
   '红线：结论先行且带置信度；每个模型产出独立增量；财富类判断用净资产口径；预言写成条件句并',
@@ -62,7 +62,7 @@ const TOOLS = {
   },
   windsurf: {
     label: 'Windsurf',
-    payloadBase: () => null,
+    payloadBase: (global, dir) => path.join(dir, '.agents'),
     needsRuleFile: true,
     ruleFile: (global, dir) => path.join(dir, '.windsurf', 'rules', SKILL_NAME + '.md'),
     frontmatter: '---\ntrigger: model_decision\ndescription: 用户要求深度/多角度/系统分析、决策排序、复盘经验时启用\n---\n\n',
@@ -108,7 +108,7 @@ const TOOLS = {
 };
 
 function parseArgs(argv) {
-  const out = { tool: null, global: false, dir: process.cwd(), print: false, stats: false, check: false, list: false, dry: false, help: false };
+  const out = { tool: null, output: null, global: false, dir: process.cwd(), print: false, stats: false, check: false, list: false, dry: false, help: false };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--tool' || a === '-t') out.tool = argv[++i];
@@ -118,7 +118,12 @@ function parseArgs(argv) {
     else if (a === '--print' || a === '-p') out.print = true;
     else if (a === '--stats') out.stats = true;
     else if (a === '--check') out.check = true;
-    else if (a === '--list' || a === '-l') out.list = true;
+    else if (a === '--check-output') {
+      out.output = argv[++i];
+      if (!out.output || out.output.startsWith('--') || argv.length !== 2) {
+        fail('请单独使用 --check-output <文件路径> 或 --check-output -');
+      }
+    } else if (a === '--list' || a === '-l') out.list = true;
     else if (a === '--dry-run') out.dry = true;
     else if (a === '--help' || a === '-h') out.help = true;
     else if (!a.startsWith('-') && !out.tool) out.tool = a;
@@ -127,14 +132,19 @@ function parseArgs(argv) {
   return out;
 }
 
+function usage(log) {
+  log('用法：cdm --tool <' + Object.keys(TOOLS).join('|') + '> [--global] [--dir <path>] [--dry-run]');
+  log('     cdm --all          为当前目录已检测到的所有宿主安装');
+  log('     cdm --print        输出自包含精简提示词（粘贴进 ChatGPT / 豆包 / DeepSeek 等）');
+  log('     cdm --stats        统计各参考文件的模块数与模型条目数');
+  log('     cdm --check        一致性校验：cdm-lite 封闭名单 / 两份 README 计数 / 全部相对链接');
+  log('     cdm --check-output <文件路径或 ->  校验中文分析报告格式（- 表示标准输入）');
+  log('     cdm --list         列出支持的宿主');
+}
+
 function fail(msg) {
   console.error('cdm: ' + msg);
-  console.error('用法：cdm --tool <' + Object.keys(TOOLS).join('|') + '> [--global] [--dir <path>] [--dry-run]');
-  console.error('     cdm --all          为当前目录已检测到的所有宿主安装');
-  console.error('     cdm --print        输出自包含精简提示词（粘贴进 ChatGPT / 豆包 / DeepSeek 等）');
-  console.error('     cdm --stats        统计各参考文件的模块数与模型条目数');
-  console.error('     cdm --check        一致性校验：cdm-lite 封闭名单 / 两份 README 计数 / 全部相对链接');
-  console.error('     cdm --list         列出支持的宿主');
+  usage(console.error);
   process.exit(1);
 }
 
@@ -161,21 +171,20 @@ function writeFile(file, content, dry) {
   fs.writeFileSync(file, content, 'utf8');
 }
 
-function injectBlock(file, body, dry) {
-  const block = MARK_BEGIN + '\n' + body + '\n' + MARK_END + '\n';
-  let cur = '';
-  if (fs.existsSync(file)) cur = fs.readFileSync(file, 'utf8');
+function withManagedBlock(file, body) {
+  const cur = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
+  const eol = cur.includes('\r\n') ? '\r\n' : '\n';
+  const block = [MARK_BEGIN, body.replace(/\n/g, eol), MARK_END].join(eol);
   const b = cur.indexOf(MARK_BEGIN);
   const e = cur.indexOf(MARK_END);
-  let next;
-  if (b !== -1 && e !== -1) {
-    next = cur.slice(0, b) + block + cur.slice(e + MARK_END.length + 1);
-  } else if (cur.trim().length === 0) {
-    next = '# AGENTS.md\n\n' + block;
-  } else {
-    next = cur.replace(/\s*$/, '\n\n') + '\n' + block;
+  if (b === -1 && e === -1) {
+    const prefix = cur || '# ' + path.basename(file);
+    return prefix + (prefix.endsWith('\n') ? eol : eol + eol) + block + eol;
   }
-  writeFile(file, next, dry);
+  if (b === -1 || e < b || b !== cur.lastIndexOf(MARK_BEGIN) || e !== cur.lastIndexOf(MARK_END)) {
+    fail(rel(file) + ' 的托管块标记不完整或重复，请修复后再安装');
+  }
+  return cur.slice(0, b) + block + cur.slice(e + MARK_END.length);
 }
 
 function detectTools(dir) {
@@ -199,30 +208,28 @@ function install(tool, opts) {
   if (!spec) fail('不支持的宿主：' + tool + '（可选：' + Object.keys(TOOLS).join(', ') + '）');
   if (opts.global && !spec.globalSupported) fail(spec.label + ' 只支持项目级安装，去掉 --global');
 
-  const base = spec.payloadBase(opts.global, opts.dir);
-  const payloadDest = base ? path.join(base, SKILL_NAME) : null;
+  const payloadDest = path.join(spec.payloadBase(opts.global, opts.dir), SKILL_NAME);
+  // Project rules must still work after the project is moved or installed via --dir.
+  const base = opts.global ? payloadDest : path.relative(opts.dir, payloadDest);
+  const body = ruleBody(base.split(path.sep).join('/'), opts.global);
+  const target = spec.blockInto && spec.blockInto(opts.global, opts.dir);
+  const updated = target && withManagedBlock(target, body);
 
-  if (payloadDest) {
-    for (const item of PAYLOAD) {
-      const src = path.join(PKG_ROOT, item);
-      if (!fs.existsSync(src)) fail('打包缺文件：' + item + '（请确认从完整仓库或 npx github: 运行）');
-      copyTree(src, path.join(payloadDest, item), opts.dry);
-    }
-    console.log('  写入 ' + rel(payloadDest));
+  for (const item of PAYLOAD) {
+    const src = path.join(PKG_ROOT, item);
+    if (!fs.existsSync(src)) fail('打包缺文件：' + item + '（请确认从完整仓库或 npx github: 运行）');
+    copyTree(src, path.join(payloadDest, item), opts.dry);
   }
+  console.log('  写入 ' + rel(payloadDest));
 
   if (spec.needsRuleFile) {
     const rule = spec.ruleFile(opts.global, opts.dir);
-    const pointer = payloadDest
-      ? RULE_BODY + '\n\n（技能文件已放在：' + rel(payloadDest) + '）\n'
-      : RULE_BODY + '\n';
-    writeFile(rule, (spec.frontmatter || '') + pointer, opts.dry);
+    writeFile(rule, (spec.frontmatter || '') + body + '\n', opts.dry);
     console.log('  写入 ' + rel(rule));
   }
 
-  if (spec.blockInto) {
-    const target = spec.blockInto(opts.global, opts.dir);
-    injectBlock(target, RULE_BODY, opts.dry);
+  if (target) {
+    writeFile(target, updated, opts.dry);
     console.log('  更新 ' + rel(target) + '（托管块）');
   }
 }
@@ -232,63 +239,74 @@ function rel(p) {
   return p.startsWith(home) ? '~' + p.slice(home.length).replace(/\\/g, '/') : path.relative(process.cwd(), p) || '.';
 }
 
-function stats() {
+// Full reference labels and their short forms (without parenthetical notes)
+// are both valid. Keep ownership so a real model under the wrong module fails.
+function readCatalog() {
   const dir = path.join(PKG_ROOT, 'references');
-  const files = fs.readdirSync(dir).filter((f) => f.endsWith('.md')).sort();
-  let totalEntries = 0;
-  let totalModules = 0;
-  const names = [];
-  for (const f of files) {
-    const text = fs.readFileSync(path.join(dir, f), 'utf8');
-    const entries = (text.match(/^- \*\*/gm) || []).length;
-    const mods = (text.match(/^## 模块/gm) || []).length;
-    const names2 = text.match(/^- \*\*([^*：:]+)/gm) || [];
-    names.push(...names2.map((s) => s.replace(/^- \*\*/, '').trim()));
-    totalEntries += entries;
-    totalModules += mods;
-    console.log('  ' + f.padEnd(32) + ' 模块 ' + String(mods).padStart(2) + '  条目 ' + String(entries).padStart(3));
+  const short = (s) => s.replace(/（.*?）|\(.*?\)/g, '').trim();
+  const modules = new Map();
+  const entries = new Set();
+  const perFile = [];
+  for (const file of fs.readdirSync(dir).filter((f) => f.endsWith('.md')).sort()) {
+    const counts = { file, modules: 0, entries: 0 };
+    let current;
+    for (const line of fs.readFileSync(path.join(dir, file), 'utf8').split(/\r?\n/)) {
+      const heading = line.match(/^## 模块\d+：(.+)/);
+      const entry = line.match(/^- \*\*([^*]+)\*\*/);
+      if (heading) {
+        const name = heading[1].trim();
+        current = new Set();
+        modules.set(name, current);
+        modules.set(short(name), current);
+        counts.modules++;
+      } else if (entry) {
+        const name = entry[1].trim();
+        if (!current) fail(file + ' 中的条目「' + name + '」缺少模块标题');
+        current.add(name);
+        current.add(short(name));
+        entries.add(short(name));
+        counts.entries++;
+      }
+    }
+    perFile.push(counts);
   }
-  const uniq = new Set(names.map((n) => n.replace(/（.*?）|\(.*?\)/g, '').trim()));
-  console.log('  ' + '-'.padEnd(32) + ' 模块 ' + String(totalModules).padStart(2) + '  条目 ' + String(totalEntries).padStart(3));
-  console.log('  去重后唯一模型名 ' + uniq.size + ' 个（重复条目：见 README 模型清单说明）');
+  const total = perFile.reduce((n, p) => n + p.entries, 0);
+  const totalModules = perFile.reduce((n, p) => n + p.modules, 0);
+  return { modules, entries, perFile, total, totalModules };
+}
+
+function stats() {
+  const { entries, perFile, total, totalModules } = readCatalog();
+  for (const p of perFile) {
+    console.log('  ' + p.file.padEnd(32) + ' 模块 ' + String(p.modules).padStart(2) + '  条目 ' + String(p.entries).padStart(3));
+  }
+  console.log('  ' + '-'.padEnd(32) + ' 模块 ' + String(totalModules).padStart(2) + '  条目 ' + String(total).padStart(3));
+  console.log('  去重后唯一模型名 ' + entries.size + ' 个（重复条目：见 README 模型清单说明）');
   console.log('\nREADME 引用的数字必须与此一致。改动 references/ 后请重跑 cdm --stats。');
 }
 
 function check() {
   const utf8 = (f) => fs.readFileSync(f, 'utf8');
-  const refDir = path.join(PKG_ROOT, 'references');
-  const files = fs.readdirSync(refDir).filter((f) => f.endsWith('.md')).sort();
-
-  // 1. build the authoritative entry/module sets from references/
-  const entries = new Set();
-  const modules = new Set();
-  const perFile = [];
-  for (const f of files) {
-    const text = utf8(path.join(refDir, f));
-    const es = [...text.matchAll(/^- \*\*([^*\n]+)/gm)].map((m) => m[1].replace(/（.*?）|\(.*?\)/g, '').trim());
-    es.forEach((e) => entries.add(e));
-    const ms = [...text.matchAll(/^## 模块\d+：([^\r\n]+)/gm)].map((m) => m[1].replace(/（.*?）|\(.*?\)/g, '').trim());
-    ms.forEach((m) => modules.add(m));
-    perFile.push({ file: f, entries: es.length, modules: ms.length });
-  }
-  const total = perFile.reduce((a, b) => a + b.entries, 0);
-
+  const { modules, entries, perFile, total, totalModules } = readCatalog();
   const problems = [];
-  const norm = (s) => s.replace(/（.*?）|\(.*?\)/g, '').trim();
 
-  // 2. lite closed list must be a subset of references/, and its module names must exist
+  // 1. The lite prompt may omit entries but must preserve module membership.
   const lite = utf8(path.join(PKG_ROOT, 'prompts', 'cdm-lite.md'));
   let listed = 0;
-  for (const m of lite.matchAll(/^- 【([^】]+)】(.+)$/gm)) {
-    if (!modules.has(m[1].trim())) problems.push('cdm-lite: 模块名不存在 → ' + m[1]);
-    for (const e of m[2].split('·').map((s) => s.trim()).filter(Boolean)) {
+  for (const m of lite.matchAll(/^- 【([^】\r\n]+)】(.*)$/gm)) {
+    const group = modules.get(m[1].trim());
+    const names = m[2].split('·').map((s) => s.trim()).filter(Boolean);
+    if (!group) problems.push('cdm-lite: 模块名不存在 → ' + m[1]);
+    if (!names.length) problems.push('cdm-lite: 模块缺少条目 → ' + m[1]);
+    for (const e of names) {
       listed++;
-      if (!entries.has(norm(e))) problems.push('cdm-lite: 条目名与 references 不符 → ' + m[1] + ' · ' + e);
+      if (group && !group.has(e)) problems.push('cdm-lite: 条目不属于该模块 → ' + m[1] + ' · ' + e);
     }
   }
-  console.log('  cdm-lite 封闭名单：' + listed + ' 条条目，模块名 ' + (listed ? '全部' : '无') + '可查');
+  if (!listed) problems.push('cdm-lite: 未找到模型封闭名单');
+  console.log('  cdm-lite 封闭名单：' + listed + ' 条条目');
 
-  // 3. both READMEs must carry the measured counts
+  // 2. both READMEs must carry the measured counts
   for (const rf of ['README.md', 'README_EN.md']) {
     const text = utf8(path.join(PKG_ROOT, rf));
     const rows = [...text.matchAll(/^\|\s*\[[^\]]*\]\((?:examples\/)?[^)]*?(\d\d)-[^)]*\)\s*\|[^|]*\|\s*(\d+)\s*\|/gm)];
@@ -301,7 +319,7 @@ function check() {
     if (!text.includes(String(total))) problems.push(rf + ': 找不到总数 ' + total);
   }
 
-  // 4. every relative link in every markdown file must resolve
+  // 3. every relative link in every markdown file must resolve
   const mds = [];
   (function walk(d) {
     for (const e of fs.readdirSync(d, { withFileTypes: true })) {
@@ -323,7 +341,7 @@ function check() {
     }
   }
 
-  console.log('  references：' + perFile.reduce((a, b) => a + b.modules, 0) + ' 个模块 / ' + total + ' 条条目 / ' + entries.size + ' 个唯一条目名');
+  console.log('  references：' + totalModules + ' 个模块 / ' + total + ' 条条目 / ' + entries.size + ' 个唯一条目名');
   console.log('  链接：' + mds.length + ' 个 md 文件，' + links + ' 条相对链接');
   if (problems.length) {
     console.log('\nFAIL — ' + problems.length + ' 处不一致：');
@@ -333,9 +351,29 @@ function check() {
   console.log('\nPASS — cdm-lite 封闭名单、两份 README 计数、全部相对链接均一致。');
 }
 
+function checkReport(file) {
+  let markdown;
+  try {
+    markdown = fs.readFileSync(file === '-' ? 0 : file, 'utf8');
+  } catch (err) {
+    console.error('cdm: 无法读取 ' + file + '（' + err.code + '）');
+    process.exitCode = 1;
+    return;
+  }
+  const problems = require('./check-output')(markdown, readCatalog().modules);
+  if (problems.length) {
+    console.error('FAIL — ' + problems.length + ' 处报告格式问题');
+    for (const problem of problems) console.error('  ✗ ' + problem);
+    process.exitCode = 1;
+  } else {
+    console.log('PASS — 章节、置信度、模型归属与对账日期通过格式检查。请人工核对事实和判断。');
+  }
+}
+
 function main() {
   const opts = parseArgs(process.argv.slice(2));
-  if (opts.help) return fail('');
+  if (opts.help) return usage(console.log);
+  if (opts.output) return checkReport(opts.output);
   if (opts.print) {
     process.stdout.write(fs.readFileSync(path.join(PKG_ROOT, 'prompts', 'cdm-lite.md'), 'utf8'));
     return;
