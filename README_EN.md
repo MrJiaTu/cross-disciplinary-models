@@ -62,6 +62,23 @@ Follow the [Chinese template example](examples/review-demo.md). The checker veri
 
 Pass `-` to read standard input. The command exits with 0 on success and 1 for format or read errors. Evidence, independence of perspectives, the need for a financial analysis section and the usefulness of exit criteria still require [human review](examples/README.md).
 
+## Review a decision on its due date
+
+`review add` checks the report before importing each review item. For a trial, set `CDM_HOME` to a private test directory outside the repository to keep examples out of your own history.
+
+```bash
+node bin/cdm.js review add examples/review-demo.md
+node bin/cdm.js review list
+node bin/cdm.js review due 2026-12-21
+# Use the actual item ID and your own observed result
+node bin/cdm.js review record 1 hit "Remaining time was 2 seconds. Proceed with the prototype."
+node bin/cdm.js review stats
+```
+
+Run `due` manually to see open items through the given date or today in local time. Record your assessment with a note. The hit rate is hits divided by hits plus misses. Pending items and `void` (unverifiable) results are excluded. The same title, baseline date, verdict and review text are imported only once. Recorded outcomes cannot be overwritten through the CLI.
+
+The title, baseline, verdict, checkpoints and outcomes are stored in plain text in `~/.cdm/reviews.json`. Set `CDM_HOME` to change its directory. Keep the file and any backups private. Both `add` and `record` accept `-` in place of the file or note for standard input.
+
 ## Why This Skill Exists
 
 AI analysis fails in four predictable ways. This skill is built to fix them.

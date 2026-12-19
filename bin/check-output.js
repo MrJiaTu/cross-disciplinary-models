@@ -5,13 +5,13 @@ const headings = ['结论直断', '关键假设', '矛盾定位', '结构层', '
   '交叉验证', '行动方案', '验证与对账', '本分析可能错在哪'];
 
 function validDate(value) {
-  if (!value) return false;
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
   const date = new Date(value + 'T00:00:00Z');
   // Date accepts some impossible days by rolling them into the next month.
   return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
 }
 
-function checkOutput(markdown, modules) {
+function parseReport(markdown, modules) {
   const problems = [];
   const sections = new Map();
   let section;
@@ -76,17 +76,21 @@ function checkOutput(markdown, modules) {
     }
   }
 
+  const checkpoints = [];
   const reviews = sections.get('验证与对账');
   if (reviews) {
-    const items = reviews.filter(({ text }) => /^(?:[-*+]|\d+[.)、])\s+/.test(text));
+    const marker = /^(?:[-*+]|\d+[.)、])\s+/;
+    const items = reviews.filter(({ text }) => marker.test(text));
     if (items.length < 2) problems.push('验证与对账至少需要 2 个列表项，每项一行');
     for (const { text, line } of items) {
       const dates = text.match(/\b\d{4}-\d{2}-\d{2}\b/g);
       if (!dates || !dates.every(validDate)) problems.push('第 ' + line + ' 行：对账日期缺失或无效（YYYY-MM-DD）');
       else if (validDate(base) && dates[0] < base) problems.push('第 ' + line + ' 行：对账日期早于基准日');
+      else checkpoints.push({ due: dates[0], text: text.replace(marker, '') });
     }
   }
-  return problems;
+  const title = markdown.match(/^#[ \t]+(.+)$/m)?.[1].trim() || '';
+  return { problems, base, title, verdict: verdict?.map(row => row.text).join(' '), checkpoints };
 }
 
-module.exports = checkOutput;
+module.exports = { parseReport, validDate };

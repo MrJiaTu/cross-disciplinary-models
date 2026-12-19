@@ -34,7 +34,7 @@
   },
   "scripts": {
     "check": "node bin/cdm.js --check",
-    "test": "npm run check && node test/check.js && node test/output.js && node test/recommend.js && node test/recommend-cli.js && node test/install.js"
+    "test": "npm run check && node test/check.js && node test/output.js && node test/recommend.js && node test/recommend-cli.js && node test/review.js && node test/install.js"
   },
   "repository": {
     "type": "git",

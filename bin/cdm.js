@@ -148,6 +148,7 @@ function usage(log) {
   log('     cdm --stats        统计各参考文件的模块数与模型条目数');
   log('     cdm --check        一致性校验：cdm-lite 封闭名单 / 两份 README 计数 / 全部相对链接');
   log('     cdm --check-output <文件路径或 ->  校验中文分析报告格式（- 表示标准输入）');
+  log('     cdm review         复盘报告：add / due / list / record / stats（运行 cdm review 查看用法）');
   log('     cdm --list         列出支持的宿主');
 }
 
@@ -324,23 +325,18 @@ function check() {
   console.log('\nPASS — cdm-lite 封闭名单、两份 README 计数、全部相对链接均一致。');
 }
 
-function checkReport(file) {
+function readReport(file) {
   let markdown;
   try {
     markdown = fs.readFileSync(file === '-' ? 0 : file, 'utf8');
   } catch (err) {
-    console.error('cdm: 无法读取 ' + file + '（' + err.code + '）');
-    process.exitCode = 1;
-    return;
+    throw new Error('无法读取 ' + file + '（' + err.code + '）');
   }
-  const problems = require('./check-output')(markdown, readCatalog().modules);
-  if (problems.length) {
-    console.error('FAIL — ' + problems.length + ' 处报告格式问题');
-    for (const problem of problems) console.error('  ✗ ' + problem);
-    process.exitCode = 1;
-  } else {
-    console.log('PASS — 章节、置信度、模型归属与对账日期通过格式检查。请人工核对事实和判断。');
+  const report = require('./check-output').parseReport(markdown, readCatalog().modules);
+  if (report.problems.length) {
+    throw new Error('FAIL — ' + report.problems.length + ' 处报告格式问题\n  ✗ ' + report.problems.join('\n  ✗ '));
   }
+  return report;
 }
 
 function showRecommendations(input) {
@@ -358,10 +354,15 @@ function showRecommendations(input) {
 }
 
 function main() {
-  const opts = parseArgs(process.argv.slice(2));
+  const args = process.argv.slice(2);
+  if (args[0] === 'review') return require('./review')(args.slice(1), readReport);
+  const opts = parseArgs(args);
   if (opts.help) return usage(console.log);
   if (opts.question) return showRecommendations(opts.question);
-  if (opts.output) return checkReport(opts.output);
+  if (opts.output) {
+    readReport(opts.output);
+    return console.log('PASS — 章节、置信度、模型归属与对账日期通过格式检查。请人工核对事实和判断。');
+  }
   if (opts.print) {
     process.stdout.write(fs.readFileSync(path.join(PKG_ROOT, 'prompts', 'cdm-lite.md'), 'utf8'));
     return;
